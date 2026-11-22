@@ -48,9 +48,15 @@ const invalidate=()=>{renderDirty=true;};
 for(const event of ['input','change','click'])document.addEventListener(event,invalidate,true);
 let voiceCatalog;
 let lessonCatalog;
-audioCatalog.then(value=>{voiceCatalog=value.voices;invalidate();}).catch(()=>{});
-curriculumCatalog.then(value=>{lessonCatalog=value.voices;invalidate();}).catch(()=>{});
 const isCurriculum=()=>state.sound.startsWith('lesson:');
+const sharedRecording=()=>Boolean((isCurriculum()?lessonCatalog:voiceCatalog)?.[state.voice]?.entries[state.sound.replace(':','-')]?.sourceFile);
+const audioLabel=()=>sharedRecording()?t('音标录音 · 男女声共用'):t('本地示范音');
+function audioCatalogReady(){
+  if($('#audio-status').textContent===t('本地示范音'))$('#audio-status').textContent=audioLabel();
+  invalidate();
+}
+audioCatalog.then(value=>{voiceCatalog=value.voices;audioCatalogReady();}).catch(()=>{});
+curriculumCatalog.then(value=>{lessonCatalog=value.voices;audioCatalogReady();}).catch(()=>{});
 const currentSound=()=>curriculumSound(state.sound)||SOUNDS[state.sound];
 const currentDuration=()=>currentSound().duration;
 function currentPose(){
@@ -86,7 +92,7 @@ async function startPlayback(){
   state.playing=true;syncPlay();$('#audio-status').textContent=t('正在准备声音…');
   try{
     await player.play(state.progress);
-    if(attempt===playbackAttempt&&state.playing){$('#audio-status').textContent=t('课程示范音 · 口型为教学辅助');curriculum?.setStatus(t('先听完整示范，再跟读；可用下方进度条暂停和回看。'));coach?.resume(slowMotion?'watch':'listen');}
+    if(attempt===playbackAttempt&&state.playing){$('#audio-status').textContent=sharedRecording()?audioLabel():t('课程示范音 · 口型为教学辅助');curriculum?.setStatus(t('先听完整示范，再跟读；可用下方进度条暂停和回看。'));coach?.resume(slowMotion?'watch':'listen');}
   }catch(error){if(attempt===playbackAttempt)audioFailure(error);}
 }
 
@@ -116,9 +122,9 @@ function fail(error){console.error(error);ready=false;coach?.ready(false);curric
 $('#retry').onclick=()=>location.reload();
 
 function buildUI(){
-  $('.eyebrow').textContent=t('国内常见48音标教学集合');
+  $('.eyebrow').textContent=t('英式英语 44 音标');
   const chooser=document.createElement('div');chooser.className='library-chooser';
-  chooser.innerHTML=htmlT('<label for="library-mode">学习模式</label><lab-select id="library-mode"><option value="ipa">48 音标教学集合</option><option value="vowels">20 个元音口型</option><option value="letters">A–Z 字母名称</option><option value="curriculum">单词与句子 · 循序跟读</option></lab-select><label for="category">音标分类</label><lab-select id="category"></lab-select>');
+  chooser.innerHTML=htmlT('<label for="library-mode">学习模式</label><lab-select id="library-mode"><option value="ipa">44 音标教学集合</option><option value="vowels">20 个元音口型</option><option value="letters">A–Z 字母名称</option><option value="curriculum">单词与句子 · 循序跟读</option></lab-select><label for="category">音标分类</label><lab-select id="category"></lab-select>');
   $('.eyebrow').after(chooser);
   const picker=document.createElement('div');picker.id='vowel-picker';
   chooser.after(picker);
@@ -126,13 +132,13 @@ function buildUI(){
   const motionToggle=document.createElement('label');motionToggle.className='motion-toggle';
   motionToggle.innerHTML=htmlT('<input id="motion-only" type="checkbox"> 慢速跟读 · 声音同步');
   $('.audio-toolbar').append(motionToggle);
-  $('#motion-only').onchange=e=>{pausePlayback();slowMotion=e.target.checked;previewing=false;state.progress=0;player.seek(0);$('#speed').value=slowMotion?'0.65':'1';$('#speed').dispatchEvent(new Event('input'));if(slowMotion){player.setMuted(false);$('#sound-toggle').checked=true;}$('#audio-status').textContent=slowMotion?t('声音与口型同步慢放'):t('本地合成示范音');syncPlay();};
+  $('#motion-only').onchange=e=>{pausePlayback();slowMotion=e.target.checked;previewing=false;state.progress=0;player.seek(0);$('#speed').value=slowMotion?'0.65':'1';$('#speed').dispatchEvent(new Event('input'));if(slowMotion){player.setMuted(false);$('#sound-toggle').checked=true;}$('#audio-status').textContent=slowMotion?t('声音与口型同步慢放'):audioLabel();syncPlay();};
   $('#category').setOptions(Object.entries(CATEGORIES));
   $('#focus-heading').textContent=t('观察发音动作');
   const refreshEntries=()=>{
     const mode=$('#library-mode').value;
     const course=mode==='curriculum';
-    $('.eyebrow').textContent=course?t('从声音到句子'):t('国内常见48音标教学集合');
+    $('.eyebrow').textContent=course?t('从声音到句子'):t('英式英语 44 音标');
     curriculum?.setVisible(course);
     $('.lesson-note').hidden=course;
     $('#category').hidden=mode!=='ipa';$('label[for="category"]').hidden=mode!=='ipa';
@@ -205,7 +211,7 @@ function selectSound(id){
     $('#speed').value=state.speed;$('#speed-value').value=state.speed.toFixed(2)+' ×';
     $('#speed').setAttribute('aria-valuetext',state.speed.toFixed(2)+t(' 倍'));
   }
-  player.select(id,state.voice);$('#audio-status').textContent=t('本地合成示范音');
+  player.select(id,state.voice);$('#audio-status').textContent=audioLabel();
   const sound=currentSound();
   $('#steps').hidden=isCurriculum();
   $('#lesson-word').hidden=isCurriculum();
@@ -492,7 +498,7 @@ function tick(now){
   $('#voice-cue').classList.toggle('vibrating',state.playing&&pose.voiced);
   $('#timeline').value=Math.round(state.progress*1000);$('#time-label').textContent=(state.progress*duration).toFixed(1)+' / '+duration.toFixed(1)+t(' 秒');
   $('#phase-label').textContent=currentSound().steps[pose.step];document.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('active',Number(b.dataset.step)===pose.step));
-  $('#air-status').textContent=!state.air?t('气流已隐藏'):pose.air>.02?pose.voiced?t('口腔送气 · 喉部发声'):t('口腔送气'):pose.phonemeProgress>.1&&pose.phonemeProgress<.65&&['plosive','affricate','cluster'].includes(PHONEMES[pose.phoneme]?.category)?t('闭塞阶段 · 气流受阻'):t('准备呼气');
+  $('#air-status').textContent=!state.air?t('气流已隐藏'):pose.air>.02?pose.voiced?t('口腔送气 · 喉部发声'):t('口腔送气'):pose.phonemeProgress>.1&&pose.phonemeProgress<.65&&['plosive','affricate'].includes(PHONEMES[pose.phoneme]?.category)?t('闭塞阶段 · 气流受阻'):t('准备呼气');
   if(state.air&&pose.air>.02&&pose.nasal>.5)$('#air-status').textContent=t('鼻腔送气 · 喉部发声');
   else if(state.air&&pose.air>.02&&pose.weights.TongueLateral>.5)$('#air-status').textContent=t('舌尖接触 · 气息从舌两侧通过');
   if(pose.phoneme)$('#phase-label').textContent=`${pose.letter?pose.letter+' · ':''}/${PHONEMES[pose.phoneme].ipa}/ · ${currentSound().steps[pose.step]}`;
@@ -615,7 +621,7 @@ $('#speed').oninput=e=>{
   $('#speed-value').value=state.speed.toFixed(2)+' ×';
   e.target.setAttribute('aria-valuetext',state.speed.toFixed(2)+t(' 倍'));
 };
-$('#voice').onchange=e=>{const resume=state.playing;pausePlayback();state.voice=e.target.value;state.progress=0;player.select(state.sound,state.voice);$('#audio-status').textContent=t('本地合成示范音');if(resume)startPlayback();};
+$('#voice').onchange=e=>{const resume=state.playing;pausePlayback();state.voice=e.target.value;state.progress=0;player.select(state.sound,state.voice);$('#audio-status').textContent=audioLabel();if(resume)startPlayback();};
 $('#sound-toggle').onchange=e=>{player.setMuted(!e.target.checked);if(!e.target.checked)coach?.interrupt(t('声音已关闭。准备好后，点“听示范音”再听一次。'));};
 $('#loop').onchange=e=>state.loop=e.target.checked;$('#air-toggle').onchange=e=>state.air=e.target.checked;
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{if(controls){if(b.dataset.view==='voice')explainOrgan('voice');else setView(b.dataset.view,true);}});$('#reset-view').onclick=()=>controls&&setView(embedded?'right':'oblique',true);

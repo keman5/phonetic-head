@@ -19,8 +19,8 @@ data = json.loads(subprocess.check_output(['node', '--input-type=module', '-e',
     "import {PHONEMES,LETTERS} from './dist/phonemes.js'; console.log(JSON.stringify({phonemes:PHONEMES,letters:LETTERS}));"], cwd=ROOT))
 # eSpeak's mnemonic alphabet, not orthographic approximations of IPA characters.
 CODES = dict(zip(
-    'i ih e ae ah o aw uu u uh er schwa ei ai oi au ou ia ea ua p b t d k g f v theta dh s z sh zh h ch jh m n ng l r j w ts dz tr dr'.split(),
-    'i: I e a A: 0 O: U u: V 3: @ eI aI OI aU @U I@ e@ U@ p b t d k g f v T D s z S Z h tS dZ m n N l r j w ts dz tr dr'.split()))
+    'i ih e ae ah o aw uu u uh er schwa ei ai oi au ou ia ea ua p b t d k g f v theta dh s z sh zh h ch jh m n ng l r j w'.split(),
+    'i: I e a A: 0 O: U u: V 3: @ eI aI OI aU @U I@ e@ U@ p b t d k g f v T D s z S Z h tS dZ m n N l r j w'.split()))
 assert set(CODES) == set(data['phonemes'])
 lib = C.CDLL(espeakng_loader.get_library_path())
 lib.espeak_Initialize.argtypes = [C.c_int, C.c_int, C.c_char_p, C.c_int]
@@ -75,7 +75,7 @@ for voice,engine_voice in [('female','en+f3'),('male','en+m3')]:
             codes=("'" if pid!='schwa' else '')+codes
             # Deliberately clearer isolated duration contrast, not a speech rule.
             speed=95 if 'ː' in p['ipa'] else 170
-        samples=normalize(synth(codes,p['category'] in ['plosive','affricate','cluster'],speed))
+        samples=normalize(synth(codes,p['category'] in ['plosive','affricate'],speed))
         active=[i for i,s in enumerate(samples) if abs(s)>40]
         write('ipa-'+pid,samples,ipa=p['ipa'],phonemes=[pid],synthesisInput=codes,
               synthesisRate=speed,activeDuration=(active[-1]-active[0]+1)/rate)

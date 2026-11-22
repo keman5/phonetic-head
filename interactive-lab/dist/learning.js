@@ -25,7 +25,7 @@ export function attentionCue(pose, part = 'tongue') {
   const p = PHONEMES[pose.phoneme];
   if (part === 'lips') return {title: t('看看嘴唇怎么变'), text: lesson.mouth + t('。')};
   if (part === 'air') {
-    const blocked = ['plosive', 'affricate', 'cluster'].includes(p.category) && pose.air <= .02;
+    const blocked = ['plosive', 'affricate'].includes(p.category) && pose.air <= .02;
     return {title: p.category === 'nasal' ? t('气息从鼻子走') : blocked ? t('气流暂时被挡住') : t('跟着蓝色箭头走'),
       text: lesson.air + t('；轻轻做，不要憋气。')};
   }

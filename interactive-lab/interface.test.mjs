@@ -56,7 +56,11 @@ test('modern interface preserves the working pronunciation lab', {timeout: 12000
   });
 
   await t.test('all sound categories, vowels, letters and contrast remain selectable', async () => {
-    for (const [category, sound] of [['vowel','i'],['diphthong','ei'],['plosive','p'],['fricative','f'],['affricate','ch'],['nasal','m'],['approximant','l'],['cluster','ts']]) {
+    await page.locator('#category .select-trigger').click();
+    assert.equal(await page.locator('#category [role="option"]').count(), 7);
+    assert.equal(await page.locator('#category [data-value="cluster"]').count(), 0);
+    await page.keyboard.press('Escape');
+    for (const [category, sound] of [['vowel','i'],['diphthong','ei'],['plosive','p'],['fricative','f'],['affricate','ch'],['nasal','m'],['approximant','l']]) {
       await choose('category', category);
       assert.equal(await page.locator('#entry-select').count(), 0);
       const expected=Object.values(PHONEMES).filter(p=>p.category===category).map(p=>'ipa:'+p.id);

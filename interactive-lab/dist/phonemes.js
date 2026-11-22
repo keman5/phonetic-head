@@ -1,7 +1,7 @@
 import {t} from './i18n.js';
-// Domestic 48-symbol teaching collection: British-style 44 plus four clusters.
+// 44 phonemes in the British English teaching inventory.
 export const CHANNELS = ['JawOpen','TipForward','FrontHigh','BackSeal','VelumRaise','LipClose','LipSpread','Voice','JawForward','LipRound','LipProtrude','LipBite','TipAlveolar','TongueRetroflex','TongueCenter','TongueLow','BackHigh','TongueGroove','TongueLateral','VelumLower','GlottisClose','VocalTension','GlottisOpen','BreathPressure'];
-export const CATEGORIES = {vowel:t('单元音'),diphthong:t('双元音'),plosive:t('爆破音'),fricative:t('擦音'),affricate:t('塞擦音'),nasal:t('鼻音'),approximant:t('近音 / 边音'),cluster:t('复合辅音')};
+export const CATEGORIES = {vowel:t('单元音'),diphthong:t('双元音'),plosive:t('爆破音'),fricative:t('擦音'),affricate:t('塞擦音'),nasal:t('鼻音'),approximant:t('近音 / 边音')};
 const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
 const oral={VelumRaise:.8,JawOpen:.3};
 const voiced={Voice:.75,GlottisClose:.45,GlottisOpen:0,VocalTension:.3,BreathPressure:.35};
@@ -56,10 +56,6 @@ for(const [id,ipa,word,copy,p] of [
  ['j','j','yes',t('舌前部抬高，快速滑向后续元音。'),{FrontHigh:.85,LipSpread:.4}],
  ['w','w','wet',t('舌后部抬高，圆唇前突并滑向后续元音。'),{BackHigh:.8,LipRound:.85,LipProtrude:.7}]
 ])add(id,ipa,'approximant',word,copy,[{...oral,...voiced,...p}]);
-for(const [id,a,b,word] of [['ts','t','s','cats'],['dz','d','z','beds'],['tr','t','r','tree'],['dr','d','r','dream']]){
- add(id,id,'cluster',word,t("由 /{0}/ 的闭塞连续过渡到 /{1}/，作为教学组合单列。", PHONEMES[a].ipa, PHONEMES[b].ipa),[PHONEMES[a].poses[0],PHONEMES[b].poses[0]]);
- PHONEMES[id].components=[a,b];
-}
 export const LETTERS=Object.fromEntries([
  ['A',['ei']],['B',['b','i']],['C',['s','i']],['D',['d','i']],['E',['i']],['F',['e','f']],['G',['jh','i']],
  ['H',['ei','ch']],['I',['ai']],['J',['jh','ei']],['K',['k','ei']],['L',['e','l']],['M',['e','m']],['N',['e','n']],
@@ -69,7 +65,7 @@ export const LETTERS=Object.fromEntries([
 export function blend(a,b,t){return Object.fromEntries(CHANNELS.map(k=>[k,(a[k]||0)*(1-t)+(b[k]||0)*t]));}
 export function phonemePose(id,t){
  const p=PHONEMES[id];if(!p)throw new RangeError('Unknown phoneme: '+id);
- const closure=['plosive','affricate','cluster'].includes(p.category);
+ const closure=['plosive','affricate'].includes(p.category);
  const mix=p.poses.length===1?0:ease(closure?(t-.52)/.32:t);
  const weights=blend(p.poses[0],p.poses.at(-1),mix);
  const blocked=closure?1-mix:0;

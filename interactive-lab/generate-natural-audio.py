@@ -106,9 +106,11 @@ for voice, neural_voice in [('female', 'bf_emma'), ('male', 'bm_george')]:
     curriculum['voices'][voice]['naturalVoice'] = neural_voice
     print(voice, len(data['letters']) + 1 + sum(lesson['stage'] != 'sound' for lesson in data['lessons'].values()), 'natural speech recordings generated', flush=True)
 
-base['engine'] = curriculum['engine'] = 'Kokoro neural speech for letters and connected text; eSpeak NG for isolated IPA'
+if 'phonemeAudioVersion' not in base:
+    base['engine'] = 'Kokoro neural speech for letters and connected text; eSpeak NG for isolated IPA'
+    base['notice'] = 'Neural British letter names; isolated phonemes retain explicit eSpeak inputs. Synthetic, not human recordings.'
+curriculum['engine'] = base['engine']
 curriculum['notice'] = 'Neural speech; word timing uses model durations; within-word poses are proportional teaching guides, not forced alignment.'
-base['notice'] = 'Neural British letter names; isolated phonemes retain explicit eSpeak inputs. Synthetic, not human recordings.'
 # Verify the complete staged output before replacing any served file.
 expected = 2 * (len(data['letters']) + 1 + sum(lesson['stage'] != 'sound' for lesson in data['lessons'].values()))
 assert len(list(stage.glob('*/*.wav'))) == expected

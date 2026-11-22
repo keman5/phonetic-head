@@ -4,11 +4,12 @@ import {readFileSync} from 'node:fs';
 import {CHANNELS,PHONEMES,LETTERS,phonemePose,makeTimeline,timelinePose} from './dist/phonemes.js';
 import {FOCUS,SOUNDS,poseAt} from './dist/motion.js';
 
-test('48 unique teaching symbols, 20 vowels and 28 consonants, with valid metadata and poses',()=>{
+test('44 unique teaching symbols, 20 vowels and 24 consonants, with valid metadata and poses',()=>{
  const all=Object.values(PHONEMES);
- assert.equal(all.length,48);assert.equal(new Set(all.map(p=>p.ipa)).size,48);
+ assert.equal(all.length,44);assert.equal(new Set(all.map(p=>p.ipa)).size,44);
  assert.equal(all.filter(p=>['vowel','diphthong'].includes(p.category)).length,20);
- assert.equal(all.filter(p=>!['vowel','diphthong'].includes(p.category)).length,28);
+ assert.equal(all.filter(p=>!['vowel','diphthong'].includes(p.category)).length,24);
+ for(const id of ['ts','dz','tr','dr'])assert(!Object.hasOwn(PHONEMES,id));
  assert.equal(CHANNELS.length,24);assert.equal(new Set(CHANNELS).size,24);
  for(const p of all){
   assert(p.word&&p.copy&&p.focus.length&&p.poses.length,p.id);
@@ -48,17 +49,16 @@ test('voicing pairs share oral geometry and distinguish voice, glottis and press
   }
  }
 });
-test('nasals lower the velum; diphthongs glide; affricates and teaching clusters release closure',()=>{
+test('nasals lower the velum; diphthongs glide; affricates release closure',()=>{
  for(const id of ['m','n','ng']){const p=phonemePose(id,.5);assert.equal(p.weights.VelumLower,1);assert.equal(p.weights.VelumRaise,0);assert.equal(p.nasal,1);assert(p.air>0);}
  for(const p of Object.values(PHONEMES).filter(p=>p.category==='diphthong')){
   assert(p.poses.length>=2);assert.notDeepEqual(phonemePose(p.id,0).weights,phonemePose(p.id,1).weights);
  }
- for(const id of ['ch','jh','ts','dz','tr','dr']){
+ for(const id of ['ch','jh']){
   const p=PHONEMES[id];assert(p.poses.length>=2);assert.equal(phonemePose(id,.25).air,0);assert(phonemePose(id,.95).air>0);
   assert(phonemePose(id,.25).weights.TipAlveolar>phonemePose(id,.95).weights.TipAlveolar);
   const a=phonemePose(id,.65),b=phonemePose(id,.65001);for(const k of CHANNELS)assert(Math.abs(a.weights[k]-b.weights[k])<.001);
  }
- for(const id of ['ts','dz','tr','dr'])assert.equal(PHONEMES[id].components.length,2);
 });
 
 test('vowel demonstrations sustain their onset, glide to the endpoint and return to rest',()=>{

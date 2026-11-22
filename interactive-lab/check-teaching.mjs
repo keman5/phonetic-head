@@ -50,5 +50,5 @@ try{
  for(const head of ['mickey','tom','human']){await choose('head-model',head);assert.equal((await page.evaluate(()=>window.teachingSnapshot())).visibleDetails,0);}
  await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.screenshot({path:'qa/teaching-mobile.png',fullPage:true});
- assert.deepEqual(errors,[]);console.log('TEACHING_UI_PASSED: 48 cards, child/reference views, contrasts, watch/listen/try, nasal cue, 3 heads, desktop/mobile');
+ assert.deepEqual(errors,[]);console.log('TEACHING_UI_PASSED: 44 cards, child/reference views, contrasts, watch/listen/try, nasal cue, 3 heads, desktop/mobile');
 }finally{await browser.close();}

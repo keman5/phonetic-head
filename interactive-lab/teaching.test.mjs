@@ -6,7 +6,7 @@ import {createTeachingMaterial} from './dist/palette.js';
 import {createSectionFillMaterial} from './dist/sections.js';
 import {readFileSync} from 'node:fs';
 
-test('all 48 lessons have concrete cues, a valid contrast and matching voicing',()=>{
+test('all phoneme lessons have concrete cues, a valid contrast and matching voicing',()=>{
  for(const p of Object.values(PHONEMES)){
   const l=lessonFor(p.id);
   for(const field of ['mouth','tongue','air','voice','reminder'])assert(l[field]?.length>=4,p.id+' '+field);

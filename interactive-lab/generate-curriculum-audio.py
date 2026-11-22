@@ -53,6 +53,8 @@ lib.espeak_SetSynthCallback.argtypes = [CALLBACK]
 lib.espeak_SetSynthCallback(receive)
 manifest = {'engine':base['engine'], 'accent':'en-gb', 'sampleRate':rate,
             'notice':'Continuous text synthesis with engine word timestamps; phoneme timing within words is approximate.', 'voices':{}}
+if 'phonemeAudioVersion' in base:
+    manifest['phonemeAudioVersion'] = base['phonemeAudioVersion']
 try:
     for voice, engine_voice in [('female', 'en+f3'), ('male', 'en+m3')]:
         assert lib.espeak_SetVoiceByName(engine_voice.encode()) == 0
@@ -105,6 +107,10 @@ try:
                 wav.writeframes(samples.tobytes())
             entries[key] = {'duration':len(samples) / rate, 'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
                             'text':lesson['audioText'], 'words':words, 'clips':clips}
+            if lesson['stage'] == 'sound':
+                recording = base['voices'][voice]['entries'][source.stem]
+                if 'sourceFile' in recording:
+                    entries[key].update({field: recording[field] for field in ('sourceFile', 'sourceSha256', 'engine', 'activeDuration')})
         manifest['voices'][voice] = {'engineVoice':engine_voice, 'entries':entries}
         print(voice, len(entries), 'lesson recordings generated', flush=True)
     target = OUT / 'curriculum-manifest.json'

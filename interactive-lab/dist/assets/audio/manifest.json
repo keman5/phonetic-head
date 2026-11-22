@@ -1,539 +1,539 @@
 {
-  "engine": "Kokoro neural speech for letters and connected text; eSpeak NG for isolated IPA",
+  "engine": "Kokoro neural speech for letters and connected text; Oxford Dictionary recordings for isolated IPA",
   "accent": "en-gb",
   "sampleRate": 22050,
-  "notice": "Neural British letter names; isolated phonemes retain explicit eSpeak inputs. Synthetic, not human recordings.",
+  "notice": "Both voice choices share the imported recordings for all 44 isolated phonemes.",
   "voices": {
     "female": {
       "engineVoice": "en+f3",
       "entries": {
         "ipa-i": {
-          "duration": 0.7603628117913832,
-          "sha256": "563f2e6eee440648eba939e2b20a6462409473a54350aa373bd2247852e86fb9",
           "ipa": "iː",
           "phonemes": [
             "i"
           ],
-          "synthesisInput": "'i:",
-          "synthesisRate": 95,
-          "activeDuration": 0.48036281179138324
+          "duration": 0.7652154195011338,
+          "sha256": "4142b59cc88f8ac1121697c0afa9441615048dd24ddaff1824cfddb3cf368c69",
+          "activeDuration": 0.6268934240362812,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "iː_isolation.mp3",
+          "sourceSha256": "afd581168f03d7b64a2d4d35bb07349eb5f32b3be357f7895a7e60a81f1fc5d2"
         },
         "ipa-ih": {
-          "duration": 0.4601360544217687,
-          "sha256": "932c6d12ad818af00c408ee540044773b2a0fa15416683eefed435d0130f06e7",
           "ipa": "ɪ",
           "phonemes": [
             "ih"
           ],
-          "synthesisInput": "'I",
-          "synthesisRate": 170,
-          "activeDuration": 0.18013605442176872
+          "duration": 0.5813605442176871,
+          "sha256": "3a0d79db9827360cabd23997a0f202cfbafc9fd96201e29aa0ffcf0cd38a1265",
+          "activeDuration": 0.4634467120181406,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ɪ_isolation.mp3",
+          "sourceSha256": "ba85026e8711189f196f1175aa12c31a30b5de9545df7d1dff4f62ab429a6a3f"
         },
         "ipa-e": {
-          "duration": 0.5201814058956916,
-          "sha256": "5c4fb70e152d572d1294075cef3a783e68968c49cfa5cb864ba3c99b4f663269",
           "ipa": "e",
           "phonemes": [
             "e"
           ],
-          "synthesisInput": "'e",
-          "synthesisRate": 170,
-          "activeDuration": 0.24009070294784582
+          "duration": 0.6534240362811792,
+          "sha256": "1d2c6a307debd2a8e24b6ba5f2038b4cbc13b2f9f14cca69c095d4cefbb19549",
+          "activeDuration": 0.3724263038548753,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "e_isolation.mp3",
+          "sourceSha256": "21798cf9f7e90ec748cb412bb5f4edf832eeba56da82496890579ba47af85e4b"
         },
         "ipa-ae": {
-          "duration": 0.5201814058956916,
-          "sha256": "c0c24e1f05bcabcf3685138faa36d27f328852b099dd1942b47c6fcd01894840",
           "ipa": "æ",
           "phonemes": [
             "ae"
           ],
-          "synthesisInput": "'a",
-          "synthesisRate": 170,
-          "activeDuration": 0.24018140589569162
+          "duration": 0.6419501133786848,
+          "sha256": "8df72573c9bd73a9c59fad11d9b333cb4e78e2bfb733ed3c6921d2202c7724e3",
+          "activeDuration": 0.402312925170068,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "æ_isolation.mp3",
+          "sourceSha256": "50a3c2fec98ec9cb92c7efc23d33ec9471bcbc7379b2e3619c36c3bf1af004fe"
         },
         "ipa-ah": {
-          "duration": 0.8804535147392291,
-          "sha256": "b387f19bf4ea74a0e9e12c8c012ff81466dd1151b179f2689fea34087ed894f1",
           "ipa": "ɑː",
           "phonemes": [
             "ah"
           ],
-          "synthesisInput": "'A:",
-          "synthesisRate": 95,
-          "activeDuration": 0.6003174603174604
+          "duration": 0.8403174603174604,
+          "sha256": "10fc084085b46a48bcd5b792cb1f343712e5085e0f500ddf432afe4e7dd05865",
+          "activeDuration": 0.5867120181405896,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ɑː_isolation.mp3",
+          "sourceSha256": "64ef578f8fdae27acd198ef1f1653f2be7178bbd5efa0ad0e379d2c5b37995b6"
         },
         "ipa-o": {
-          "duration": 0.5201814058956916,
-          "sha256": "77893caeee4e0e884b2da8ff88a76a38d399e209b17652a0e764a18ead4acbde",
           "ipa": "ɒ",
           "phonemes": [
             "o"
           ],
-          "synthesisInput": "'0",
-          "synthesisRate": 170,
-          "activeDuration": 0.24018140589569162
+          "duration": 0.6958730158730159,
+          "sha256": "219dad7f4b7b57f2e77e7df16287905fab9218500b22030623b5f61021ca65e2",
+          "activeDuration": 0.4944671201814059,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ɒ_isolation.mp3",
+          "sourceSha256": "f5181ace03a6dd63c9c6b43d1e98e6721907abc787c336a664866ed944649260"
         },
         "ipa-aw": {
-          "duration": 0.8804535147392291,
-          "sha256": "c97fb3d9d697453591379e137a9433adc51c9ded07c5d6b2d7680478333ebb84",
           "ipa": "ɔː",
           "phonemes": [
             "aw"
           ],
-          "synthesisInput": "'O:",
-          "synthesisRate": 95,
-          "activeDuration": 0.600453514739229
+          "duration": 0.8459863945578231,
+          "sha256": "07b51ea3b817d6ff3c35a02cee71aa1c92b27b91c64f87f5ad60f89dc12c7893",
+          "activeDuration": 0.5986394557823129,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ɔː_isolation.mp3",
+          "sourceSha256": "f43edcf6923b432b0ed49ae8d5c4fb710245a9df7e4ef04efb700804f7113358"
         },
         "ipa-uu": {
-          "duration": 0.5201814058956916,
-          "sha256": "df3796ebc0284ea43e9a78a19971d286cb0831b7d8e0f77fbc1f38818650c53f",
           "ipa": "ʊ",
           "phonemes": [
             "uu"
           ],
-          "synthesisInput": "'U",
-          "synthesisRate": 170,
-          "activeDuration": 0.2398185941043084
+          "duration": 0.5861224489795919,
+          "sha256": "6bd3c8a7fa2ef51ef9cb3b6a4c99bcfd985285a207fffe766260dd321665b5fe",
+          "activeDuration": 0.37759637188208617,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ʊ_isolation.mp3",
+          "sourceSha256": "4dbc19967a6fc7c6d142f2d7a7306ebdef8e6b3453ffb9dada03291837a0eddc"
         },
         "ipa-u": {
-          "duration": 0.8204081632653061,
-          "sha256": "9a7808c4194778f165c36fa6fcb3265c257b82cb9cdd52e142d30dc0fbf12323",
           "ipa": "uː",
           "phonemes": [
             "u"
           ],
-          "synthesisInput": "'u:",
-          "synthesisRate": 95,
-          "activeDuration": 0.5404081632653062
+          "duration": 0.8138321995464852,
+          "sha256": "d94630548135e0ab3bb4c7b52c41a166b46f9e9c799c9b357b990dd9181e5527",
+          "activeDuration": 0.611156462585034,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "uː_isolation.mp3",
+          "sourceSha256": "9d99cb1024e063e17473faf5c8f5b012a40965b42bcd496045c07311b7c40b4a"
         },
         "ipa-uh": {
-          "duration": 0.5201814058956916,
-          "sha256": "cd604de0bbac6e4b7083b6229251a30be82f03b5d1b0f3e65df06f9eaa90aa2b",
           "ipa": "ʌ",
           "phonemes": [
             "uh"
           ],
-          "synthesisInput": "'V",
-          "synthesisRate": 170,
-          "activeDuration": 0.24018140589569162
+          "duration": 0.649750566893424,
+          "sha256": "79951062d51044886ec6dcca2c2c2c9d6d36a5a0a7191aeaca2b9f1b23807995",
+          "activeDuration": 0.47541950113378684,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ʌ_isolation.mp3",
+          "sourceSha256": "4651a859db067befdc152a29aaccb58ac55ab6ffc57d3f5ed43783c4120c570a"
         },
         "ipa-er": {
-          "duration": 0.8204081632653061,
-          "sha256": "65c361b7b9bd62022e5d87ab2fd336a57597c5f0d220e2697bf86d04cb462db9",
           "ipa": "ɜː",
           "phonemes": [
             "er"
           ],
-          "synthesisInput": "'3:",
-          "synthesisRate": 95,
-          "activeDuration": 0.5404081632653062
+          "duration": 0.8225850340136054,
+          "sha256": "2a8a9f37dd64492c349670c2842a318015b92a7815b1c66b8e702a2e788deabc",
+          "activeDuration": 0.6329251700680272,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ɜː_isolation.mp3",
+          "sourceSha256": "3314628f00ddb6bd5bb4dcb098c9c6a49a4100025bfe1c00bdfcd574934e11ff"
         },
         "ipa-schwa": {
-          "duration": 0.5201814058956916,
-          "sha256": "543abc9dacfbcc717645ad9c130e0d81081eaf4a712b08cc07e488e0f1a2c996",
           "ipa": "ə",
           "phonemes": [
             "schwa"
           ],
-          "synthesisInput": "@",
-          "synthesisRate": 170,
-          "activeDuration": 0.24018140589569162
+          "duration": 0.6469387755102041,
+          "sha256": "d440bb0a98a057780c136840c19c0545e049a42080754dd0ed59f41e5bfe9a45",
+          "activeDuration": 0.43174603174603177,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ə_isolation.mp3",
+          "sourceSha256": "f2f2edeb43159cab5918392361bd63343e0282075e24f150fa650cd73237ae20"
         },
         "ipa-ei": {
-          "duration": 0.7003174603174603,
-          "sha256": "f0ec78c3978cc4bc4c80a55d72c5f02cb84563bd7825bca0c4e3c1afc61faa85",
           "ipa": "eɪ",
           "phonemes": [
             "ei"
           ],
-          "synthesisInput": "eI",
-          "synthesisRate": 115,
-          "activeDuration": 0.4203174603174603
+          "duration": 0.7442630385487529,
+          "sha256": "4cdb24ea0c7a2a74373757cf96869009a466f76da13c5a2e4101017993ba8dfe",
+          "activeDuration": 0.5473015873015873,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "eɪ_isolation.mp3",
+          "sourceSha256": "d780237b60f6ab365966e88caae049a9e6fd4d303f3aebd89772059f80211c56"
         },
         "ipa-ai": {
-          "duration": 0.7603628117913832,
-          "sha256": "454fbe3a107407bd25b5dce7d75fa69ceeee235e285e31a2d79c4457d0bd3af8",
           "ipa": "aɪ",
           "phonemes": [
             "ai"
           ],
-          "synthesisInput": "aI",
-          "synthesisRate": 115,
-          "activeDuration": 0.4803174603174603
+          "duration": 0.7827664399092971,
+          "sha256": "56685758630f9dd3f08aa654b233d8307fa77a6e23a0a3be13fe10794c38e4ae",
+          "activeDuration": 0.5292517006802722,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "aɪ_isolation.mp3",
+          "sourceSha256": "49be91968bdc3e72d6f43e365161399f8e4e7929da1caf786807ec719edfbed7"
         },
         "ipa-oi": {
-          "duration": 0.7603628117913832,
-          "sha256": "e1a93665be66e7e190de549ff4d186a99cd5ff49df8613234302952c8cd77a24",
           "ipa": "ɔɪ",
           "phonemes": [
             "oi"
           ],
-          "synthesisInput": "OI",
-          "synthesisRate": 115,
-          "activeDuration": 0.48036281179138324
+          "duration": 0.7579138321995464,
+          "sha256": "1bac2f9a15e3274d5030cecf30d950250957290cecc7083b16024b03bd09d65a",
+          "activeDuration": 0.5137414965986394,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ɔɪ_isolation.mp3",
+          "sourceSha256": "f0f4be1a37f602a70762b2a8be24638da1c779a9fa84c28f44a8d401064c731e"
         },
         "ipa-au": {
-          "duration": 0.7603628117913832,
-          "sha256": "1cd1f98e3bca267ffa0debfa5be62ed8d09e4854da151d9fe21a24db22ee51ea",
           "ipa": "aʊ",
           "phonemes": [
             "au"
           ],
-          "synthesisInput": "aU",
-          "synthesisRate": 115,
-          "activeDuration": 0.4803174603174603
+          "duration": 0.8008163265306123,
+          "sha256": "1a2dedb92b677ee6ab53996dedb83426821034decd3ae16161a5d171865dd872",
+          "activeDuration": 0.5482993197278911,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "aʊ_isolation.mp3",
+          "sourceSha256": "afa5f6a2216aa35f1757164b5c92077ee83262d4e82f7dbd556a065753bee0f7"
         },
         "ipa-ou": {
-          "duration": 0.7603628117913832,
-          "sha256": "7e9a28487579603590a3ec96c4a73d7926ea94286d3f49570d44e23c5d59be14",
           "ipa": "əʊ",
           "phonemes": [
             "ou"
           ],
-          "synthesisInput": "@U",
-          "synthesisRate": 115,
-          "activeDuration": 0.48036281179138324
+          "duration": 0.7541950113378685,
+          "sha256": "80b74e0de5a9f1919046e1da85c91d9729a887c9951a31dd60f385feaed53d79",
+          "activeDuration": 0.5583673469387755,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "əʊ_isolation.mp3",
+          "sourceSha256": "6e556574466d26f73c14113e9f19803c39d19c1fc3ecbe7146db6b5bf300bd14"
         },
         "ipa-ia": {
-          "duration": 0.7003174603174603,
-          "sha256": "4a1394611fca2f18f30cd0c77244a76543830b3772f10f15fbf1a613253c133f",
           "ipa": "ɪə",
           "phonemes": [
             "ia"
           ],
-          "synthesisInput": "I@",
-          "synthesisRate": 115,
-          "activeDuration": 0.4203174603174603
+          "duration": 0.7523356009070294,
+          "sha256": "a8f4672b4965765858b464f53a694018cfb75d334b7bdeaf322bd47d637af598",
+          "activeDuration": 0.4980498866213152,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ɪə_isolation.mp3",
+          "sourceSha256": "d2965baf916bb09cb5c98fb4869cd36fffc70d797b28a14f2f0ec9578239e75c"
         },
         "ipa-ea": {
-          "duration": 0.7603628117913832,
-          "sha256": "81cec35d5e35701570ed8a5d854611eccb19b8679cb6c8ccd6d07994f8388a41",
           "ipa": "eə",
           "phonemes": [
             "ea"
           ],
-          "synthesisInput": "e@",
-          "synthesisRate": 115,
-          "activeDuration": 0.4803174603174603
+          "duration": 0.8050793650793651,
+          "sha256": "2053ac1b6bac39f35a8ba46a7d0e90d8bef52d500fb44f631a5ffe2e0959b002",
+          "activeDuration": 0.5374149659863946,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "eə_isolation.mp3",
+          "sourceSha256": "f48d62a61944442b0e419d2cb140e7c9dda3fe2f14eb847aee0c4da00d3c373f"
         },
         "ipa-ua": {
-          "duration": 0.7003174603174603,
-          "sha256": "7fbc9860894bae3784a0dcb0721a925f47a4c3f9eb8abbaa0878ec5e825e1393",
           "ipa": "ʊə",
           "phonemes": [
             "ua"
           ],
-          "synthesisInput": "U@",
-          "synthesisRate": 115,
-          "activeDuration": 0.4198185941043084
+          "duration": 0.6647619047619048,
+          "sha256": "3a495141dc29cedfef72cd5b2c1c6ea8d43021143d191d3acc1530e7fcb881e6",
+          "activeDuration": 0.43718820861678004,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ʊə_isolation.mp3",
+          "sourceSha256": "68b97144489945ddca08bd8b0aff98e45b5399187d7200f94c419bdd858aab71"
         },
         "ipa-p": {
-          "duration": 0.6401360544217687,
-          "sha256": "f191d59d90230941dcf020aca2e1d8481dff42699834b5e5690c22a55dc2d8f3",
           "ipa": "p",
           "phonemes": [
             "p"
           ],
-          "synthesisInput": "p",
-          "synthesisRate": 115,
-          "activeDuration": 0.1800907029478458
+          "duration": 0.532562358276644,
+          "sha256": "fb2184e9b6797cd1377ed8668383ab641bafccc660ecd234e5b7e3016c754ee1",
+          "activeDuration": 0.45160997732426306,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "p_isolation.mp3",
+          "sourceSha256": "28bfb8d9aa64ede9305212eee397af040cee2a2231e6f4ca908180301b8ecce1"
         },
         "ipa-b": {
-          "duration": 0.520045351473923,
-          "sha256": "02a642c5d319f6ee92c42a2df323cccd2994986a8b316054eb46a7ec03d408c9",
           "ipa": "b",
           "phonemes": [
             "b"
           ],
-          "synthesisInput": "b",
-          "synthesisRate": 115,
-          "activeDuration": 0.060045351473922905
+          "duration": 0.517233560090703,
+          "sha256": "4e1ab2e36c8ec9ad9874bd15a527372a172969a33dbe6ae99cecc467228d1aa9",
+          "activeDuration": 0.2998639455782313,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "b_isolation.mp3",
+          "sourceSha256": "49d539f3bf5c51a6464b59ef57b8037f1f682d20c6935565a96d8d96e19108e8"
         },
         "ipa-t": {
-          "duration": 0.5961451247165533,
-          "sha256": "939e15a01dbbab34d7f98931df4e1f2c911f048c75b1df98b47692417c1bf4ac",
           "ipa": "t",
           "phonemes": [
             "t"
           ],
-          "synthesisInput": "t",
-          "synthesisRate": 115,
-          "activeDuration": 0.12612244897959185
+          "duration": 0.5068480725623583,
+          "sha256": "f736061ca7278355cef9bd38aa86f14c306f5a88f13cd5692c0a0ba3b748a06e",
+          "activeDuration": 0.336281179138322,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "t_isolation.mp3",
+          "sourceSha256": "7de8392c7849c03155f0307263fc35385dd4a0cc21eb3ab3ac2037c08743f4f0"
         },
         "ipa-d": {
-          "duration": 0.520045351473923,
-          "sha256": "59f8feda5bab32a673dd49e6f5ac9bdb262cdcccb26317d2c07ef4e2e5ee164e",
           "ipa": "d",
           "phonemes": [
             "d"
           ],
-          "synthesisInput": "d",
-          "synthesisRate": 115,
-          "activeDuration": 0.048798185941043085
+          "duration": 0.5463038548752834,
+          "sha256": "c97a04dc1056ed851cfd1aff274818ed53b08d964b1aa0a62f59d32f68763d0a",
+          "activeDuration": 0.2998185941043084,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "d_isolation.mp3",
+          "sourceSha256": "2c5888848c78796357b7d18e775fabc70e2cc3de820eda0c89cf2f44f8ca36e7"
         },
         "ipa-k": {
-          "duration": 0.5961451247165533,
-          "sha256": "6846a2b3de14c3947db7c525eb37e25fd37cb8815e3b7bc3b1f5be0590d76b95",
           "ipa": "k",
           "phonemes": [
             "k"
           ],
-          "synthesisInput": "k",
-          "synthesisRate": 115,
-          "activeDuration": 0.12603174603174602
+          "duration": 0.5039909297052154,
+          "sha256": "9e2617a79114b770b20159d456734615cb8332bef6187811297803f9bf561e66",
+          "activeDuration": 0.37201814058956917,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "k_isolation.mp3",
+          "sourceSha256": "7a5b7f2e5d51034dadb3f9c76b8803f2c5f296505a19381dbe53468ef3906cd1"
         },
         "ipa-g": {
-          "duration": 0.5404081632653062,
-          "sha256": "612161deaade0c78aabe147a509c12b1153ce573756853a43f90c03e5e1665fd",
           "ipa": "g",
           "phonemes": [
             "g"
           ],
-          "synthesisInput": "g",
-          "synthesisRate": 115,
-          "activeDuration": 0.05052154195011338
+          "duration": 0.5714285714285714,
+          "sha256": "79d70c4f41c359d188d0897e2e566cf9dccc4e12b8a3c143c2b6a13332cc1fce",
+          "activeDuration": 0.3054875283446712,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "g_isolation.mp3",
+          "sourceSha256": "057c53b770cd7164fdff620b5559ef660fc85840904c8bf31e6365323125142a"
         },
         "ipa-f": {
-          "duration": 0.4601360544217687,
-          "sha256": "8f700f0de18705fd48a148a089dcbc0b7a8ffae3494b385695a8e908495abe24",
           "ipa": "f",
           "phonemes": [
             "f"
           ],
-          "synthesisInput": "f",
-          "synthesisRate": 115,
-          "activeDuration": 0.18013605442176872
+          "duration": 0.7165532879818595,
+          "sha256": "64cbea439f6b2ffcf6698e8b0997436c82d7586831d9f9d145fc8e1bda9fcb05",
+          "activeDuration": 0.5976417233560091,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "f_isolation.mp3",
+          "sourceSha256": "442e3c37cc9acaff5f89e3953d4d97535ca41cd9a64658ad516bbed8063190fb"
         },
         "ipa-v": {
-          "duration": 0.39310657596371884,
-          "sha256": "c6274e5c4968bd94e2b73e531b5a42fbdb7d06c41c98ec351a1ca296af658c57",
           "ipa": "v",
           "phonemes": [
             "v"
           ],
-          "synthesisInput": "v",
-          "synthesisRate": 115,
-          "activeDuration": 0.09287981859410431
+          "duration": 0.7657596371882086,
+          "sha256": "078f2ec7f31d53e7b5c438ac24f05268187bc5b54e8609f25f235e4a41f9c48f",
+          "activeDuration": 0.6380498866213152,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "v_isolation.mp3",
+          "sourceSha256": "2d96602116a5f4d754f70c859883200a183ef42975bc031610619d2661620e28"
         },
         "ipa-theta": {
-          "duration": 0.4325170068027211,
-          "sha256": "e132f4897e258b4a7434836d84cc2bd3305291cfe00a4f5b3f9b5313c8903306",
           "ipa": "θ",
           "phonemes": [
             "theta"
           ],
-          "synthesisInput": "T",
-          "synthesisRate": 115,
-          "activeDuration": 0.14244897959183672
+          "duration": 0.7396825396825397,
+          "sha256": "97643a1aed07ca2ae6783bb92acf8f1714afc18aaa4db54b1179e350b0b433aa",
+          "activeDuration": 0.699047619047619,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "θ_isolation.mp3",
+          "sourceSha256": "78322d27492aa2c9988f7c9baeda087c1008a3d040426fe1b571536a2e69187a"
         },
         "ipa-dh": {
-          "duration": 0.39310657596371884,
-          "sha256": "1b41db53966835383cc9fd99ffc5fc672af7f7521f12b08207f5b34d6914acc8",
           "ipa": "ð",
           "phonemes": [
             "dh"
           ],
-          "synthesisInput": "D",
-          "synthesisRate": 115,
-          "activeDuration": 0.08798185941043084
+          "duration": 0.8698866213151928,
+          "sha256": "96c7ace834f7374736ab02c9abb0aae7f36b0da6e9debac6485c034adcde5a36",
+          "activeDuration": 0.7987301587301587,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ð_isolation.mp3",
+          "sourceSha256": "6f559d8bbded39415d56e44cf134437784fb9f5967bb67c0219514cfe90eef3c"
         },
         "ipa-s": {
-          "duration": 0.4531519274376417,
-          "sha256": "618401ac2b8072c65ab974685acc8fc16fde5b970d75aecc5e75332505ef58b9",
           "ipa": "s",
           "phonemes": [
             "s"
           ],
-          "synthesisInput": "s",
-          "synthesisRate": 115,
-          "activeDuration": 0.16317460317460317
+          "duration": 0.7873922902494331,
+          "sha256": "d71e4d79adba7ad7bf89a178d4fe09a66776cf79d16796d977d04d1d743441c4",
+          "activeDuration": 0.5211791383219955,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "s_isolation.mp3",
+          "sourceSha256": "e78a11091752b7e180b3b9c0f350a2dfeb6504afc62fbb400d038018d1fb787b"
         },
         "ipa-z": {
-          "duration": 0.4601360544217687,
-          "sha256": "4e8b1bb59d662ff3efcc05029657f06483ac9e1209e006f17b98ed0b7ba52faf",
           "ipa": "z",
           "phonemes": [
             "z"
           ],
-          "synthesisInput": "z",
-          "synthesisRate": 115,
-          "activeDuration": 0.18
+          "duration": 0.9151020408163265,
+          "sha256": "4373511e27e90e06b1fb12b0d5658a4bb9d3222da311c297c2dd878f98449ae7",
+          "activeDuration": 0.6139682539682539,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "z_isolation.mp3",
+          "sourceSha256": "e1987c6dccf4273adbf3029e9c95c450e51054cd28e0562afa8b9ab962ab88b3"
         },
         "ipa-sh": {
-          "duration": 0.4601360544217687,
-          "sha256": "3c5165655ab2041dafc98d046d79381f074591f1de349d7d48a0f06df789f49b",
           "ipa": "ʃ",
           "phonemes": [
             "sh"
           ],
-          "synthesisInput": "S",
-          "synthesisRate": 115,
-          "activeDuration": 0.18013605442176872
+          "duration": 0.8800453514739229,
+          "sha256": "369b3dcd5fde30742c1b4cce07b51f0ea9a1670f8459d01844d20360225cb92e",
+          "activeDuration": 0.6648526077097505,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ʃ_isolation.mp3",
+          "sourceSha256": "d66221332c1930959ccfd3d6e2ce8073a1ccc3d190b0f417f54c80d7ae4b3647"
         },
         "ipa-zh": {
-          "duration": 0.4000907029478458,
-          "sha256": "6b0b4d421c019efd2781098bf1ffb62907d912185a3bed516e7af97a8b0a54d8",
           "ipa": "ʒ",
           "phonemes": [
             "zh"
           ],
-          "synthesisInput": "Z",
-          "synthesisRate": 115,
-          "activeDuration": 0.10412698412698412
+          "duration": 0.8624489795918368,
+          "sha256": "6c0f30522c4c093be23d0d2d04a3e7b9597ad107f0a7ecffa22921145bdbafef",
+          "activeDuration": 0.653968253968254,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ʒ_isolation.mp3",
+          "sourceSha256": "f7626eaa342181c3810255b9f397126cc4ed4cd585fca8f98619afcd5db5827d"
         },
         "ipa-h": {
-          "duration": 0.3927891156462585,
-          "sha256": "e08cc73c9cd07b6af3ed04338cf7dea749c9dfca808909d5c497bd30b829f4c6",
           "ipa": "h",
           "phonemes": [
             "h"
           ],
-          "synthesisInput": "h",
-          "synthesisRate": 115,
-          "activeDuration": 0.09682539682539683
+          "duration": 0.6067120181405896,
+          "sha256": "0671698aa18fdcf812bca37f61eaa9dbd0c5eda54304e53552afd856abeed07f",
+          "activeDuration": 0.49011337868480725,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "h_isolation.mp3",
+          "sourceSha256": "d1c292d20ceee8911099ce6ef180808e6a7b208ee17716a4d6b3f219cbc6ebb0"
         },
         "ipa-ch": {
-          "duration": 0.5961451247165533,
-          "sha256": "87dab5aaa6c553da1014682f96861b8ce4c837b105d92edebb8882ff06acb326",
           "ipa": "tʃ",
           "phonemes": [
             "ch"
           ],
-          "synthesisInput": "tS",
-          "synthesisRate": 115,
-          "activeDuration": 0.1361451247165533
+          "duration": 0.5621768707482994,
+          "sha256": "0fb9c0dfdf9e8ba228fc2349d71116f9f61d80e8f405186dc68ff12e3fd4917c",
+          "activeDuration": 0.31192743764172337,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "tʃ_isolation.mp3",
+          "sourceSha256": "48604dcc33cd8828f1356a5273a407638b80e9bf48e0ac90558a82ac844364f2"
         },
         "ipa-jh": {
-          "duration": 0.5800907029478458,
-          "sha256": "d1294e9b5ad86e607b9a26680f6e6e6de5d1258713488dc7f3f01023f755957d",
           "ipa": "dʒ",
           "phonemes": [
             "jh"
           ],
-          "synthesisInput": "dZ",
-          "synthesisRate": 115,
-          "activeDuration": 0.10090702947845805
+          "duration": 0.620498866213152,
+          "sha256": "ed6344836fa55908f1a488f0d467f5cbcf3dfa8e1e0b963bee192eb439f98c9e",
+          "activeDuration": 0.4163718820861678,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "dʒ_isolation.mp3",
+          "sourceSha256": "c316cf57e71441a87a8899d3673617282f58476c9351a092e7ced33745372dba"
         },
         "ipa-m": {
-          "duration": 0.3400453514739229,
-          "sha256": "26de227d9ee235fe0d0330d349b30ef217758573adef8415a11170f9d4e06b8b",
           "ipa": "m",
           "phonemes": [
             "m"
           ],
-          "synthesisInput": "m",
-          "synthesisRate": 115,
-          "activeDuration": 0.06
+          "duration": 0.910657596371882,
+          "sha256": "dbb8e8104f357a944e918a823a6d759e79e9462162f9719f02a5f014ab08c5bb",
+          "activeDuration": 0.7267573696145124,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "m_isolation.mp3",
+          "sourceSha256": "789e82fe37ec5a23d0ba3e619ff396894ae5b5c861e6051748c51214dff25f82"
         },
         "ipa-n": {
-          "duration": 0.3400453514739229,
-          "sha256": "3e2be5347525750de2399f06d2fe7e99cb0e829f7cbdcc2e0ff145c17b2a5c35",
           "ipa": "n",
           "phonemes": [
             "n"
           ],
-          "synthesisInput": "n",
-          "synthesisRate": 115,
-          "activeDuration": 0.03197278911564626
+          "duration": 0.9338321995464852,
+          "sha256": "3ad83d4ccb185f1716c5b57ccfb1a7622a22713a0abcfb2862e9a9677865be74",
+          "activeDuration": 0.7097052154195012,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "n_isolation.mp3",
+          "sourceSha256": "72ad1098d692799381dc54e4d1f86c97174132c5b8a938a20199fc1cf7668dbc"
         },
         "ipa-ng": {
-          "duration": 0.3400453514739229,
-          "sha256": "1dbd4cbe70fa2547cb7c8ec86daac2fefb4cfd74b6ddc879a1c3815173f06433",
           "ipa": "ŋ",
           "phonemes": [
             "ng"
           ],
-          "synthesisInput": "N",
-          "synthesisRate": 115,
-          "activeDuration": 0.060045351473922905
+          "duration": 1.0120181405895692,
+          "sha256": "6f2607405534177272acf382b169cafcdbf6e404cd982906f40bcd24336142aa",
+          "activeDuration": 0.7796371882086168,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ŋ_isolation.mp3",
+          "sourceSha256": "e077084d1dac92e9a3cb65a17ed4818245348d378d419e383cc723463bd2e73e"
         },
         "ipa-l": {
-          "duration": 0.3979591836734694,
-          "sha256": "2ba4ba9d2bcb04556dbb46db6bf74f8a5295764465a7937579168d8e309e305b",
           "ipa": "l",
           "phonemes": [
             "l"
           ],
-          "synthesisInput": "l",
-          "synthesisRate": 115,
-          "activeDuration": 0.08975056689342403
+          "duration": 0.9426757369614512,
+          "sha256": "1161a81e592be3439ff9f4df6779f65a0df4971f1d3eb9b3df026c0f345a9b99",
+          "activeDuration": 0.879092970521542,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "l_isolation.mp3",
+          "sourceSha256": "cee087fb33b31a01de741d154ac62fcb78d5c9131986c6a7ef8bc6aff7228948"
         },
         "ipa-r": {
-          "duration": 0.37065759637188206,
-          "sha256": "a13502de7e58c0f05cc5a0b4f1841b408cb2bbf9ae97739d20183c60a73ed1d5",
           "ipa": "r",
           "phonemes": [
             "r"
           ],
-          "synthesisInput": "r",
-          "synthesisRate": 115,
-          "activeDuration": 0.06068027210884354
+          "duration": 0.6917460317460318,
+          "sha256": "a4890af37a74d80c6a62c24d7abaa062ec12d1614cdca570a53b4b5f2a15ca13",
+          "activeDuration": 0.5471201814058957,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "r_isolation.mp3",
+          "sourceSha256": "2392f2385569f54354c3a6ec1f3b24cae92125022c960936efef45f3137eeb4a"
         },
         "ipa-j": {
-          "duration": 0.38639455782312926,
-          "sha256": "eeec61aefb991bb3c7dd302815cc8f43eb57afb1314dd5e027111826745b2193",
           "ipa": "j",
           "phonemes": [
             "j"
           ],
-          "synthesisInput": "j",
-          "synthesisRate": 115,
-          "activeDuration": 0.07659863945578231
+          "duration": 0.6737414965986395,
+          "sha256": "c877b0193e877548253d2324eece87a4e913e1988303b5abde897e6b41119082",
+          "activeDuration": 0.4388662131519274,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "j_isolation.mp3",
+          "sourceSha256": "35db1f2ed252dcfc2967d064973529f7df5f0f8474e93891ae28ddf034f45d53"
         },
         "ipa-w": {
-          "duration": 0.4000907029478458,
-          "sha256": "4187d23a0f75922df41e5fc90d3a2574d40f0f4776c476da3502e73fab78a880",
           "ipa": "w",
           "phonemes": [
             "w"
           ],
-          "synthesisInput": "w",
-          "synthesisRate": 115,
-          "activeDuration": 0.09133786848072563
-        },
-        "ipa-ts": {
-          "duration": 0.7602267573696145,
-          "sha256": "5dccfb035b62d4302e4276a23ba383f2d1380900b72e9b0d3dfc09c8509bae1e",
-          "ipa": "ts",
-          "phonemes": [
-            "ts"
-          ],
-          "synthesisInput": "ts",
-          "synthesisRate": 115,
-          "activeDuration": 0.3002267573696145
-        },
-        "ipa-dz": {
-          "duration": 0.6401360544217687,
-          "sha256": "88781c0af18d898ea964d9334c383214e1bdd98fa922f3d145de789b209c6b8c",
-          "ipa": "dz",
-          "phonemes": [
-            "dz"
-          ],
-          "synthesisInput": "dz",
-          "synthesisRate": 115,
-          "activeDuration": 0.1800907029478458
-        },
-        "ipa-tr": {
-          "duration": 0.7001814058956916,
-          "sha256": "17fe5b7831029e6418ccd2a56ec6a55bd7c1235a54a2ffa87e3203b15c8d435a",
-          "ipa": "tr",
-          "phonemes": [
-            "tr"
-          ],
-          "synthesisInput": "tr",
-          "synthesisRate": 115,
-          "activeDuration": 0.2398639455782313
-        },
-        "ipa-dr": {
-          "duration": 0.5800907029478458,
-          "sha256": "369b52d0ac0fde0096a5171117f863c7f4ed4706d9d6e4d658024b5e3f4ac362",
-          "ipa": "dr",
-          "phonemes": [
-            "dr"
-          ],
-          "synthesisInput": "dr",
-          "synthesisRate": 115,
-          "activeDuration": 0.09392290249433106
+          "duration": 0.5831746031746031,
+          "sha256": "42716a9278cae1a72b123b017d8cf82064b3c945497bb87542105db6b0e6f8a5",
+          "activeDuration": 0.35020408163265304,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "w_isolation.mp3",
+          "sourceSha256": "57844d9e74763d625c81fd03b8899118927047de07b7ce9342cf0b8a455feaeb"
         },
         "letter-A": {
           "ipa": "eɪ",
@@ -1022,532 +1022,532 @@
       "engineVoice": "en+m3",
       "entries": {
         "ipa-i": {
-          "duration": 0.6952380952380952,
-          "sha256": "a799c39f5a02ba13cd9cbe6827e551bf278c2c859589f08dda18313a9ec38996",
           "ipa": "iː",
           "phonemes": [
             "i"
           ],
-          "synthesisInput": "'i:",
-          "synthesisRate": 95,
-          "activeDuration": 0.39718820861678006
+          "duration": 0.7652154195011338,
+          "sha256": "4142b59cc88f8ac1121697c0afa9441615048dd24ddaff1824cfddb3cf368c69",
+          "activeDuration": 0.6268934240362812,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "iː_isolation.mp3",
+          "sourceSha256": "afd581168f03d7b64a2d4d35bb07349eb5f32b3be357f7895a7e60a81f1fc5d2"
         },
         "ipa-ih": {
-          "duration": 0.44231292517006804,
-          "sha256": "a7d28e351fad731c2667b4dd9c612ca306bc55948d1b4b9d4f07da6416bd7cfc",
           "ipa": "ɪ",
           "phonemes": [
             "ih"
           ],
-          "synthesisInput": "'I",
-          "synthesisRate": 170,
-          "activeDuration": 0.15519274376417233
+          "duration": 0.5813605442176871,
+          "sha256": "3a0d79db9827360cabd23997a0f202cfbafc9fd96201e29aa0ffcf0cd38a1265",
+          "activeDuration": 0.4634467120181406,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ɪ_isolation.mp3",
+          "sourceSha256": "ba85026e8711189f196f1175aa12c31a30b5de9545df7d1dff4f62ab429a6a3f"
         },
         "ipa-e": {
-          "duration": 0.4740589569160998,
-          "sha256": "0f23a0853a42eba11c390457bacafda618e30321e4244edab9ee31739d5bca9d",
           "ipa": "e",
           "phonemes": [
             "e"
           ],
-          "synthesisInput": "'e",
-          "synthesisRate": 170,
-          "activeDuration": 0.18698412698412697
+          "duration": 0.6534240362811792,
+          "sha256": "1d2c6a307debd2a8e24b6ba5f2038b4cbc13b2f9f14cca69c095d4cefbb19549",
+          "activeDuration": 0.3724263038548753,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "e_isolation.mp3",
+          "sourceSha256": "21798cf9f7e90ec748cb412bb5f4edf832eeba56da82496890579ba47af85e4b"
         },
         "ipa-ae": {
-          "duration": 0.47555555555555556,
-          "sha256": "23665649b99d32e0828ee020df2348ceab3908a74a042f2f7dbab1e29c112ba2",
           "ipa": "æ",
           "phonemes": [
             "ae"
           ],
-          "synthesisInput": "'a",
-          "synthesisRate": 170,
-          "activeDuration": 0.18857142857142858
+          "duration": 0.6419501133786848,
+          "sha256": "8df72573c9bd73a9c59fad11d9b333cb4e78e2bfb733ed3c6921d2202c7724e3",
+          "activeDuration": 0.402312925170068,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "æ_isolation.mp3",
+          "sourceSha256": "50a3c2fec98ec9cb92c7efc23d33ec9471bcbc7379b2e3619c36c3bf1af004fe"
         },
         "ipa-ah": {
-          "duration": 0.7951473922902494,
-          "sha256": "28695acae454ae2c7d23f2baa5cd6721f4db8598ec1562fe9fb4bbe67558b83b",
           "ipa": "ɑː",
           "phonemes": [
             "ah"
           ],
-          "synthesisInput": "'A:",
-          "synthesisRate": 95,
-          "activeDuration": 0.49714285714285716
+          "duration": 0.8403174603174604,
+          "sha256": "10fc084085b46a48bcd5b792cb1f343712e5085e0f500ddf432afe4e7dd05865",
+          "activeDuration": 0.5867120181405896,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ɑː_isolation.mp3",
+          "sourceSha256": "64ef578f8fdae27acd198ef1f1653f2be7178bbd5efa0ad0e379d2c5b37995b6"
         },
         "ipa-o": {
-          "duration": 0.45328798185941044,
-          "sha256": "6a565da784c514d9ca4d99927df57623c673ef107ba68da79e5566eecc6a474e",
           "ipa": "ɒ",
           "phonemes": [
             "o"
           ],
-          "synthesisInput": "'0",
-          "synthesisRate": 170,
-          "activeDuration": 0.16630385487528346
+          "duration": 0.6958730158730159,
+          "sha256": "219dad7f4b7b57f2e77e7df16287905fab9218500b22030623b5f61021ca65e2",
+          "activeDuration": 0.4944671201814059,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ɒ_isolation.mp3",
+          "sourceSha256": "f5181ace03a6dd63c9c6b43d1e98e6721907abc787c336a664866ed944649260"
         },
         "ipa-aw": {
-          "duration": 0.7946938775510204,
-          "sha256": "98b5d656f5135fe06166d5613481f43af6f791883fd6a2685b6057a026a4f600",
           "ipa": "ɔː",
           "phonemes": [
             "aw"
           ],
-          "synthesisInput": "'O:",
-          "synthesisRate": 95,
-          "activeDuration": 0.4966893424036281
+          "duration": 0.8459863945578231,
+          "sha256": "07b51ea3b817d6ff3c35a02cee71aa1c92b27b91c64f87f5ad60f89dc12c7893",
+          "activeDuration": 0.5986394557823129,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ɔː_isolation.mp3",
+          "sourceSha256": "f43edcf6923b432b0ed49ae8d5c4fb710245a9df7e4ef04efb700804f7113358"
         },
         "ipa-uu": {
-          "duration": 0.46435374149659864,
-          "sha256": "2ed359eed59c47a41e8d3a2d5ff972e235483f9c72259dca2cf9031eccbc49a5",
           "ipa": "ʊ",
           "phonemes": [
             "uu"
           ],
-          "synthesisInput": "'U",
-          "synthesisRate": 170,
-          "activeDuration": 0.17732426303854876
+          "duration": 0.5861224489795919,
+          "sha256": "6bd3c8a7fa2ef51ef9cb3b6a4c99bcfd985285a207fffe766260dd321665b5fe",
+          "activeDuration": 0.37759637188208617,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ʊ_isolation.mp3",
+          "sourceSha256": "4dbc19967a6fc7c6d142f2d7a7306ebdef8e6b3453ffb9dada03291837a0eddc"
         },
         "ipa-u": {
-          "duration": 0.76140589569161,
-          "sha256": "fe08f9c544cee4edeb765243325a7abda16eb81e57f5821e77957a6af060adef",
           "ipa": "uː",
           "phonemes": [
             "u"
           ],
-          "synthesisInput": "'u:",
-          "synthesisRate": 95,
-          "activeDuration": 0.4633560090702948
+          "duration": 0.8138321995464852,
+          "sha256": "d94630548135e0ab3bb4c7b52c41a166b46f9e9c799c9b357b990dd9181e5527",
+          "activeDuration": 0.611156462585034,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "uː_isolation.mp3",
+          "sourceSha256": "9d99cb1024e063e17473faf5c8f5b012a40965b42bcd496045c07311b7c40b4a"
         },
         "ipa-uh": {
-          "duration": 0.4532426303854875,
-          "sha256": "29d14d34043860d2315cc124267e558cf94c0c5e8885150e6769ed9bcae46b59",
           "ipa": "ʌ",
           "phonemes": [
             "uh"
           ],
-          "synthesisInput": "'V",
-          "synthesisRate": 170,
-          "activeDuration": 0.16621315192743763
+          "duration": 0.649750566893424,
+          "sha256": "79951062d51044886ec6dcca2c2c2c9d6d36a5a0a7191aeaca2b9f1b23807995",
+          "activeDuration": 0.47541950113378684,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ʌ_isolation.mp3",
+          "sourceSha256": "4651a859db067befdc152a29aaccb58ac55ab6ffc57d3f5ed43783c4120c570a"
         },
         "ipa-er": {
-          "duration": 0.7615873015873016,
-          "sha256": "0769d1b3170677978cae23197722e23b047d5f3cb8aab2dd7d71d65bdd15bba1",
           "ipa": "ɜː",
           "phonemes": [
             "er"
           ],
-          "synthesisInput": "'3:",
-          "synthesisRate": 95,
-          "activeDuration": 0.4634920634920635
+          "duration": 0.8225850340136054,
+          "sha256": "2a8a9f37dd64492c349670c2842a318015b92a7815b1c66b8e702a2e788deabc",
+          "activeDuration": 0.6329251700680272,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ɜː_isolation.mp3",
+          "sourceSha256": "3314628f00ddb6bd5bb4dcb098c9c6a49a4100025bfe1c00bdfcd574934e11ff"
         },
         "ipa-schwa": {
-          "duration": 0.4476643990929705,
-          "sha256": "c96c59eb7a2d8629124d1de4b8cffff24dcd053b311fd6592713e62dfe13c7ed",
           "ipa": "ə",
           "phonemes": [
             "schwa"
           ],
-          "synthesisInput": "@",
-          "synthesisRate": 170,
-          "activeDuration": 0.16068027210884353
+          "duration": 0.6469387755102041,
+          "sha256": "d440bb0a98a057780c136840c19c0545e049a42080754dd0ed59f41e5bfe9a45",
+          "activeDuration": 0.43174603174603177,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ə_isolation.mp3",
+          "sourceSha256": "f2f2edeb43159cab5918392361bd63343e0282075e24f150fa650cd73237ae20"
         },
         "ipa-ei": {
-          "duration": 0.6459863945578231,
-          "sha256": "5c0a1e64403fa40ec6bd12967c6c29c35d3fad91bc9a36d1332f5a2cb8d2d7cc",
           "ipa": "eɪ",
           "phonemes": [
             "ei"
           ],
-          "synthesisInput": "eI",
-          "synthesisRate": 115,
-          "activeDuration": 0.3518820861678005
+          "duration": 0.7442630385487529,
+          "sha256": "4cdb24ea0c7a2a74373757cf96869009a466f76da13c5a2e4101017993ba8dfe",
+          "activeDuration": 0.5473015873015873,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "eɪ_isolation.mp3",
+          "sourceSha256": "d780237b60f6ab365966e88caae049a9e6fd4d303f3aebd89772059f80211c56"
         },
         "ipa-ai": {
-          "duration": 0.6959183673469388,
-          "sha256": "14bbca658b34a00cf0914c9d2a91dcaae431484199cda1755a0251dfb8e0de54",
           "ipa": "aɪ",
           "phonemes": [
             "ai"
           ],
-          "synthesisInput": "aI",
-          "synthesisRate": 115,
-          "activeDuration": 0.40190476190476193
+          "duration": 0.7827664399092971,
+          "sha256": "56685758630f9dd3f08aa654b233d8307fa77a6e23a0a3be13fe10794c38e4ae",
+          "activeDuration": 0.5292517006802722,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "aɪ_isolation.mp3",
+          "sourceSha256": "49be91968bdc3e72d6f43e365161399f8e4e7929da1caf786807ec719edfbed7"
         },
         "ipa-oi": {
-          "duration": 0.6760090702947846,
-          "sha256": "61197a5fd0ea7e8357a98015f2bff18834cbb7008dc3be5a30861563065c21e9",
           "ipa": "ɔɪ",
           "phonemes": [
             "oi"
           ],
-          "synthesisInput": "OI",
-          "synthesisRate": 115,
-          "activeDuration": 0.3820408163265306
+          "duration": 0.7579138321995464,
+          "sha256": "1bac2f9a15e3274d5030cecf30d950250957290cecc7083b16024b03bd09d65a",
+          "activeDuration": 0.5137414965986394,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ɔɪ_isolation.mp3",
+          "sourceSha256": "f0f4be1a37f602a70762b2a8be24638da1c779a9fa84c28f44a8d401064c731e"
         },
         "ipa-au": {
-          "duration": 0.6858956916099773,
-          "sha256": "00da0186546da44832ebf4ca855f32a4886fab10d343abec2af1e89fbb40af8e",
           "ipa": "aʊ",
           "phonemes": [
             "au"
           ],
-          "synthesisInput": "aU",
-          "synthesisRate": 115,
-          "activeDuration": 0.39192743764172333
+          "duration": 0.8008163265306123,
+          "sha256": "1a2dedb92b677ee6ab53996dedb83426821034decd3ae16161a5d171865dd872",
+          "activeDuration": 0.5482993197278911,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "aʊ_isolation.mp3",
+          "sourceSha256": "afa5f6a2216aa35f1757164b5c92077ee83262d4e82f7dbd556a065753bee0f7"
         },
         "ipa-ou": {
-          "duration": 0.6656689342403628,
-          "sha256": "62176c6fb5df8d2da2fdd1fdce6e48a682936565f7eebb3e2aec9391e979441b",
           "ipa": "əʊ",
           "phonemes": [
             "ou"
           ],
-          "synthesisInput": "@U",
-          "synthesisRate": 115,
-          "activeDuration": 0.3713832199546485
+          "duration": 0.7541950113378685,
+          "sha256": "80b74e0de5a9f1919046e1da85c91d9729a887c9951a31dd60f385feaed53d79",
+          "activeDuration": 0.5583673469387755,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "əʊ_isolation.mp3",
+          "sourceSha256": "6e556574466d26f73c14113e9f19803c39d19c1fc3ecbe7146db6b5bf300bd14"
         },
         "ipa-ia": {
-          "duration": 0.6350566893424037,
-          "sha256": "e97c430b8b2fbbd2653a2b25a1563569025f32537bf6df7924916911e15b083f",
           "ipa": "ɪə",
           "phonemes": [
             "ia"
           ],
-          "synthesisInput": "I@",
-          "synthesisRate": 115,
-          "activeDuration": 0.34095238095238095
+          "duration": 0.7523356009070294,
+          "sha256": "a8f4672b4965765858b464f53a694018cfb75d334b7bdeaf322bd47d637af598",
+          "activeDuration": 0.4980498866213152,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ɪə_isolation.mp3",
+          "sourceSha256": "d2965baf916bb09cb5c98fb4869cd36fffc70d797b28a14f2f0ec9578239e75c"
         },
         "ipa-ea": {
-          "duration": 0.6857142857142857,
-          "sha256": "22cf6423b5298d552a44eec96370196136a3f341f6f0836b1b0729ae155ff3ed",
           "ipa": "eə",
           "phonemes": [
             "ea"
           ],
-          "synthesisInput": "e@",
-          "synthesisRate": 115,
-          "activeDuration": 0.39165532879818593
+          "duration": 0.8050793650793651,
+          "sha256": "2053ac1b6bac39f35a8ba46a7d0e90d8bef52d500fb44f631a5ffe2e0959b002",
+          "activeDuration": 0.5374149659863946,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "eə_isolation.mp3",
+          "sourceSha256": "f48d62a61944442b0e419d2cb140e7c9dda3fe2f14eb847aee0c4da00d3c373f"
         },
         "ipa-ua": {
-          "duration": 0.6363718820861678,
-          "sha256": "5f6a1eb51e405b1f0924262c3788130a9db0068ececc628147e16e1b79f44fc2",
           "ipa": "ʊə",
           "phonemes": [
             "ua"
           ],
-          "synthesisInput": "U@",
-          "synthesisRate": 115,
-          "activeDuration": 0.34235827664399093
+          "duration": 0.6647619047619048,
+          "sha256": "3a495141dc29cedfef72cd5b2c1c6ea8d43021143d191d3acc1530e7fcb881e6",
+          "activeDuration": 0.43718820861678004,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ʊə_isolation.mp3",
+          "sourceSha256": "68b97144489945ddca08bd8b0aff98e45b5399187d7200f94c419bdd858aab71"
         },
         "ipa-p": {
-          "duration": 0.5773696145124717,
-          "sha256": "0d79d04ec1a4e4c12efc628bf1befc223d0cd6c423ce03ac1095de7ebfe1c261",
           "ipa": "p",
           "phonemes": [
             "p"
           ],
-          "synthesisInput": "p",
-          "synthesisRate": 115,
-          "activeDuration": 0.09342403628117914
+          "duration": 0.532562358276644,
+          "sha256": "fb2184e9b6797cd1377ed8668383ab641bafccc660ecd234e5b7e3016c754ee1",
+          "activeDuration": 0.45160997732426306,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "p_isolation.mp3",
+          "sourceSha256": "28bfb8d9aa64ede9305212eee397af040cee2a2231e6f4ca908180301b8ecce1"
         },
         "ipa-b": {
-          "duration": 0.5112018140589569,
-          "sha256": "a05d0d35db77f0a059d0058f78e3df787f60ea5340ed0f52b86284db46cac40f",
           "ipa": "b",
           "phonemes": [
             "b"
           ],
-          "synthesisInput": "b",
-          "synthesisRate": 115,
-          "activeDuration": 0.03723356009070295
+          "duration": 0.517233560090703,
+          "sha256": "4e1ab2e36c8ec9ad9874bd15a527372a172969a33dbe6ae99cecc467228d1aa9",
+          "activeDuration": 0.2998639455782313,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "b_isolation.mp3",
+          "sourceSha256": "49d539f3bf5c51a6464b59ef57b8037f1f682d20c6935565a96d8d96e19108e8"
         },
         "ipa-t": {
-          "duration": 0.5389115646258503,
-          "sha256": "3d57c9cd7fabf47c6a1818c7545b929aa902cfa77fccc51d03593597928b5ced",
           "ipa": "t",
           "phonemes": [
             "t"
           ],
-          "synthesisInput": "t",
-          "synthesisRate": 115,
-          "activeDuration": 0.054965986394557825
+          "duration": 0.5068480725623583,
+          "sha256": "f736061ca7278355cef9bd38aa86f14c306f5a88f13cd5692c0a0ba3b748a06e",
+          "activeDuration": 0.336281179138322,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "t_isolation.mp3",
+          "sourceSha256": "7de8392c7849c03155f0307263fc35385dd4a0cc21eb3ab3ac2037c08743f4f0"
         },
         "ipa-d": {
-          "duration": 0.5109750566893424,
-          "sha256": "0293cade0c9499299e620d06f2a55e17bc871a69cfe1eec31c886928444ca6bc",
           "ipa": "d",
           "phonemes": [
             "d"
           ],
-          "synthesisInput": "d",
-          "synthesisRate": 115,
-          "activeDuration": 0.03700680272108844
+          "duration": 0.5463038548752834,
+          "sha256": "c97a04dc1056ed851cfd1aff274818ed53b08d964b1aa0a62f59d32f68763d0a",
+          "activeDuration": 0.2998185941043084,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "d_isolation.mp3",
+          "sourceSha256": "2c5888848c78796357b7d18e775fabc70e2cc3de820eda0c89cf2f44f8ca36e7"
         },
         "ipa-k": {
-          "duration": 0.5386848072562358,
-          "sha256": "e4895c0dda1bec55bbc35fd3b0aa203a4847e871fd59be18d7a2a4a2f8552aed",
           "ipa": "k",
           "phonemes": [
             "k"
           ],
-          "synthesisInput": "k",
-          "synthesisRate": 115,
-          "activeDuration": 0.05473922902494331
+          "duration": 0.5039909297052154,
+          "sha256": "9e2617a79114b770b20159d456734615cb8332bef6187811297803f9bf561e66",
+          "activeDuration": 0.37201814058956917,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "k_isolation.mp3",
+          "sourceSha256": "7a5b7f2e5d51034dadb3f9c76b8803f2c5f296505a19381dbe53468ef3906cd1"
         },
         "ipa-g": {
-          "duration": 0.5205442176870748,
-          "sha256": "925f6e40f3c3051e45b5379304d996d06dcb135350b4f63d83fab23909a8987d",
           "ipa": "g",
           "phonemes": [
             "g"
           ],
-          "synthesisInput": "g",
-          "synthesisRate": 115,
-          "activeDuration": 0.04625850340136054
+          "duration": 0.5714285714285714,
+          "sha256": "79d70c4f41c359d188d0897e2e566cf9dccc4e12b8a3c143c2b6a13332cc1fce",
+          "activeDuration": 0.3054875283446712,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "g_isolation.mp3",
+          "sourceSha256": "057c53b770cd7164fdff620b5559ef660fc85840904c8bf31e6365323125142a"
         },
         "ipa-f": {
-          "duration": 0.4473015873015873,
-          "sha256": "a43d297bbc995dd75bc14fe194e3b28efffc956a59048e6a88836886cff97bde",
           "ipa": "f",
           "phonemes": [
             "f"
           ],
-          "synthesisInput": "f",
-          "synthesisRate": 115,
-          "activeDuration": 0.14335600907029478
+          "duration": 0.7165532879818595,
+          "sha256": "64cbea439f6b2ffcf6698e8b0997436c82d7586831d9f9d145fc8e1bda9fcb05",
+          "activeDuration": 0.5976417233560091,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "f_isolation.mp3",
+          "sourceSha256": "442e3c37cc9acaff5f89e3953d4d97535ca41cd9a64658ad516bbed8063190fb"
         },
         "ipa-v": {
-          "duration": 0.38825396825396824,
-          "sha256": "64b2b09cd569311283b8fce05779de7d625d07e41220a52bd2581c155ee45578",
           "ipa": "v",
           "phonemes": [
             "v"
           ],
-          "synthesisInput": "v",
-          "synthesisRate": 115,
-          "activeDuration": 0.08430839002267573
+          "duration": 0.7657596371882086,
+          "sha256": "078f2ec7f31d53e7b5c438ac24f05268187bc5b54e8609f25f235e4a41f9c48f",
+          "activeDuration": 0.6380498866213152,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "v_isolation.mp3",
+          "sourceSha256": "2d96602116a5f4d754f70c859883200a183ef42975bc031610619d2661620e28"
         },
         "ipa-theta": {
-          "duration": 0.4165532879818594,
-          "sha256": "54f78c33953fb8ada7052c9af4f1ad9912cccc5848d41398a4850a6c40732bfe",
           "ipa": "θ",
           "phonemes": [
             "theta"
           ],
-          "synthesisInput": "T",
-          "synthesisRate": 115,
-          "activeDuration": 0.11260770975056689
+          "duration": 0.7396825396825397,
+          "sha256": "97643a1aed07ca2ae6783bb92acf8f1714afc18aaa4db54b1179e350b0b433aa",
+          "activeDuration": 0.699047619047619,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "θ_isolation.mp3",
+          "sourceSha256": "78322d27492aa2c9988f7c9baeda087c1008a3d040426fe1b571536a2e69187a"
         },
         "ipa-dh": {
-          "duration": 0.38798185941043084,
-          "sha256": "0b77257aa79fcf4923ffc4b362aa35fddce0edcdf1e435d3f948cb5baa8d2da7",
           "ipa": "ð",
           "phonemes": [
             "dh"
           ],
-          "synthesisInput": "D",
-          "synthesisRate": 115,
-          "activeDuration": 0.08403628117913832
+          "duration": 0.8698866213151928,
+          "sha256": "96c7ace834f7374736ab02c9abb0aae7f36b0da6e9debac6485c034adcde5a36",
+          "activeDuration": 0.7987301587301587,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ð_isolation.mp3",
+          "sourceSha256": "6f559d8bbded39415d56e44cf134437784fb9f5967bb67c0219514cfe90eef3c"
         },
         "ipa-s": {
-          "duration": 0.44580498866213153,
-          "sha256": "09eaa2c255814e3d7ac29a15c7b4e5140ac2e17d47bc9e21068aa75c7056aedf",
           "ipa": "s",
           "phonemes": [
             "s"
           ],
-          "synthesisInput": "s",
-          "synthesisRate": 115,
-          "activeDuration": 0.141859410430839
+          "duration": 0.7873922902494331,
+          "sha256": "d71e4d79adba7ad7bf89a178d4fe09a66776cf79d16796d977d04d1d743441c4",
+          "activeDuration": 0.5211791383219955,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "s_isolation.mp3",
+          "sourceSha256": "e78a11091752b7e180b3b9c0f350a2dfeb6504afc62fbb400d038018d1fb787b"
         },
         "ipa-z": {
-          "duration": 0.4068480725623583,
-          "sha256": "c98014dc2188b8cd875bfb4ce24c3ad3d3dc09e10c3009c4aaec9191dc0160c2",
           "ipa": "z",
           "phonemes": [
             "z"
           ],
-          "synthesisInput": "z",
-          "synthesisRate": 115,
-          "activeDuration": 0.10290249433106576
+          "duration": 0.9151020408163265,
+          "sha256": "4373511e27e90e06b1fb12b0d5658a4bb9d3222da311c297c2dd878f98449ae7",
+          "activeDuration": 0.6139682539682539,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "z_isolation.mp3",
+          "sourceSha256": "e1987c6dccf4273adbf3029e9c95c450e51054cd28e0562afa8b9ab962ab88b3"
         },
         "ipa-sh": {
-          "duration": 0.44571428571428573,
-          "sha256": "d0457358246ed31e867494772f16294f0be21bc71fcdfaae0843c47c9d5bce3c",
           "ipa": "ʃ",
           "phonemes": [
             "sh"
           ],
-          "synthesisInput": "S",
-          "synthesisRate": 115,
-          "activeDuration": 0.1417687074829932
+          "duration": 0.8800453514739229,
+          "sha256": "369b3dcd5fde30742c1b4cce07b51f0ea9a1670f8459d01844d20360225cb92e",
+          "activeDuration": 0.6648526077097505,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ʃ_isolation.mp3",
+          "sourceSha256": "d66221332c1930959ccfd3d6e2ce8073a1ccc3d190b0f417f54c80d7ae4b3647"
         },
         "ipa-zh": {
-          "duration": 0.39773242630385486,
-          "sha256": "42d1d8d2dae09d3f8a124e5a500b3a58663eb7d5abba0a0bc35efec7e1aec208",
           "ipa": "ʒ",
           "phonemes": [
             "zh"
           ],
-          "synthesisInput": "Z",
-          "synthesisRate": 115,
-          "activeDuration": 0.09378684807256236
+          "duration": 0.8624489795918368,
+          "sha256": "6c0f30522c4c093be23d0d2d04a3e7b9597ad107f0a7ecffa22921145bdbafef",
+          "activeDuration": 0.653968253968254,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ʒ_isolation.mp3",
+          "sourceSha256": "f7626eaa342181c3810255b9f397126cc4ed4cd585fca8f98619afcd5db5827d"
         },
         "ipa-h": {
-          "duration": 0.39206349206349206,
-          "sha256": "4e78ba80808d1fb010b062886bafd18a01ccfd2a0ba81e0408a4d21b960485a5",
           "ipa": "h",
           "phonemes": [
             "h"
           ],
-          "synthesisInput": "h",
-          "synthesisRate": 115,
-          "activeDuration": 0.08839002267573697
+          "duration": 0.6067120181405896,
+          "sha256": "0671698aa18fdcf812bca37f61eaa9dbd0c5eda54304e53552afd856abeed07f",
+          "activeDuration": 0.49011337868480725,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "h_isolation.mp3",
+          "sourceSha256": "d1c292d20ceee8911099ce6ef180808e6a7b208ee17716a4d6b3f219cbc6ebb0"
         },
         "ipa-ch": {
-          "duration": 0.5910204081632653,
-          "sha256": "c6d68fb18e9dde15506d6110a47b169fc158be6ab77e5ae00799e4c3d52f3a23",
           "ipa": "tʃ",
           "phonemes": [
             "ch"
           ],
-          "synthesisInput": "tS",
-          "synthesisRate": 115,
-          "activeDuration": 0.10707482993197279
+          "duration": 0.5621768707482994,
+          "sha256": "0fb9c0dfdf9e8ba228fc2349d71116f9f61d80e8f405186dc68ff12e3fd4917c",
+          "activeDuration": 0.31192743764172337,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "tʃ_isolation.mp3",
+          "sourceSha256": "48604dcc33cd8828f1356a5273a407638b80e9bf48e0ac90558a82ac844364f2"
         },
         "ipa-jh": {
-          "duration": 0.5669387755102041,
-          "sha256": "39c09a2fb8d920656efea5c4a0afc13833df5da0af0101c6f6b0a421d4fee3a9",
           "ipa": "dʒ",
           "phonemes": [
             "jh"
           ],
-          "synthesisInput": "dZ",
-          "synthesisRate": 115,
-          "activeDuration": 0.09292517006802721
+          "duration": 0.620498866213152,
+          "sha256": "ed6344836fa55908f1a488f0d467f5cbcf3dfa8e1e0b963bee192eb439f98c9e",
+          "activeDuration": 0.4163718820861678,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "dʒ_isolation.mp3",
+          "sourceSha256": "c316cf57e71441a87a8899d3673617282f58476c9351a092e7ced33745372dba"
         },
         "ipa-m": {
-          "duration": 0.3222675736961451,
-          "sha256": "481c3f0dbc792a1140ea84539904890705e171294477fcfc8981ca45cf3e2d61",
           "ipa": "m",
           "phonemes": [
             "m"
           ],
-          "synthesisInput": "m",
-          "synthesisRate": 115,
-          "activeDuration": 0.028299319727891157
+          "duration": 0.910657596371882,
+          "sha256": "dbb8e8104f357a944e918a823a6d759e79e9462162f9719f02a5f014ab08c5bb",
+          "activeDuration": 0.7267573696145124,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "m_isolation.mp3",
+          "sourceSha256": "789e82fe37ec5a23d0ba3e619ff396894ae5b5c861e6051748c51214dff25f82"
         },
         "ipa-n": {
-          "duration": 0.3221768707482993,
-          "sha256": "719a8433cdf5749b0ac8c5d3eb32ebbb960a217e6fb767ebcd59506bd91c7fd2",
           "ipa": "n",
           "phonemes": [
             "n"
           ],
-          "synthesisInput": "n",
-          "synthesisRate": 115,
-          "activeDuration": 0.02820861678004535
+          "duration": 0.9338321995464852,
+          "sha256": "3ad83d4ccb185f1716c5b57ccfb1a7622a22713a0abcfb2862e9a9677865be74",
+          "activeDuration": 0.7097052154195012,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "n_isolation.mp3",
+          "sourceSha256": "72ad1098d692799381dc54e4d1f86c97174132c5b8a938a20199fc1cf7668dbc"
         },
         "ipa-ng": {
-          "duration": 0.3361904761904762,
-          "sha256": "97c9b7aa3c711aba27a8aeedf047240458bd212b0fb1eff06a758b4aebcb0511",
           "ipa": "ŋ",
           "phonemes": [
             "ng"
           ],
-          "synthesisInput": "N",
-          "synthesisRate": 115,
-          "activeDuration": 0.04213151927437642
+          "duration": 1.0120181405895692,
+          "sha256": "6f2607405534177272acf382b169cafcdbf6e404cd982906f40bcd24336142aa",
+          "activeDuration": 0.7796371882086168,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "ŋ_isolation.mp3",
+          "sourceSha256": "e077084d1dac92e9a3cb65a17ed4818245348d378d419e383cc723463bd2e73e"
         },
         "ipa-l": {
-          "duration": 0.34988662131519277,
-          "sha256": "f0ac9bb3015f78dfb756297e5fbf7205ca5c5297348f6fee408ded3760957589",
           "ipa": "l",
           "phonemes": [
             "l"
           ],
-          "synthesisInput": "l",
-          "synthesisRate": 115,
-          "activeDuration": 0.05582766439909297
+          "duration": 0.9426757369614512,
+          "sha256": "1161a81e592be3439ff9f4df6779f65a0df4971f1d3eb9b3df026c0f345a9b99",
+          "activeDuration": 0.879092970521542,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "l_isolation.mp3",
+          "sourceSha256": "cee087fb33b31a01de741d154ac62fcb78d5c9131986c6a7ef8bc6aff7228948"
         },
         "ipa-r": {
-          "duration": 0.365124716553288,
-          "sha256": "4a6ea1909721b6864869ed39958486f527891981fa981862bead511d5854aed3",
           "ipa": "r",
           "phonemes": [
             "r"
           ],
-          "synthesisInput": "r",
-          "synthesisRate": 115,
-          "activeDuration": 0.07115646258503401
+          "duration": 0.6917460317460318,
+          "sha256": "a4890af37a74d80c6a62c24d7abaa062ec12d1614cdca570a53b4b5f2a15ca13",
+          "activeDuration": 0.5471201814058957,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "r_isolation.mp3",
+          "sourceSha256": "2392f2385569f54354c3a6ec1f3b24cae92125022c960936efef45f3137eeb4a"
         },
         "ipa-j": {
-          "duration": 0.3638095238095238,
-          "sha256": "1e6dc7b1d910f254d6db2c10aa18621c5dfc7450f9cbce0bd35a5af1aa36b903",
           "ipa": "j",
           "phonemes": [
             "j"
           ],
-          "synthesisInput": "j",
-          "synthesisRate": 115,
-          "activeDuration": 0.06956916099773243
+          "duration": 0.6737414965986395,
+          "sha256": "c877b0193e877548253d2324eece87a4e913e1988303b5abde897e6b41119082",
+          "activeDuration": 0.4388662131519274,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "j_isolation.mp3",
+          "sourceSha256": "35db1f2ed252dcfc2967d064973529f7df5f0f8474e93891ae28ddf034f45d53"
         },
         "ipa-w": {
-          "duration": 0.3928344671201814,
-          "sha256": "262e4c8030996a8f9c94140e4330dcd9513d606cd831e36bb543108f09523261",
           "ipa": "w",
           "phonemes": [
             "w"
           ],
-          "synthesisInput": "w",
-          "synthesisRate": 115,
-          "activeDuration": 0.09886621315192744
-        },
-        "ipa-ts": {
-          "duration": 0.6807709750566894,
-          "sha256": "f0bdd11c03d2b32b86f0a3463bfad843a2529b4b14471c6bdcbc64067d14fe2d",
-          "ipa": "ts",
-          "phonemes": [
-            "ts"
-          ],
-          "synthesisInput": "ts",
-          "synthesisRate": 115,
-          "activeDuration": 0.19682539682539682
-        },
-        "ipa-dz": {
-          "duration": 0.604625850340136,
-          "sha256": "26130df8cc1a9aae82bbfaeece13a5fdb9cebd663e56a93d70bbcf354149ff8b",
-          "ipa": "dz",
-          "phonemes": [
-            "dz"
-          ],
-          "synthesisInput": "dz",
-          "synthesisRate": 115,
-          "activeDuration": 0.1306575963718821
-        },
-        "ipa-tr": {
-          "duration": 0.616281179138322,
-          "sha256": "ed1866eb5d00b3e3482b0728f38db12772cfb3a0395e66c3753646c88518cba9",
-          "ipa": "tr",
-          "phonemes": [
-            "tr"
-          ],
-          "synthesisInput": "tr",
-          "synthesisRate": 115,
-          "activeDuration": 0.13233560090702948
-        },
-        "ipa-dr": {
-          "duration": 0.5687074829931973,
-          "sha256": "c5f28ea2276812a70914d884356cc7363951352201ff1d323889ce62e77202ca",
-          "ipa": "dr",
-          "phonemes": [
-            "dr"
-          ],
-          "synthesisInput": "dr",
-          "synthesisRate": 115,
-          "activeDuration": 0.08480725623582766
+          "duration": 0.5831746031746031,
+          "sha256": "42716a9278cae1a72b123b017d8cf82064b3c945497bb87542105db6b0e6f8a5",
+          "activeDuration": 0.35020408163265304,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "w_isolation.mp3",
+          "sourceSha256": "57844d9e74763d625c81fd03b8899118927047de07b7ce9342cf0b8a455feaeb"
         },
         "letter-A": {
           "ipa": "eɪ",
@@ -2032,5 +2032,6 @@
       },
       "naturalVoice": "bm_george"
     }
-  }
+  },
+  "phonemeAudioVersion": "2993288c5d3b"
 }

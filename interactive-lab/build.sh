@@ -4,11 +4,17 @@ cd "$(dirname "$0")"
 mode="${1:-volume}"
 if [[ $# -gt 0 ]]; then shift; fi
 case "$mode" in
+  import-phonemes)
+    [[ $# -eq 1 ]] || { echo 'Usage: bash build.sh import-phonemes <audio-directory>' >&2; exit 2; }
+    if command -v go >/dev/null 2>&1; then go clean -cache; fi
+    python3 import-phoneme-audio.py "$1"
+    exit
+    ;;
   volume) python3 normalize_audio.py; exit ;;
   lessons) python3 normalize_audio.py; .audio-venv/bin/python generate-curriculum-audio.py ;;
   all) .audio-venv/bin/python generate-audio.py; .audio-venv/bin/python generate-curriculum-audio.py ;;
   natural) ;;
-  *) echo "Usage: bash build.sh {volume|lessons|natural|all}" >&2; exit 2 ;;
+  *) echo "Usage: bash build.sh {volume|lessons|natural|all|import-phonemes <audio-directory>}" >&2; exit 2 ;;
 esac
 python_bin="${AUDIO_PYTHON:-python3.12}"
 if [[ ! -x .audio-neural/venv/bin/python ]]; then

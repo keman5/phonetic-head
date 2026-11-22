@@ -20,7 +20,7 @@ export function teachingRole(meta){
   return 'detail';
 }
 export const CHILD_LABELS={lips:t('嘴唇'),jaw:t('下巴'),tongue:t('舌头'),genio:t('舌头的帮手'),smile:t('嘴角'),velum:t('软腭 · 小门'),voice:t('声带 · 小马达')};
-export const CONTRASTS={i:'ih',ih:'i',e:'ae',ae:'e',ah:'uh',uh:'ah',o:'aw',aw:'o',u:'uu',uu:'u',er:'schwa',schwa:'er',ei:'ai',ai:'ei',oi:'ai',au:'ou',ou:'au',ia:'ea',ea:'ia',ua:'uu',p:'b',b:'p',t:'d',d:'t',k:'g',g:'k',f:'v',v:'f',theta:'s',dh:'z',s:'sh',z:'s',sh:'s',zh:'sh',ch:'jh',jh:'ch',m:'n',n:'ng',ng:'n',l:'r',r:'l',j:'w',w:'j',h:'f',ts:'s',dz:'z',tr:'ch',dr:'jh'};
+export const CONTRASTS={i:'ih',ih:'i',e:'ae',ae:'e',ah:'uh',uh:'ah',o:'aw',aw:'o',u:'uu',uu:'u',er:'schwa',schwa:'er',ei:'ai',ai:'ei',oi:'ai',au:'ou',ou:'au',ia:'ea',ea:'ia',ua:'uu',p:'b',b:'p',t:'d',d:'t',k:'g',g:'k',f:'v',v:'f',theta:'s',dh:'z',s:'sh',z:'s',sh:'s',zh:'sh',ch:'jh',jh:'ch',m:'n',n:'ng',ng:'n',l:'r',r:'l',j:'w',w:'j',h:'f'};
 const vowelCues={
  i:[t('嘴角轻轻向两边拉'),t('舌头前部抬高，别碰上腭'),t('不要咬紧牙齿；和 /ɪ/ 比时，舌位也不同。')],
  ih:[t('嘴巴小开，嘴角放松'),t('舌头前部稍抬起，比 /iː/ 低'),t('不是把 /iː/ 读短就够了。')],
@@ -55,8 +55,7 @@ export function lessonFor(id){
   let cues;
   if(vowelCues[id])cues=vowelCues[id];
   else if(p.category==='diphthong')cues=[t('嘴唇从第一个口型滑到第二个'),t('舌头跟着平稳移动，中间不停顿'),t('不要拆成两个分开的音；重点看滑动过程。')];
-  else if(p.components)cues=[t('先做好 /')+PHONEMES[p.components[0]].ipa+t('/ 的嘴型'),t('接着过渡到 /')+PHONEMES[p.components[1]].ipa+'/',t('两个辅音连着读，中间不要加“呃”。')];
   else cues=[...consonantCues[id],t('别在辅音后面加“呃”；保持轻松，不憋气。')];
-  const air=p.category==='nasal'?t('气从鼻子出去'):p.category==='plosive'?t('先挡住气，再一下放开'):p.category==='affricate'||p.category==='cluster'?t('先挡住，再慢慢放开'):t('让气息平稳地出去');
+  const air=p.category==='nasal'?t('气从鼻子出去'):p.category==='plosive'?t('先挡住气，再一下放开'):p.category==='affricate'?t('先挡住，再慢慢放开'):t('让气息平稳地出去');
   return {id,ipa:p.ipa,word:p.word,mouth:cues[0],tongue:cues[1],reminder:cues[2],air,voice:voiced?t('轻摸喉咙，感觉振动'):t('轻轻送气，不主动振动声带'),voiced,contrast:CONTRASTS[id]};
 }

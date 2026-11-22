@@ -1,31 +1,35 @@
 {
-  "engine": "Kokoro neural speech for letters and connected text; eSpeak NG for isolated IPA",
+  "engine": "Kokoro neural speech for letters and connected text; Oxford Dictionary recordings for isolated IPA",
   "accent": "en-gb",
   "sampleRate": 22050,
-  "notice": "Neural speech; word timing uses model durations; within-word poses are proportional teaching guides, not forced alignment.",
+  "notice": "Isolated sounds reuse the phoneme library. Connected speech uses model word timings and proportional teaching poses.",
   "voices": {
     "female": {
       "engineVoice": "en+f3",
       "entries": {
         "lesson-dog-sound": {
-          "duration": 0.520045351473923,
-          "sha256": "59f8feda5bab32a673dd49e6f5ac9bdb262cdcccb26317d2c07ef4e2e5ee164e",
+          "duration": 0.5463038548752834,
+          "sha256": "c97a04dc1056ed851cfd1aff274818ed53b08d964b1aa0a62f59d32f68763d0a",
           "text": "d",
           "words": [
             {
               "text": "d",
               "start": 0,
-              "end": 0.520045351473923
+              "end": 0.5463038548752834
             }
           ],
           "clips": [
             {
               "id": "d",
               "start": 0,
-              "end": 0.520045351473923,
+              "end": 0.5463038548752834,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.2998185941043084,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "d_isolation.mp3",
+          "sourceSha256": "2c5888848c78796357b7d18e775fabc70e2cc3de820eda0c89cf2f44f8ca36e7"
         },
         "lesson-dog-word": {
           "text": "dog",
@@ -233,24 +237,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-cat-sound": {
-          "duration": 0.5961451247165533,
-          "sha256": "6846a2b3de14c3947db7c525eb37e25fd37cb8815e3b7bc3b1f5be0590d76b95",
+          "duration": 0.5039909297052154,
+          "sha256": "9e2617a79114b770b20159d456734615cb8332bef6187811297803f9bf561e66",
           "text": "c",
           "words": [
             {
               "text": "c",
               "start": 0,
-              "end": 0.5961451247165533
+              "end": 0.5039909297052154
             }
           ],
           "clips": [
             {
               "id": "k",
               "start": 0,
-              "end": 0.5961451247165533,
+              "end": 0.5039909297052154,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.37201814058956917,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "k_isolation.mp3",
+          "sourceSha256": "7a5b7f2e5d51034dadb3f9c76b8803f2c5f296505a19381dbe53468ef3906cd1"
         },
         "lesson-cat-word": {
           "text": "cat",
@@ -470,24 +478,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-fish-sound": {
-          "duration": 0.4601360544217687,
-          "sha256": "8f700f0de18705fd48a148a089dcbc0b7a8ffae3494b385695a8e908495abe24",
+          "duration": 0.7165532879818595,
+          "sha256": "64cbea439f6b2ffcf6698e8b0997436c82d7586831d9f9d145fc8e1bda9fcb05",
           "text": "f",
           "words": [
             {
               "text": "f",
               "start": 0,
-              "end": 0.4601360544217687
+              "end": 0.7165532879818595
             }
           ],
           "clips": [
             {
               "id": "f",
               "start": 0,
-              "end": 0.4601360544217687,
+              "end": 0.7165532879818595,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.5976417233560091,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "f_isolation.mp3",
+          "sourceSha256": "442e3c37cc9acaff5f89e3953d4d97535ca41cd9a64658ad516bbed8063190fb"
         },
         "lesson-fish-word": {
           "text": "fish",
@@ -695,24 +707,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-milk-sound": {
-          "duration": 0.3400453514739229,
-          "sha256": "26de227d9ee235fe0d0330d349b30ef217758573adef8415a11170f9d4e06b8b",
+          "duration": 0.910657596371882,
+          "sha256": "dbb8e8104f357a944e918a823a6d759e79e9462162f9719f02a5f014ab08c5bb",
           "text": "m",
           "words": [
             {
               "text": "m",
               "start": 0,
-              "end": 0.3400453514739229
+              "end": 0.910657596371882
             }
           ],
           "clips": [
             {
               "id": "m",
               "start": 0,
-              "end": 0.3400453514739229,
+              "end": 0.910657596371882,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.7267573696145124,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "m_isolation.mp3",
+          "sourceSha256": "789e82fe37ec5a23d0ba3e619ff396894ae5b5c861e6051748c51214dff25f82"
         },
         "lesson-milk-word": {
           "text": "milk",
@@ -933,24 +949,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-rabbit-sound": {
-          "duration": 0.37065759637188206,
-          "sha256": "a13502de7e58c0f05cc5a0b4f1841b408cb2bbf9ae97739d20183c60a73ed1d5",
+          "duration": 0.6917460317460318,
+          "sha256": "a4890af37a74d80c6a62c24d7abaa062ec12d1614cdca570a53b4b5f2a15ca13",
           "text": "r",
           "words": [
             {
               "text": "r",
               "start": 0,
-              "end": 0.37065759637188206
+              "end": 0.6917460317460318
             }
           ],
           "clips": [
             {
               "id": "r",
               "start": 0,
-              "end": 0.37065759637188206,
+              "end": 0.6917460317460318,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.5471201814058957,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "r_isolation.mp3",
+          "sourceSha256": "2392f2385569f54354c3a6ec1f3b24cae92125022c960936efef45f3137eeb4a"
         },
         "lesson-rabbit-word": {
           "text": "rabbit",
@@ -1194,24 +1214,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-bird-sound": {
-          "duration": 0.520045351473923,
-          "sha256": "02a642c5d319f6ee92c42a2df323cccd2994986a8b316054eb46a7ec03d408c9",
+          "duration": 0.517233560090703,
+          "sha256": "4e1ab2e36c8ec9ad9874bd15a527372a172969a33dbe6ae99cecc467228d1aa9",
           "text": "b",
           "words": [
             {
               "text": "b",
               "start": 0,
-              "end": 0.520045351473923
+              "end": 0.517233560090703
             }
           ],
           "clips": [
             {
               "id": "b",
               "start": 0,
-              "end": 0.520045351473923,
+              "end": 0.517233560090703,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.2998639455782313,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "b_isolation.mp3",
+          "sourceSha256": "49d539f3bf5c51a6464b59ef57b8037f1f682d20c6935565a96d8d96e19108e8"
         },
         "lesson-bird-word": {
           "text": "bird",
@@ -1443,24 +1467,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-duck-sound": {
-          "duration": 0.520045351473923,
-          "sha256": "59f8feda5bab32a673dd49e6f5ac9bdb262cdcccb26317d2c07ef4e2e5ee164e",
+          "duration": 0.5463038548752834,
+          "sha256": "c97a04dc1056ed851cfd1aff274818ed53b08d964b1aa0a62f59d32f68763d0a",
           "text": "d",
           "words": [
             {
               "text": "d",
               "start": 0,
-              "end": 0.520045351473923
+              "end": 0.5463038548752834
             }
           ],
           "clips": [
             {
               "id": "d",
               "start": 0,
-              "end": 0.520045351473923,
+              "end": 0.5463038548752834,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.2998185941043084,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "d_isolation.mp3",
+          "sourceSha256": "2c5888848c78796357b7d18e775fabc70e2cc3de820eda0c89cf2f44f8ca36e7"
         },
         "lesson-duck-word": {
           "text": "duck",
@@ -1680,24 +1708,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-horse-sound": {
-          "duration": 0.3927891156462585,
-          "sha256": "e08cc73c9cd07b6af3ed04338cf7dea749c9dfca808909d5c497bd30b829f4c6",
+          "duration": 0.6067120181405896,
+          "sha256": "0671698aa18fdcf812bca37f61eaa9dbd0c5eda54304e53552afd856abeed07f",
           "text": "h",
           "words": [
             {
               "text": "h",
               "start": 0,
-              "end": 0.3927891156462585
+              "end": 0.6067120181405896
             }
           ],
           "clips": [
             {
               "id": "h",
               "start": 0,
-              "end": 0.3927891156462585,
+              "end": 0.6067120181405896,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.49011337868480725,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "h_isolation.mp3",
+          "sourceSha256": "d1c292d20ceee8911099ce6ef180808e6a7b208ee17716a4d6b3f219cbc6ebb0"
         },
         "lesson-horse-word": {
           "text": "horse",
@@ -1917,24 +1949,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-lion-sound": {
-          "duration": 0.3979591836734694,
-          "sha256": "2ba4ba9d2bcb04556dbb46db6bf74f8a5295764465a7937579168d8e309e305b",
+          "duration": 0.9426757369614512,
+          "sha256": "1161a81e592be3439ff9f4df6779f65a0df4971f1d3eb9b3df026c0f345a9b99",
           "text": "l",
           "words": [
             {
               "text": "l",
               "start": 0,
-              "end": 0.3979591836734694
+              "end": 0.9426757369614512
             }
           ],
           "clips": [
             {
               "id": "l",
               "start": 0,
-              "end": 0.3979591836734694,
+              "end": 0.9426757369614512,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.879092970521542,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "l_isolation.mp3",
+          "sourceSha256": "cee087fb33b31a01de741d154ac62fcb78d5c9131986c6a7ef8bc6aff7228948"
         },
         "lesson-lion-word": {
           "text": "lion",
@@ -2160,24 +2196,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-panda-sound": {
-          "duration": 0.6401360544217687,
-          "sha256": "f191d59d90230941dcf020aca2e1d8481dff42699834b5e5690c22a55dc2d8f3",
+          "duration": 0.532562358276644,
+          "sha256": "fb2184e9b6797cd1377ed8668383ab641bafccc660ecd234e5b7e3016c754ee1",
           "text": "p",
           "words": [
             {
               "text": "p",
               "start": 0,
-              "end": 0.6401360544217687
+              "end": 0.532562358276644
             }
           ],
           "clips": [
             {
               "id": "p",
               "start": 0,
-              "end": 0.6401360544217687,
+              "end": 0.532562358276644,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.45160997732426306,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "p_isolation.mp3",
+          "sourceSha256": "28bfb8d9aa64ede9305212eee397af040cee2a2231e6f4ca908180301b8ecce1"
         },
         "lesson-panda-word": {
           "text": "panda",
@@ -2439,24 +2479,28 @@
       "engineVoice": "en+m3",
       "entries": {
         "lesson-dog-sound": {
-          "duration": 0.5109750566893424,
-          "sha256": "0293cade0c9499299e620d06f2a55e17bc871a69cfe1eec31c886928444ca6bc",
+          "duration": 0.5463038548752834,
+          "sha256": "c97a04dc1056ed851cfd1aff274818ed53b08d964b1aa0a62f59d32f68763d0a",
           "text": "d",
           "words": [
             {
               "text": "d",
               "start": 0,
-              "end": 0.5109750566893424
+              "end": 0.5463038548752834
             }
           ],
           "clips": [
             {
               "id": "d",
               "start": 0,
-              "end": 0.5109750566893424,
+              "end": 0.5463038548752834,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.2998185941043084,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "d_isolation.mp3",
+          "sourceSha256": "2c5888848c78796357b7d18e775fabc70e2cc3de820eda0c89cf2f44f8ca36e7"
         },
         "lesson-dog-word": {
           "text": "dog",
@@ -2664,24 +2708,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-cat-sound": {
-          "duration": 0.5386848072562358,
-          "sha256": "e4895c0dda1bec55bbc35fd3b0aa203a4847e871fd59be18d7a2a4a2f8552aed",
+          "duration": 0.5039909297052154,
+          "sha256": "9e2617a79114b770b20159d456734615cb8332bef6187811297803f9bf561e66",
           "text": "c",
           "words": [
             {
               "text": "c",
               "start": 0,
-              "end": 0.5386848072562358
+              "end": 0.5039909297052154
             }
           ],
           "clips": [
             {
               "id": "k",
               "start": 0,
-              "end": 0.5386848072562358,
+              "end": 0.5039909297052154,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.37201814058956917,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "k_isolation.mp3",
+          "sourceSha256": "7a5b7f2e5d51034dadb3f9c76b8803f2c5f296505a19381dbe53468ef3906cd1"
         },
         "lesson-cat-word": {
           "text": "cat",
@@ -2901,24 +2949,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-fish-sound": {
-          "duration": 0.4473015873015873,
-          "sha256": "a43d297bbc995dd75bc14fe194e3b28efffc956a59048e6a88836886cff97bde",
+          "duration": 0.7165532879818595,
+          "sha256": "64cbea439f6b2ffcf6698e8b0997436c82d7586831d9f9d145fc8e1bda9fcb05",
           "text": "f",
           "words": [
             {
               "text": "f",
               "start": 0,
-              "end": 0.4473015873015873
+              "end": 0.7165532879818595
             }
           ],
           "clips": [
             {
               "id": "f",
               "start": 0,
-              "end": 0.4473015873015873,
+              "end": 0.7165532879818595,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.5976417233560091,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "f_isolation.mp3",
+          "sourceSha256": "442e3c37cc9acaff5f89e3953d4d97535ca41cd9a64658ad516bbed8063190fb"
         },
         "lesson-fish-word": {
           "text": "fish",
@@ -3126,24 +3178,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-milk-sound": {
-          "duration": 0.3222675736961451,
-          "sha256": "481c3f0dbc792a1140ea84539904890705e171294477fcfc8981ca45cf3e2d61",
+          "duration": 0.910657596371882,
+          "sha256": "dbb8e8104f357a944e918a823a6d759e79e9462162f9719f02a5f014ab08c5bb",
           "text": "m",
           "words": [
             {
               "text": "m",
               "start": 0,
-              "end": 0.3222675736961451
+              "end": 0.910657596371882
             }
           ],
           "clips": [
             {
               "id": "m",
               "start": 0,
-              "end": 0.3222675736961451,
+              "end": 0.910657596371882,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.7267573696145124,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "m_isolation.mp3",
+          "sourceSha256": "789e82fe37ec5a23d0ba3e619ff396894ae5b5c861e6051748c51214dff25f82"
         },
         "lesson-milk-word": {
           "text": "milk",
@@ -3364,24 +3420,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-rabbit-sound": {
-          "duration": 0.365124716553288,
-          "sha256": "4a6ea1909721b6864869ed39958486f527891981fa981862bead511d5854aed3",
+          "duration": 0.6917460317460318,
+          "sha256": "a4890af37a74d80c6a62c24d7abaa062ec12d1614cdca570a53b4b5f2a15ca13",
           "text": "r",
           "words": [
             {
               "text": "r",
               "start": 0,
-              "end": 0.365124716553288
+              "end": 0.6917460317460318
             }
           ],
           "clips": [
             {
               "id": "r",
               "start": 0,
-              "end": 0.365124716553288,
+              "end": 0.6917460317460318,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.5471201814058957,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "r_isolation.mp3",
+          "sourceSha256": "2392f2385569f54354c3a6ec1f3b24cae92125022c960936efef45f3137eeb4a"
         },
         "lesson-rabbit-word": {
           "text": "rabbit",
@@ -3625,24 +3685,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-bird-sound": {
-          "duration": 0.5112018140589569,
-          "sha256": "a05d0d35db77f0a059d0058f78e3df787f60ea5340ed0f52b86284db46cac40f",
+          "duration": 0.517233560090703,
+          "sha256": "4e1ab2e36c8ec9ad9874bd15a527372a172969a33dbe6ae99cecc467228d1aa9",
           "text": "b",
           "words": [
             {
               "text": "b",
               "start": 0,
-              "end": 0.5112018140589569
+              "end": 0.517233560090703
             }
           ],
           "clips": [
             {
               "id": "b",
               "start": 0,
-              "end": 0.5112018140589569,
+              "end": 0.517233560090703,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.2998639455782313,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "b_isolation.mp3",
+          "sourceSha256": "49d539f3bf5c51a6464b59ef57b8037f1f682d20c6935565a96d8d96e19108e8"
         },
         "lesson-bird-word": {
           "text": "bird",
@@ -3874,24 +3938,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-duck-sound": {
-          "duration": 0.5109750566893424,
-          "sha256": "0293cade0c9499299e620d06f2a55e17bc871a69cfe1eec31c886928444ca6bc",
+          "duration": 0.5463038548752834,
+          "sha256": "c97a04dc1056ed851cfd1aff274818ed53b08d964b1aa0a62f59d32f68763d0a",
           "text": "d",
           "words": [
             {
               "text": "d",
               "start": 0,
-              "end": 0.5109750566893424
+              "end": 0.5463038548752834
             }
           ],
           "clips": [
             {
               "id": "d",
               "start": 0,
-              "end": 0.5109750566893424,
+              "end": 0.5463038548752834,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.2998185941043084,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "d_isolation.mp3",
+          "sourceSha256": "2c5888848c78796357b7d18e775fabc70e2cc3de820eda0c89cf2f44f8ca36e7"
         },
         "lesson-duck-word": {
           "text": "duck",
@@ -4111,24 +4179,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-horse-sound": {
-          "duration": 0.39206349206349206,
-          "sha256": "4e78ba80808d1fb010b062886bafd18a01ccfd2a0ba81e0408a4d21b960485a5",
+          "duration": 0.6067120181405896,
+          "sha256": "0671698aa18fdcf812bca37f61eaa9dbd0c5eda54304e53552afd856abeed07f",
           "text": "h",
           "words": [
             {
               "text": "h",
               "start": 0,
-              "end": 0.39206349206349206
+              "end": 0.6067120181405896
             }
           ],
           "clips": [
             {
               "id": "h",
               "start": 0,
-              "end": 0.39206349206349206,
+              "end": 0.6067120181405896,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.49011337868480725,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "h_isolation.mp3",
+          "sourceSha256": "d1c292d20ceee8911099ce6ef180808e6a7b208ee17716a4d6b3f219cbc6ebb0"
         },
         "lesson-horse-word": {
           "text": "horse",
@@ -4348,24 +4420,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-lion-sound": {
-          "duration": 0.34988662131519277,
-          "sha256": "f0ac9bb3015f78dfb756297e5fbf7205ca5c5297348f6fee408ded3760957589",
+          "duration": 0.9426757369614512,
+          "sha256": "1161a81e592be3439ff9f4df6779f65a0df4971f1d3eb9b3df026c0f345a9b99",
           "text": "l",
           "words": [
             {
               "text": "l",
               "start": 0,
-              "end": 0.34988662131519277
+              "end": 0.9426757369614512
             }
           ],
           "clips": [
             {
               "id": "l",
               "start": 0,
-              "end": 0.34988662131519277,
+              "end": 0.9426757369614512,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.879092970521542,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "l_isolation.mp3",
+          "sourceSha256": "cee087fb33b31a01de741d154ac62fcb78d5c9131986c6a7ef8bc6aff7228948"
         },
         "lesson-lion-word": {
           "text": "lion",
@@ -4591,24 +4667,28 @@
           "synthesisSpeed": 0.9
         },
         "lesson-panda-sound": {
-          "duration": 0.5773696145124717,
-          "sha256": "0d79d04ec1a4e4c12efc628bf1befc223d0cd6c423ce03ac1095de7ebfe1c261",
+          "duration": 0.532562358276644,
+          "sha256": "fb2184e9b6797cd1377ed8668383ab641bafccc660ecd234e5b7e3016c754ee1",
           "text": "p",
           "words": [
             {
               "text": "p",
               "start": 0,
-              "end": 0.5773696145124717
+              "end": 0.532562358276644
             }
           ],
           "clips": [
             {
               "id": "p",
               "start": 0,
-              "end": 0.5773696145124717,
+              "end": 0.532562358276644,
               "wordIndex": 0
             }
-          ]
+          ],
+          "activeDuration": 0.45160997732426306,
+          "engine": "Oxford Dictionary recording via phoneme_audio-main",
+          "sourceFile": "p_isolation.mp3",
+          "sourceSha256": "28bfb8d9aa64ede9305212eee397af040cee2a2231e6f4ca908180301b8ecce1"
         },
         "lesson-panda-word": {
           "text": "panda",
@@ -4866,5 +4946,6 @@
       },
       "naturalVoice": "bm_george"
     }
-  }
+  },
+  "phonemeAudioVersion": "2993288c5d3b"
 }

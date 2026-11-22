@@ -12,8 +12,8 @@ try{
  assert.equal(await page.locator('select').count(),0);assert.equal(await page.locator('[role=combobox]').count(),4);
  assert(!(await page.locator('body').innerText()).includes('原四音'));
  const category=page.locator('#category [role=combobox]');
- await category.focus();await category.press('ArrowDown');await category.press('End');await category.press('Enter');assert.equal(await page.locator('#category').evaluate(e=>e.value),'cluster');
- await category.press('Enter');await category.press('Home');await category.press('Escape');assert.equal(await category.getAttribute('aria-expanded'),'false');assert.equal(await page.locator('#category').evaluate(e=>e.value),'cluster');
+ await category.focus();await category.press('ArrowDown');await category.press('End');await category.press('Enter');assert.equal(await page.locator('#category').evaluate(e=>e.value),'approximant');
+ await category.press('Enter');await category.press('Home');await category.press('Escape');assert.equal(await category.getAttribute('aria-expanded'),'false');assert.equal(await page.locator('#category').evaluate(e=>e.value),'approximant');
  await category.click();await page.locator('header').click();assert.equal(await category.getAttribute('aria-expanded'),'false');
  await choose('library-mode','letters');await choose('entry-select','letter:W');await speed(.5);
  await page.locator('#play').click();await page.waitForFunction(()=>window.labSnapshot().audio.currentTime>.15);

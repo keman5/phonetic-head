@@ -8,6 +8,7 @@ import {attentionCue} from './dist/learning.js';
 
 const root = new URL('./dist/assets/audio/', import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('curriculum-manifest.json', root)));
+const library = JSON.parse(readFileSync(new URL('manifest.json', root)));
 test('every lesson has two complete continuous recordings and bounded word/phoneme timing', () => {
   assert.deepEqual(Object.keys(manifest.voices).sort(), ['female', 'male']);
   for (const [voice, {entries}] of Object.entries(manifest.voices)) {
@@ -23,7 +24,10 @@ test('every lesson has two complete continuous recordings and bounded word/phone
       assert.equal(createHash('sha256').update(wav).digest('hex'), entry.sha256);
       assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
       if (lesson.stage === 'sound') {
-        assert.deepEqual(wav, readFileSync(new URL(voice + '/ipa-' + lesson.sequence[0] + '.wav', root)), 'Course sounds must use the same audible phoneme recording');
+        const key = 'ipa-' + lesson.sequence[0];
+        assert.deepEqual(wav, readFileSync(new URL(voice + '/' + key + '.wav', root)), 'Course sounds must use the same audible phoneme recording');
+        assert.equal(entry.sourceFile, library.voices[voice].entries[key].sourceFile);
+        assert.equal(entry.clips[0].end, entry.duration);
       }
       assert.equal(wav.readUInt32LE(24), manifest.sampleRate);
       assert.equal((wav.length - 44) / 2 / manifest.sampleRate, entry.duration);

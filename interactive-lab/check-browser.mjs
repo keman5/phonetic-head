@@ -122,11 +122,11 @@ for(const category of Object.keys(CATEGORIES)){
   visited++;
  }
 }
-assert.equal(visited,48);
+assert.equal(visited,44);
 await choose('#category','nasal');await choose('#entry-select','ipa:ng');
 await page.locator('#air-toggle').check();await page.locator('[data-step="1"]').click();await page.waitForTimeout(150);
 assert.equal((await page.evaluate(()=>window.labSnapshot())).pose.nasal,1);
-await page.screenshot({path:'qa/48-nasal-desktop.png',fullPage:true});const nasalPixels=await checkCanvas();
+await page.screenshot({path:'qa/44-nasal-desktop.png',fullPage:true});const nasalPixels=await checkCanvas();
 await choose('#library-mode','letters');
 for(const letter of Object.keys(LETTERS)){
  await choose('#entry-select','letter:'+letter);await page.locator('[data-step="1"]').click();
@@ -142,10 +142,10 @@ await page.setViewportSize({width:390,height:844});await page.waitForTimeout(200
 assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:'qa/05-mobile.png',fullPage:true});
 await choose('#entry-select','letter:W');await page.locator('[data-step="1"]').click();await page.waitForTimeout(100);
 await page.screenshot({path:'qa/26-letter-mobile.png',fullPage:true});await checkCanvas();
-await choose('#library-mode','ipa');await choose('#category','cluster');await choose('#entry-select','ipa:dr');await page.locator('[data-step="2"]').click();await page.waitForTimeout(100);
-assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:'qa/48-cluster-mobile.png',fullPage:true});await checkCanvas();
+await choose('#library-mode','ipa');await choose('#category','affricate');await choose('#entry-select','ipa:jh');await page.locator('[data-step="2"]').click();await page.waitForTimeout(100);
+assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:'qa/44-affricate-mobile.png',fullPage:true});await checkCanvas();
 assert.equal(errors.length,0,errors.join('\n'));
 state=await page.evaluate(()=>window.labSnapshot());
-await writeFile('qa/checks.json',JSON.stringify({initial,final:state,phonemesVisited:visited,lettersVisited:Object.keys(LETTERS).length,nasalPixels,checks:['WebGL loaded','play advances','pause stable','scrub morphs','side swap','independent alpha','plosive closure blocks','release flow','muscle selection','vowel voicing','hide airflow','48 phonemes selectable','26 letters selectable','alphabet playback','nasal routing','desktop and mobile canvas pixels','mobile no overflow'],errors},null,2));
-console.log('BROWSER_CHECKS_PASSED',initial.meshCount,'48 phonemes, 26 letters, alphabet playback, desktop/mobile pixels',nasalPixels);
+await writeFile('qa/checks.json',JSON.stringify({initial,final:state,phonemesVisited:visited,lettersVisited:Object.keys(LETTERS).length,nasalPixels,checks:['WebGL loaded','play advances','pause stable','scrub morphs','side swap','independent alpha','plosive closure blocks','release flow','muscle selection','vowel voicing','hide airflow','44 phonemes selectable','26 letters selectable','alphabet playback','nasal routing','desktop and mobile canvas pixels','mobile no overflow'],errors},null,2));
+console.log('BROWSER_CHECKS_PASSED',initial.meshCount,'44 phonemes, 26 letters, alphabet playback, desktop/mobile pixels',nasalPixels);
 }finally{await browser.close();}
