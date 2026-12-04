@@ -1,27 +1,142 @@
-/* Route-aware navigation stays in the same place on every learning screen. */
+/* App-Shell Navigation: Desktop Left Rail + Top Status HUD + Mobile Bottom Tab Bar */
 .school-header, .app-header { flex-wrap: wrap; }
-.lesson-identity { display: flex; align-items: center; gap: 20px; min-height: 44px; }
-.lesson-identity > a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; color: var(--accent); white-space: nowrap; }
-.site-navigation { display: flex; align-items: center; gap: 3px; padding: 4px; border-radius: 28px; background: #e9e9ee; flex-shrink: 0; }
-.site-navigation a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 9px 17px; border-radius: 23px; font-size: .8125rem; font-weight: 500; line-height: 1.4; color: #62636b; white-space: nowrap; transition: background-color 150ms, color 150ms, box-shadow 150ms; }
-.site-navigation a:hover { color: var(--ink); background: #ffffff80; }
-.site-navigation a[aria-current=page] { background: #fff; color: var(--ink); box-shadow: 0 2px 6px #1d1d1f0f; font-weight: 600; }
-.site-navigation a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-@media (min-width: 761px) and (max-width: 1100px) {
-  .school-header, .app-header { gap: 12px; }
-  .site-navigation a { padding-inline: 10px; }
-  .lesson-identity { gap: 12px; }
-  .lesson-identity #lesson-name { max-width: 130px; }
+.lesson-identity { display: flex; align-items: center; gap: 14px; min-height: 44px; }
+.lesson-identity > a {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px;
+  padding: 6px 12px; border-radius: 11px; background: var(--soft);
+  font-size: .8125rem; font-weight: 650; color: var(--accent); white-space: nowrap;
 }
-@media (max-width: 760px) {
-  .site-navigation { order: 2; width: 100%; justify-content: space-between; gap: 2px; border-radius: 16px; padding: 4px; }
-  .site-navigation a { flex: 1; padding: 8px 4px; border-radius: 12px; font-size: .6875rem; }
-  .lesson-identity { min-width: 0; flex: 1; gap: 12px; }
-  .lesson-identity > a { font-size: .8125rem; }
-  .lesson-identity #lesson-name { font-size: .6875rem; max-width: 110px; line-height: 1.4; }
-  html[lang=en] .site-navigation { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  html[lang=en] .site-navigation a { min-width: 44px; white-space: normal; padding-inline: 3px; }
+.lesson-identity > a:hover { background: #dfebff; }
+
+/* Top Status HUD Pills (Streak / XP / Accent) */
+.app-hud-stats {
+  display: inline-flex; align-items: center; gap: 8px; margin-left: auto; flex-shrink: 0;
 }
-@media (max-width: 380px) { .lesson-identity #lesson-name { display: none; } }
-@media (prefers-reduced-motion: reduce) { .site-navigation a { transition: none; } }
+.hud-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 38px; padding: 5px 11px; border-radius: 99px;
+  background: var(--paper); border: 1.5px solid var(--line);
+  font-size: .78rem; font-weight: 700; color: var(--ink);
+  font-variant-numeric: tabular-nums; box-shadow: 0 2px 0 rgba(15, 23, 42, .04);
+}
+.hud-streak { color: #ea580c; border-color: #fed7aa; background: #fff7ed; }
+.hud-xp { color: #ca8a04; border-color: #fef08a; background: #fefce8; }
+.hud-accent-btn {
+  min-height: 38px; padding: 5px 11px; border-radius: 99px;
+  color: var(--accent); border-color: var(--soft-border); background: var(--soft);
+  font-size: .75rem; font-weight: 700; cursor: pointer;
+}
+.hud-accent-btn:hover:not(:disabled) { background: #dfebff; border-color: #93bbfb; }
+
+/* Default Horizontal Pill Bar (used on learn.html desktop) */
+body.has-mobile-tabbar .site-navigation {
+  width: fit-content;
+  margin: 12px auto 0;
+}
+.site-navigation {
+  display: flex; align-items: center; gap: 4px; padding: 4px;
+  border-radius: 14px; background: #e8edf5;
+  border: 1px solid rgba(15, 23, 42, .05); flex-shrink: 0;
+}
+.site-navigation a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-width: 44px; min-height: 44px; padding: 8px 14px; border-radius: 11px;
+  font-size: .825rem; font-weight: 650; line-height: 1.3; color: #4b5565;
+  white-space: nowrap; transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+.site-navigation a svg { flex-shrink: 0; width: 19px; height: 19px; }
+.site-navigation a:hover { color: var(--ink); background: rgba(255, 255, 255, .7); }
+.site-navigation a[aria-current=page] {
+  background: #fff; color: var(--accent);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, .08);
+  font-weight: 700;
+}
+.site-navigation a.nav-3d-spotlight { color: #0f766e; }
+.site-navigation a.nav-3d-spotlight[aria-current=page] {
+  background: linear-gradient(135deg, #1d5bd6, #0ea5e9);
+  color: #fff; box-shadow: 0 4px 12px rgba(29, 91, 214, .28);
+}
+.site-navigation a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Desktop App Shell: Persistent Left Sidebar Rail (Duolingo Web style) */
+@media (min-width: 980px) {
+  body.has-app-shell {
+    padding-left: 212px;
+  }
+  body.has-app-shell > header {
+    padding-inline: 28px;
+  }
+  body.has-app-shell .site-navigation {
+    position: fixed; left: 0; top: 76px; bottom: 0; width: 212px; z-index: 28;
+    flex-direction: column; align-items: stretch; justify-content: flex-start;
+    gap: 8px; padding: 20px 14px; border-radius: 0;
+    background: var(--paper); border: 0; border-right: 1.5px solid var(--line);
+  }
+  body.has-app-shell .site-navigation a {
+    justify-content: flex-start; gap: 13px; min-height: 50px; padding: 11px 16px;
+    border-radius: 14px; border: 2px solid transparent;
+    font-size: .92rem; font-weight: 700; letter-spacing: .01em; color: var(--ink-secondary);
+  }
+  body.has-app-shell .site-navigation a svg { width: 22px; height: 22px; }
+  body.has-app-shell .site-navigation a:hover {
+    background: var(--surface-subtle); border-color: var(--line);
+  }
+  body.has-app-shell .site-navigation a[aria-current=page] {
+    background: var(--soft); border-color: #93bbfb; color: var(--accent);
+    box-shadow: none;
+  }
+  body.has-app-shell .site-navigation a.nav-3d-spotlight {
+    background: #f0fdfa; border-color: #99f6e4; color: #0f766e;
+  }
+  body.has-app-shell .site-navigation a.nav-3d-spotlight[aria-current=page] {
+    background: linear-gradient(135deg, #1d5bd6, #0ea5e9);
+    border-color: #1d5bd6; color: #fff;
+    box-shadow: 0 4px 14px rgba(14, 165, 233, .28);
+  }
+}
+
+/* Mobile & Tablet App Shell: Fixed Native Bottom Tab Bar */
+@media (max-width: 979px) {
+  body.has-app-shell, body.has-mobile-tabbar {
+    padding-bottom: 78px;
+  }
+  body.has-mobile-tabbar .site-navigation {
+    margin: 0;
+  }
+  .school-header, .app-header {
+    padding: 10px 14px; gap: 8px; min-height: 60px;
+  }
+  .app-hud-stats { gap: 5px; }
+  .hud-pill { min-height: 34px; padding: 4px 8px; font-size: .72rem; }
+  .site-navigation {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    width: 100%; gap: 2px; border-radius: 0;
+    padding: 5px 6px calc(5px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, .96);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    border: 0; border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 20px rgba(15, 23, 42, .06);
+  }
+  .site-navigation a {
+    flex-direction: column; gap: 2px; min-width: 44px; min-height: 48px;
+    padding: 4px 2px; border-radius: 11px; font-size: .6875rem; font-weight: 650;
+    white-space: nowrap; text-align: center;
+  }
+  .site-navigation a svg { width: 19px; height: 19px; }
+  html[lang=en] .site-navigation a { font-size: .65rem; }
+  .lesson-identity { min-width: 0; flex: 1; gap: 8px; }
+  .lesson-identity > a { font-size: .78rem; padding: 6px 10px; }
+  .lesson-identity #lesson-name { font-size: .6875rem; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+@media (max-width: 420px) {
+  .lesson-identity #lesson-name { display: none; }
+  .hud-xp { display: none; }
+  .language-switch select { max-width: 106px; padding-inline: 7px 22px; font-size: .72rem; }
+}
+@media (prefers-reduced-motion: reduce) { .site-navigation a, .lesson-identity > a { transition: none; } }
+@media (prefers-reduced-transparency: reduce) {
+  @media (max-width: 979px) { .site-navigation { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #fff !important; } }
+}
 @media (prefers-contrast: more) { .site-navigation { border: 1px solid var(--line); } }

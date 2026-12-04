@@ -1,8 +1,150 @@
 <!doctype html>
-<html lang="zh-CN"><head><link rel="stylesheet" href="./i18n.css"><script type="module" src="./locale-ui.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f5f7"><title>我的英语小课堂</title><link rel="stylesheet" href="./journey.css"><link rel="stylesheet" href="./navigation.css"><script type="module" src="./navigation.js"></script></head>
-<body><header class="school-header"><a class="brand" href="./index.html"><span>ə</span>发音探索<span class="brand-divider"></span><small>英语小课堂</small></a><nav class="site-navigation" aria-label="学习导航"></nav></header>
-<main class="home"><section class="welcome"><div><p class="eyebrow">每天学一点，说一点。</p><h1>每一个声音，<br>都是表达的开始。</h1><p>从听懂一句话，到自己说出来。<br>跟着示范，一次完成一个小任务。</p><a id="continue" class="primary" href="./learn.html?course=dog">开始第一课 →</a><span class="welcome-meta">每天 5–8 分钟 · 从零开始</span></div><div class="welcome-art"><div class="preview-heading"><span class="live-dot"></span>今天的一小步<span id="preview-count">01 / 10</span></div><div id="preview-word" class="preview-word" lang="en"><small>/d/</small>dog<span aria-hidden="true">🐕</span></div><p id="preview-sentence" class="preview-sentence" lang="en">This is a <strong>big dog.</strong></p><div class="preview-path"><span>01 字母音</span><i>→</i><span>02 单词</span><i>→</i><span>03 短语</span><i>→</i><span>04 句子</span></div></div></section>
-<section id="daily-path" class="daily-section" aria-labelledby="daily-title"><div><div class="section-heading"><div><p id="today-date" class="eyebrow"></p><h2 id="daily-title">今天，也进步一点。</h2></div><span id="checkin-state"></span></div><div id="daily-tasks"></div><div class="practice-shortcuts"><a href="./practice.html">◎ 录音与示范对比 ↗</a><a href="./practice.html?mode=sing">♫ 唱歌小探索 ↗</a></div></div><aside class="calendar-panel" aria-label="学习日历"><div class="calendar-top"><div><small>连续学习</small><strong id="streak">0 天</strong></div><span>一小步，也值得记录</span></div><div class="calendar-navigation"><button id="calendar-prev" aria-label="上个月">‹</button><b id="calendar-month"></b><button id="calendar-next" aria-label="下个月">›</button></div><div class="calendar-week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div id="calendar-days" class="calendar-days"></div><p>● 已学习　○ 今天 · 记录仅保存在本机</p></aside></section>
-<section class="course-section"><div class="section-heading"><div><p class="eyebrow">你的学习路径</p><h2>我的课程</h2></div><span id="overall"></span></div><div class="library-tools"><div class="filter-pills" role="group" aria-label="课程筛选"><button data-filter="all" aria-pressed="true">全部课程</button><button data-filter="new" aria-pressed="false">待学习</button><button data-filter="done" aria-pressed="false">已完成</button></div><label class="course-search"><span>查找课程</span><input id="course-search" type="search" placeholder="动物、单词或主题" autocomplete="off"></label></div><p id="search-empty" hidden role="status">还没有符合条件的课程，试试其他关键词。</p><div id="course-grid" class="course-grid"></div></section>
-<section class="parent-note"><div><span class="note-symbol" aria-hidden="true">◎</span><b>一起学，更容易</b></div><p>先听完整句，再观察发音动作，最后让孩子自己表达。进度会自动保存，下次接着学。完成记录表示参与了练习，不是发音评分。</p></section></main>
-<footer class="school-footer"><span>听见声音 · 看见发音 · 开口表达</span><span>示范音与口型为教学辅助 · <a href="./admin.html">课程管理</a></span></footer><script type="module" src="./home.js"></script></body></html>
+<html lang="zh-CN">
+<head>
+  <link rel="stylesheet" href="./i18n.css">
+  <script type="module" src="./locale-ui.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f6fa">
+  <title>我的英语小课堂</title>
+  <link rel="stylesheet" href="./journey.css">
+  <link rel="stylesheet" href="./navigation.css">
+  <script type="module" src="./navigation.js"></script>
+</head>
+<body>
+  <header class="school-header">
+    <a class="brand" href="./index.html"><span>ə</span>发音探索<span class="brand-divider"></span><small>英语启蒙 PRO</small></a>
+    <nav class="site-navigation" aria-label="学习导航"></nav>
+  </header>
+
+  <main class="home app-home">
+    <!-- Top Age Track & Quick Mission Strip -->
+    <section id="age-roadmap" class="track-header-card" aria-labelledby="roadmap-title">
+      <div class="track-header-top">
+        <div>
+          <p class="eyebrow">按年龄智能匹配闯关树</p>
+          <h1 id="roadmap-title">我的英语闯关路径</h1>
+          <p id="roadmap-daily-meta" class="track-sub"></p>
+        </div>
+        <div class="track-cta-group">
+          <a id="continue" class="primary tactile-btn" href="./learn.html?course=dog">开始第一课 →</a>
+        </div>
+      </div>
+      <div id="age-pills" class="filter-pills age-pills" role="group" aria-label="选择孩子年龄段"></div>
+    </section>
+
+    <!-- Duolingo 2-Column Workspace: Left Winding Skill Path + Right 0-Click Live 3D Mouth Stage -->
+    <div class="duolingo-workspace">
+      <div class="skill-path-column">
+        <div id="unit-path" class="unit-path" aria-label="单元闯关地图"></div>
+
+        <!-- Daily 3 Tasks & Milestone Card -->
+        <section class="age-route-card" id="age-route-card" aria-label="今日三件任务"></section>
+
+        <!-- 10 Interactive 3D Story Theater Courses -->
+        <section class="course-section" id="courses">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">3D 情景微剧场</p>
+              <h2>从声音到整句（10 课跟读）</h2>
+            </div>
+            <span id="overall"></span>
+          </div>
+          <div class="library-tools">
+            <div class="filter-pills" role="group" aria-label="课程筛选">
+              <button data-filter="all" aria-pressed="true">全部课程</button>
+              <button data-filter="new" aria-pressed="false">待学习</button>
+              <button data-filter="done" aria-pressed="false">已完成</button>
+            </div>
+            <label class="course-search"><span>查找课程</span><input id="course-search" type="search" placeholder="动物、单词或主题" autocomplete="off"></label>
+          </div>
+          <p id="search-empty" hidden role="status">还没有符合条件的课程，试试其他关键词。</p>
+          <div id="course-grid" class="course-grid"></div>
+        </section>
+      </div>
+
+      <!-- Right Sticky Column: Layer-0 Live 3D Mouth Stage + Daily Check-in -->
+      <aside class="studio-side-rail" aria-label="实时三维口型与每日打卡">
+        <section class="live-3d-card" id="home-3d-dock">
+          <div class="live-3d-header">
+            <div>
+              <span class="live-dot"></span>
+              <strong>3D 口型透视台</strong>
+              <small id="dock-sound-label">/iː/ see</small>
+            </div>
+            <div class="live-3d-views">
+              <button type="button" id="dock-view-cutaway" aria-pressed="true">剖面看舌位</button>
+              <button type="button" id="dock-view-front" aria-pressed="false">正面看嘴型</button>
+            </div>
+          </div>
+
+          <div id="home-3d-host" class="live-3d-stage-wrap">
+            <iframe id="home-3d-frame" title="实时三维发音口型模型" allow="autoplay"></iframe>
+          </div>
+
+          <div class="live-3d-chips" id="dock-sound-chips" role="group" aria-label="一键试看发音口型"></div>
+
+          <div class="live-3d-controls">
+            <button type="button" id="dock-play-normal" class="primary tactile-btn">▶ 示范发音</button>
+            <button type="button" id="dock-play-slow" class="secondary-action">0.55× 慢放看舌头</button>
+            <a class="dock-expand-link" href="./lab.html" title="全屏打开 3D 口型台">全屏 ↗</a>
+          </div>
+        </section>
+
+        <section id="daily-path" class="daily-side-card" aria-labelledby="daily-title">
+          <div class="daily-side-head">
+            <div>
+              <p id="today-date" class="eyebrow"></p>
+              <h2 id="daily-title">每日打卡</h2>
+            </div>
+            <strong id="streak" class="streak-badge">0 天</strong>
+          </div>
+          <p id="checkin-state" class="checkin-note"></p>
+          <div id="daily-tasks" class="compact-daily-tasks"></div>
+
+          <details class="compact-calendar">
+            <summary>查看学习日历</summary>
+            <div class="calendar-navigation">
+              <button id="calendar-prev" type="button" aria-label="上个月">‹</button>
+              <b id="calendar-month"></b>
+              <button id="calendar-next" type="button" aria-label="下个月">›</button>
+            </div>
+            <div class="calendar-week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+            <div id="calendar-days" class="calendar-days"></div>
+          </details>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Duolingo-Style Full-Screen Interactive Quest Runner Modal -->
+  <div id="quest-modal" class="quest-modal" role="dialog" aria-modal="true" aria-labelledby="quest-prompt" hidden>
+    <div class="quest-shell">
+      <header class="quest-topbar">
+        <button type="button" id="quest-close" class="quest-close-btn" aria-label="退出闯关">✕</button>
+        <div class="quest-progress-track" aria-hidden="true"><i id="quest-progress-fill"></i></div>
+        <span id="quest-combo" class="quest-combo-pill">🔥 0</span>
+      </header>
+
+      <div class="quest-body">
+        <p id="quest-unit-tag" class="eyebrow"></p>
+        <h2 id="quest-prompt" class="quest-prompt"></h2>
+        <div id="quest-3d-slot" class="quest-3d-slot" hidden></div>
+        <div id="quest-interactive" class="quest-interactive"></div>
+      </div>
+
+      <footer id="quest-footer" class="quest-footer">
+        <div id="quest-feedback" class="quest-feedback"></div>
+        <button type="button" id="quest-action" class="primary tactile-btn quest-action-btn">检查答案</button>
+      </footer>
+    </div>
+  </div>
+
+  <footer class="school-footer">
+    <span>听见声音 · 看清舌位 · 闯关开口</span>
+    <span>记录仅保存在本机浏览器 · <a href="./parents.html">家长指南与音频说明</a> · <a href="./admin.html">课程管理</a></span>
+  </footer>
+
+  <script type="module" src="./home.js"></script>
+</body>
+</html>

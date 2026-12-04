@@ -42,8 +42,13 @@
   </section>
   <div class="workspace-heading">
     <div class="current-sound"><p id="sound-title"></p><div class="sound-display"><h1 id="lesson-symbol">/iː/</h1><span id="lesson-word">see</span><span class="sound-tag">发音探索</span></div></div>
+    <div class="lab-instant-actions">
+      <button type="button" id="quick-play-normal" class="primary">▶ 正常示范</button>
+      <button type="button" id="quick-play-slow" class="secondary-action">0.55× 慢动作透视</button>
+    </div>
     <div class="palette-toolbar"><span><i aria-hidden="true"></i> 儿童友好视图</span></div>
   </div>
+  <div id="lab-quick-strip" class="lab-quick-strip" aria-label="高频音标一键切换"></div>
   <div class="attention-controls" aria-label="选择观察重点"><span>这次看哪里？</span><button type="button" data-attention="lips" aria-pressed="false">嘴唇</button><button type="button" data-attention="tongue" aria-pressed="false">舌头</button><button type="button" data-attention="air" aria-pressed="false">气息</button><label><input id="reduce-motion" type="checkbox"> 减少动效</label></div>
   <div class="stage" id="stage">
     <div id="viewer" aria-label="可旋转和缩放的三维舌与腭" tabindex="0"></div>

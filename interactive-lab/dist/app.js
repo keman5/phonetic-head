@@ -582,6 +582,8 @@ if(LESSONS[requestedLesson]){
   $('#library-mode').value='curriculum';$('#library-mode').dispatchEvent(new Event('change'));
   selectSound('lesson:'+requestedLesson);
 }
+const requestedSound=new URLSearchParams(location.search).get('sound');
+if(requestedSound&&SOUNDS[requestedSound])selectSound(requestedSound);
 const mouthButton=document.createElement('button');mouthButton.dataset.view='mouth';mouthButton.textContent=t('口腔特写');$('.view-buttons').append(mouthButton);
 const lipsButton=document.createElement('button');lipsButton.dataset.view='lips';lipsButton.textContent=t('唇部特写');$('.view-buttons').append(lipsButton);
 const voiceButton=document.createElement('button');voiceButton.dataset.view='voice';voiceButton.textContent=t('声带特写');$('.view-buttons').append(voiceButton);
@@ -609,7 +611,9 @@ try{
     model=new THREE.Group();scene.add(model);gltf.scene.add(skin.scene);addModelMeshes(gltf.scene);
     syncTeachingGeometry();preset('cutaway');setView('right');model.updateMatrixWorld(true);
     $('#load-detail').textContent=t('正在准备透明观察效果…');await warmMaterials();
-    $('#anatomy-details').disabled=false;ready=true;coach?.ready();curriculum?.setReady(true);$('#load-state').hidden=true;$('#play').disabled=false;$('#restart').disabled=false;tick(performance.now());
+    $('#anatomy-details').disabled=false;ready=true;coach?.ready();curriculum?.setReady(true);$('#load-state').hidden=true;$('#play').disabled=false;$('#restart').disabled=false;
+    window.dispatchEvent(new Event('teaching-model-ready'));
+    tick(performance.now());
   }).catch(fail);
 }catch(error){fail(error);}
 
@@ -669,11 +673,38 @@ if(!embedded)voicePractice=mountVoicePractice($('#voice-practice'),{
   onBeforeAudio:pausePlayback
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pausePlayback();});
+const quickStrip=$('#lab-quick-strip');
+if(quickStrip&&!embedded){
+  const quickItems=[
+    ['ipa:i','/iː/ see'],['ipa:ih','/ɪ/ sit'],['ipa:ae','/æ/ cat'],['ipa:e','/e/ bed'],
+    ['ipa:theta','/θ/ thin'],['ipa:dh','/ð/ this'],['ipa:sh','/ʃ/ ship'],['ipa:r','/r/ red'],
+    ['ipa:p','/p/ pen'],['ipa:b','/b/ bad'],['lesson:dog-sentence',t('dog 整句')],['lesson:cat-sentence',t('cat 整句')]
+  ];
+  quickStrip.innerHTML=quickItems.map(([key,label])=>`<button type="button" data-quick-sound="${key}">${label}</button>`).join('');
+  quickStrip.onclick=e=>{
+    const btn=e.target.closest('[data-quick-sound]');if(!btn)return;
+    const key=btn.dataset.quickSound;
+    selectSound(key);
+    quickStrip.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    if(ready){slowMotion=false;$('#speed').value='1';$('#speed').dispatchEvent(new Event('input'));startPlayback();}
+  };
+}
+const quickNormal=$('#quick-play-normal'),quickSlow=$('#quick-play-slow');
+if(quickNormal)quickNormal.onclick=()=>{if(!ready)return;pausePlayback();slowMotion=false;state.progress=0;player.seek(0);$('#speed').value='1';$('#speed').dispatchEvent(new Event('input'));player.setMuted(false);$('#sound-toggle').checked=true;startPlayback();};
+if(quickSlow)quickSlow.onclick=()=>{if(!ready)return;pausePlayback();slowMotion=true;state.progress=0;player.seek(0);preset('cutaway');setView('right',true);$('#speed').value='0.55';$('#speed').dispatchEvent(new Event('input'));player.setMuted(false);$('#sound-toggle').checked=true;startPlayback();};
+
 // The local lesson player reuses this scene and audio without exposing the teacher controls.
 window.teachingPlayer={
   select(id){if(!LESSONS[id])return;selectSound('lesson:'+id);},
+  selectSound(key){if(SOUNDS[key]||curriculumSound(key))selectSound(key);},
+  setViewMode(mode){
+    if(!controls)return;
+    if(mode==='front'){preset('surface');setView('front',true);}
+    else if(mode==='lips'){preset('surface');setView('lips',true);}
+    else{preset('cutaway');setView('right',true);}
+  },
   play(slow=false,rate=slow?.65:DEMONSTRATION_RATE){
-    pausePlayback();slowMotion=slow;$('#motion-only').checked=slow;
+    pausePlayback();slowMotion=slow;if($('#motion-only'))$('#motion-only').checked=slow;
     state.loop=false;$('#loop').checked=false;state.progress=0;previewing=false;
     this.setRate(rate);
     player.setMuted(false);$('#sound-toggle').checked=true;
@@ -683,6 +714,7 @@ window.teachingPlayer={
   pause:pausePlayback,
   seek(progress){pausePlayback();previewing=false;state.progress=Math.max(0,Math.min(1,progress));player.seek(state.progress);},
   get ready(){return ready;},
+  get currentKey(){return state.sound;},
   get status(){return {playing:state.playing,progress:state.progress,wordIndex:currentPose().wordIndex};}
 };
 window.dispatchEvent(new Event('teaching-ready'));

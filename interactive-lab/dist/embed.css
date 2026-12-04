@@ -9,6 +9,7 @@ html[data-embedded=true] .stage { height: 100vh; min-height: 0; border: 0; borde
 html[data-embedded=true] .stage-bottom { left: auto; right: 16px; }
 html[data-embedded=true] .stage-bottom > span:first-child { display: none; }
 html[data-embedded=true] .view-buttons button { min-height: 44px; min-width: 44px; }
+html[data-embedded=true] .stage-top .quiet { white-space: nowrap; min-height: 44px; padding: 6px 10px; }
 html[data-embedded=true] .phase-chip,
 html[data-embedded=true] .voice-meter,
 html[data-embedded=true] [data-view="oblique"],
