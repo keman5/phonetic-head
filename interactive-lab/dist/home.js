@@ -136,8 +136,10 @@ if (frame3d) {
         trigger3dSound(job.key, job);
       }
     };
-    if (player3d()?.ready) onReady();
-    else win?.addEventListener('teaching-model-ready', onReady, {once: true});
+    try {
+      if (player3d()?.ready) onReady();
+      else win?.addEventListener('teaching-model-ready', onReady, {once: true});
+    } catch { /* An aborted iframe navigation can become a cross-origin error page. */ }
   });
 }
 

@@ -26,8 +26,12 @@ for obj in parts: obj.select_set(True)
 bpy.context.view_layer.objects.active = parts[0]
 bpy.ops.object.join()
 skin = bpy.context.object
-old_normals = {tuple(v.co): v.normal.copy() for v in skin.data.vertices}
+def is_lip_region(co):
+    return abs(co.x) < .03 and co.y < -.074 and abs(co.z - 1.5315) < .005
+
+old_normals = {tuple(round(c, 6) for c in v.co): v.normal.copy() for v in skin.data.vertices}
 bm = bmesh.new(); bm.from_mesh(skin.data)
+layers = list(bm.verts.layers.shape.values())
 bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-7)
 layers = list(bm.verts.layers.shape.values())
 
@@ -49,8 +53,16 @@ def fill_rim(rim, step, height):
     def inside(x, y):
         return sum((a.y > y) != (b.y > y) and x < (b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x
                    for a, b in zip(samples, samples[1:]+samples[:1])) % 2 == 1
-    interior = [Vector((x, y)) for x in np.arange(min(p.x for p in samples),max(p.x for p in samples),step)
-                for y in np.arange(min(p.y for p in samples),max(p.y for p in samples),step) if inside(x, y)]
+    max_x = max(abs(p.x) for p in samples)
+    xs = [0.0]
+    k = 1
+    while k * step <= max_x:
+        xs.extend([-k * step, k * step])
+        k += 1
+    xs.sort()
+    ys = np.arange(min(p.y for p in samples), max(p.y for p in samples), step)
+    interior = [Vector((x, float(y))) for x in xs for y in ys if inside(x, float(y)) and
+                all((x - p.x)**2 + (float(y) - p.y)**2 > (0.35 * step)**2 for p in samples)]
     order = list(range(len(rim)))
     if sum(a.x*b.y-b.x*a.y for a,b in zip(samples,samples[1:]+samples[:1])) < 0: order.reverse()
     coords, _, triangles, origins, _, _ = delaunay_2d_cdt(samples+interior, [], [order], 1, 1e-8)
@@ -60,10 +72,14 @@ def fill_rim(rim, step, height):
         assert len(fixed) <= 1
         if fixed: v = rim[fixed[0]]
         else:
-            v = bm.verts.new((co.x, co.y, height(co)))
+            cx = 0.0 if abs(co.x) < 1e-5 else co.x
+            v = bm.verts.new((cx, co.y, height(Vector((cx, co.y)))))
             for layer in layers: v[layer] = v.co
         vertices.append(v)
-    for tri in triangles: bm.faces.new([vertices[i] for i in tri])
+    for tri in triangles:
+        pts = [vertices[i] for i in tri]
+        if len(set(pts)) == 3:
+            bm.faces.new(pts)
 
 # Excise both sheets and the connecting wall of the accidental scalp tunnel.
 old_faces = set(bm.faces)
@@ -108,6 +124,20 @@ while pending:
             pending.remove(face); progress = True
     assert progress, 'Disconnected closing surface'
 bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3])
+# Pre-split only faces that genuinely cross x=0 (new scalp/base patches) so existing lip/neck seams stay exact.
+crossing_faces = [f for f in bm.faces if min(v.co.x for v in f.verts) < -1e-7 and max(v.co.x for v in f.verts) > 1e-7]
+if crossing_faces:
+    crossing_edges = list({e for f in crossing_faces for e in f.edges})
+    crossing_verts = list({v for f in crossing_faces for v in f.verts})
+    bmesh.ops.bisect_plane(bm, geom=crossing_verts+crossing_edges+crossing_faces, dist=1e-7,
+                          plane_co=(0,0,0), plane_no=(1,0,0), clear_inner=False, clear_outer=False)
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3])
+for v in bm.verts:
+    if abs(v.co.x) < 2e-6 and not is_lip_region(v.co):
+        v.co.x = 0.0
+        for layer in layers:
+            pt = v[layer].copy(); pt.x = 0.0; v[layer] = pt
+bm.normal_update()
 assert all(len(e.link_faces) <= 2 for e in bm.edges)
 assert all(e.is_contiguous for e in bm.edges if e.is_manifold)
 assert all(all(abs(v.co.x) < .03 and v.co.y < -.074 and abs(v.co.z-1.5315) < .005
@@ -136,23 +166,43 @@ for vertex in skin.data.vertices:
 bpy.context.view_layer.objects.active = skin
 if skin.data.has_custom_normals: bpy.ops.mesh.customdata_custom_splitnormals_clear()
 skin.data.update()
-normals = []
+vert_normals = {}
 for v in skin.data.vertices:
-    changed = v.co.z < 1.440 or (v.co.z > 1.69 and (v.co.x/.014)**2+((v.co.y-.011)/.016)**2 < 1)
-    normals.append(v.normal.copy() if changed else old_normals.get(tuple(v.co),v.normal).copy())
-loop_normals = [normals[loop.vertex_index] for loop in skin.data.loops]
-for polygon in skin.data.polygons:
-    for index, height in enumerate([1.437,1.438]):
-        if all(abs(skin.data.vertices[i].co.z-height) < 1e-6 for i in polygon.vertices):
-            for loop_index in polygon.loop_indices: loop_normals[loop_index] = Vector((0,0,-1 if index == 0 else 1))
-skin.data.normals_split_custom_set(loop_normals)
+    key = tuple(round(c, 6) for c in v.co)
+    w_base = 1.0 - smooth(1.4385, 1.446, v.co.z)
+    r_ell = math.sqrt((v.co.x/.012)**2 + ((v.co.y-.011)/.014)**2)
+    w_scalp = (1.0 - smooth(1.0, 1.45, r_ell)) if v.co.z > 1.688 else 0.0
+    w = max(w_base, w_scalp)
+    old_n = old_normals.get(key, v.normal)
+    n = old_n.lerp(v.normal, w)
+    if n.length > 1e-8:
+        n.normalize()
+    if abs(v.co.x) < 1e-5:
+        yz = math.hypot(n.y, n.z)
+        if yz > 1e-8:
+            n = Vector((0.0, n.y / yz, n.z / yz))
+    vert_normals[key] = n
+
 outputs = []
 for side, positive in [('left',True),('right',False)]:
     clone = skin.copy(); clone.data = skin.data.copy(); bpy.context.collection.objects.link(clone)
     bm = bmesh.new(); bm.from_mesh(clone.data)
-    bmesh.ops.bisect_plane(bm, geom=list(bm.verts)+list(bm.edges)+list(bm.faces), dist=1e-7,
-                          plane_co=(0,0,0), plane_no=(1,0,0), clear_inner=positive, clear_outer=not positive)
-    bm.to_mesh(clone.data); bm.free(); clone.data.validate(); clone.data.update()
+    drop_faces = [f for f in bm.faces if (f.calc_center_median().x < -1e-9 if positive else f.calc_center_median().x > 1e-9)]
+    bmesh.ops.delete(bm, geom=drop_faces, context='FACES')
+    drop_verts = [v for v in bm.verts if not v.link_faces]
+    if drop_verts:
+        bmesh.ops.delete(bm, geom=drop_verts, context='VERTS')
+    bm.to_mesh(clone.data); bm.free(); clone.data.update()
+    for poly in clone.data.polygons:
+        poly.use_smooth = True
+    clone_loops = [vert_normals.get(tuple(round(c, 6) for c in clone.data.vertices[loop.vertex_index].co),
+                   clone.data.vertices[loop.vertex_index].normal.copy()) for loop in clone.data.loops]
+    for polygon in clone.data.polygons:
+        for index, height in enumerate([1.437,1.438]):
+            if all(abs(clone.data.vertices[i].co.z-height) < 1e-6 for i in polygon.vertices):
+                for loop_index in polygon.loop_indices:
+                    clone_loops[loop_index] = Vector((0,0,-1 if index == 0 else 1))
+    clone.data.normals_split_custom_set(clone_loops)
     clone.name = 'Classroom skin__'+side; clone['side'] = side; clone['surfaceClosed'] = True
     outputs.append(clone)
 bpy.ops.object.select_all(action='DESELECT')

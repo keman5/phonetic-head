@@ -2,14 +2,12 @@ import * as THREE from 'three';
 import {teachingRole} from './teaching.js';
 import {createSectionFillMaterial} from './sections.js';
 
-// One neutral head surface; internal articulators retain semantic colours.
+// One neutral head surface; internal articulators retain vibrant studio teaching colours.
 export const PALETTES={
-  human:{skin:'#ffdcbd',bone:'#fff9ed',muscle:'#bad4eb',organ:'#ffc2b5',eye:'#ffdcbd',tongue:'#f47791',palate:'#ae95e8',trachea:'#64cabc',active:'#ffd28c',background:'#f2f8fb'},
+  human:{skin:'#ffdcbd',bone:'#ffffff',muscle:'#8fb8e6',organ:'#ff9e92',eye:'#ffdcbd',tongue:'#f47791',palate:'#845ef7',trachea:'#14b8a6',active:'#fbbf24',background:'#e9f1fa'},
 };
-const ramp=new THREE.DataTexture(new Uint8Array([150,180,210,240]),4,1,THREE.RedFormat);
 // Internal anatomy shares the cropped bust's base, just inside its closing face.
 const bustPlane=new THREE.Plane(new THREE.Vector3(0,1,0),.111);
-ramp.minFilter=THREE.LinearFilter;ramp.magFilter=THREE.LinearFilter;ramp.needsUpdate=true;
 export function createTeachingMaterial(meta,palette,childMode=false){
   if(meta.solidVolume){
     const result=createTeachingMaterial({...meta,solidVolume:false,color:PALETTES[palette][meta.layer]||PALETTES[palette].skin},palette,childMode);
@@ -21,10 +19,21 @@ export function createTeachingMaterial(meta,palette,childMode=false){
   }
   const p=PALETTES[palette],name=meta.anatomyName;
   const role=teachingRole(meta);
-  const childColor=childMode&&palette==='human'?{tongue:p.tongue,teeth:p.bone,'hard-palate':'#f1bd91',palate:p.palate,gum:'#ffb8aa',airway:p.trachea,voice:'#f1b75b'}[role]:null;
+  const childColor=childMode&&palette==='human'?{tongue:p.tongue,teeth:p.bone,'hard-palate':'#f9b87a',palate:p.palate,gum:'#ff9f94',airway:p.trachea,voice:'#f59e0b'}[role]:null;
   const color=['skin','eye'].includes(meta.layer)?p.skin:childColor||meta.color|| (name==='Tongue'?p.tongue:/Soft palate|Uvula of palate/.test(name)?p.palate:name==='Trachea'?p.trachea:p[meta.layer]);
   const character=meta.variant&&meta.variant!=='human';
-  const material=character?new THREE.MeshStandardMaterial({color,roughness:.85,metalness:0,side:THREE.DoubleSide}):new THREE.MeshToonMaterial({color,gradientMap:ramp,side:THREE.DoubleSide});
+  let material;
+  if(character){
+    material=new THREE.MeshStandardMaterial({color,roughness:.78,metalness:0,side:THREE.DoubleSide});
+  }else if(role==='teeth'){
+    material=new THREE.MeshPhysicalMaterial({color,roughness:.22,metalness:0,clearcoat:.45,clearcoatRoughness:.2,side:THREE.DoubleSide});
+  }else if(role==='tongue'||role==='palate'||role==='hard-palate'){
+    material=new THREE.MeshPhysicalMaterial({color,roughness:.36,metalness:0,clearcoat:.32,clearcoatRoughness:.3,side:THREE.DoubleSide});
+  }else if(role==='airway'||role==='voice'){
+    material=new THREE.MeshStandardMaterial({color,roughness:.44,metalness:.04,side:THREE.DoubleSide});
+  }else{
+    material=new THREE.MeshStandardMaterial({color,roughness:.66,metalness:0,side:THREE.DoubleSide});
+  }
   material.forceSinglePass=true;
   if(meta.layer!=='skin'){
     material.clippingPlanes=[bustPlane];
@@ -42,7 +51,11 @@ export function createTeachingMaterial(meta,palette,childMode=false){
     material.side=THREE.FrontSide;
     material.userData.surfaceDepth=true;
   }
-  // Gentle unlit fill keeps the teaching colours readable inside the cutaway.
-  if(childMode&&!character){material.emissive.set(color);material.emissiveIntensity=.22;material.toneMapped=false;}
+  // Subtle unlit lift keeps interior teaching colours vivid without flattening 3D form.
+  if(childMode&&!character){
+    material.emissive.set(color);
+    material.emissiveIntensity=meta.layer==='skin'||meta.layer==='eye'?.14:role==='tongue'?.34:.22;
+    material.toneMapped=false;
+  }
   return {color,material};
 }

@@ -201,7 +201,7 @@ export function createSectionFillMaterial(source,character=false,childMode=false
   shader.fragmentShader='varying vec3 sectionWorld;\n'+airwayProfileGLSL+shader.fragmentShader;
   shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
     vec2 oral=(sectionWorld.yz-vec2(${character?'0.001':childMode?'-0.021':'-0.016'},0.057))/vec2(${childMode&&!character?'0.036':'0.023'},0.047);
-    bool mouth=dot(oral,oral)<1.0 && sectionWorld.z>0.013;
+    bool mouth=dot(oral,oral)<1.0 && sectionWorld.z>0.013 && ${childMode&&!character?'sectionWorld.y<0.002':'true'};
     float airwayDistance=sectionAirwayDistance(sectionWorld.y,sectionWorld.z);
     bool airway=${character?'abs(sectionWorld.z-0.016)<0.006 && sectionWorld.y>-0.096 && sectionWorld.y<0.006':childMode?'airwayDistance<0.0':'airwayDistance<0.0 && sectionWorld.y<-0.009'};
     vec2 nasal=(sectionWorld.yz-vec2(0.026,0.053))/vec2(0.015,0.036);
@@ -217,8 +217,8 @@ export function createSectionFillMaterial(source,character=false,childMode=false
     if(${fillContour||character?'false':childMode?'mouth||airway||nose||nasalGate':'mouth||airway'}) discard;
   `);
   if(fillContour){
-    shader.uniforms.nasalFill={value:new THREE.Color('#d5eaf5')};
-    shader.uniforms.oralFill={value:new THREE.Color('#ffe9df')};
+    shader.uniforms.nasalFill={value:new THREE.Color('#b6ddf5')};
+    shader.uniforms.oralFill={value:new THREE.Color('#efc5bb')};
     shader.fragmentShader='uniform vec3 nasalFill; uniform vec3 oralFill;\n'+shader.fragmentShader;
     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       vec3 contourColor=diffuseColor.rgb;
@@ -227,7 +227,7 @@ export function createSectionFillMaterial(source,character=false,childMode=false
       // The palate is a real curved mesh, never a painted stripe on this plane.
       diffuseColor.rgb=contourColor;
     `);
-    shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance=contourColor*0.22;');
+    shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance=contourColor*0.14;');
   }
  };
  material.customProgramCacheKey=()=> 'tissue-section-'+character+'-'+childMode+'-'+fillContour+'-'+source.customProgramCacheKey();

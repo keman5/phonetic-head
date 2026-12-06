@@ -100,14 +100,19 @@ let medianNormalGroups=0;
 let renderer,model,controls,frame=0,ready=false;
 const scene=new THREE.Scene();scene.background=new THREE.Color(PALETTES.human.background);
 const camera=new THREE.PerspectiveCamera(32,1,.001,20);
-const fill=new THREE.HemisphereLight(0xffffff,0x6b7c96,.8);scene.add(fill);
-const key=new THREE.DirectionalLight(0xfff7ed,1.1);key.position.set(-.6,.7,.7);scene.add(key);
-const rim=new THREE.DirectionalLight(0xd0e4ff,.35);rim.position.set(.5,.1,-.4);scene.add(rim);
-const floor=new THREE.Mesh(new THREE.CircleGeometry(.2,64),new THREE.MeshBasicMaterial({color:'#dce5ef',transparent:true,opacity:.45,depthWrite:false}));floor.rotation.x=-Math.PI/2;floor.position.y=-.123;scene.add(floor);
-const airGroup=new THREE.Group();scene.add(airGroup);
-const airMat=new THREE.MeshStandardMaterial({color:'#24a8c8',emissive:'#128ba9',emissiveIntensity:.6,transparent:true,opacity:.9,depthWrite:false});
-const particles=new THREE.InstancedMesh(new THREE.SphereGeometry(.0011,8,6),airMat,36);particles.frustumCulled=false;airGroup.add(particles);
-const arrow=new THREE.InstancedMesh(new THREE.ConeGeometry(.0021,.0045,9),airMat,6);arrow.frustumCulled=false;airGroup.add(arrow);
+const fill=new THREE.HemisphereLight(0xfcfdff,0x8ea2be,.92);scene.add(fill);
+const key=new THREE.DirectionalLight(0xfff8f0,1.35);key.position.set(-.65,.78,.72);scene.add(key);
+const rim=new THREE.DirectionalLight(0x93c5fd,.72);rim.position.set(.58,.28,-.55);scene.add(rim);
+const oralLight=new THREE.DirectionalLight(0xfff5f5,.52);oralLight.position.set(-.35,-.15,.85);scene.add(oralLight);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(.2,64),new THREE.MeshBasicMaterial({color:'#cfdceb',transparent:true,opacity:.5,depthWrite:false}));floor.rotation.x=-Math.PI/2;floor.position.y=-.123;scene.add(floor);
+const airGroup=new THREE.Group();airGroup.renderOrder=12;scene.add(airGroup);
+const airRibbonMat=new THREE.MeshStandardMaterial({color:'#0ea5e9',emissive:'#0284c7',emissiveIntensity:.85,transparent:true,opacity:.32,depthWrite:false,toneMapped:false});
+const airRibbon=new THREE.Mesh(new THREE.BufferGeometry(),airRibbonMat);airRibbon.frustumCulled=false;airRibbon.renderOrder=11;airGroup.add(airRibbon);
+let lastRibbonKey='';
+const airParticleMat=new THREE.MeshStandardMaterial({color:'#e0f7ff',emissive:'#38bdf8',emissiveIntensity:1.25,transparent:true,opacity:.96,depthWrite:false,toneMapped:false});
+const airMat=new THREE.MeshStandardMaterial({color:'#0284c7',emissive:'#0ea5e9',emissiveIntensity:1.15,transparent:true,opacity:.98,depthWrite:false,toneMapped:false});
+const particles=new THREE.InstancedMesh(new THREE.SphereGeometry(.0020,10,8),airParticleMat,44);particles.frustumCulled=false;particles.renderOrder=12;airGroup.add(particles);
+const arrow=new THREE.InstancedMesh(new THREE.ConeGeometry(.0038,.0092,10),airMat,10);arrow.frustumCulled=false;arrow.renderOrder=13;airGroup.add(arrow);
 const dummy=new THREE.Object3D(),up=new THREE.Vector3(0,1,0);
 const activeColor=new THREE.Color(PALETTES.human.active);
 const path=new THREE.CatmullRomCurve3([
@@ -185,8 +190,12 @@ function syncTeachingGeometry(){
     if(teachingRole(m.userData)!=='teeth')continue;
     if(!m.originalTeachingGeometry){
       m.originalTeachingGeometry=m.geometry;
-      const reference=m.sourceMesh?.originalTeachingGeometry||m.geometry;
-      m.childTeachingGeometry=childToothGeometry(m.geometry,m.userData.anatomyName.startsWith('Upper '),reference);
+      if(m.userData.childTeethBaked){
+        m.childTeachingGeometry=m.geometry;
+      }else{
+        const reference=m.sourceMesh?.originalTeachingGeometry||m.geometry;
+        m.childTeachingGeometry=childToothGeometry(m.geometry,m.userData.anatomyName.startsWith('Upper '),reference);
+      }
     }
     // Anatomy details reveal extra structures, not the long exposed roots.
     // Keep the same comfortable tooth silhouette in both teaching modes.
@@ -368,9 +377,9 @@ function animatePose(pose){
     const active=m.userData.motionKeys.reduce((v,k)=>Math.max(v,pose.weights[k]||0),0);
     m.material.color.copy(m.userData.baseColor);
     if(m.userData.layer==='muscle')m.material.color.lerp(activeColor,active*.35);
-    const childFill=m.userData.layer==='skin'||m.userData.layer==='eye'?.22:.4;
+    const childFill=m.userData.layer==='skin'||m.userData.layer==='eye'?.14:m.userData.anatomyName==='Tongue'?.34:.22;
     m.material.emissive.set(childMode?m.userData.baseColor:match?'#c17935':m.userData.variant&&m.userData.variant!=='human'?m.userData.baseColor:'#000000');
-    m.material.emissiveIntensity=childMode?(match?.6:childFill):match?.35:m.userData.variant&&m.userData.variant!=='human'?.08:0;
+    m.material.emissiveIntensity=childMode?(match?.48:childFill):match?.35:m.userData.variant&&m.userData.variant!=='human'?.08:0;
     if(m.userData.feature==='tongue'&&m.userData.variant===state.palette)m.visible=effectiveOpacity(m.userData.side,m.userData.layer,state.alpha)>.005&&pose.weights.LipClose<.85;
     if(match&&m.visible&&(!pinned||m.material.opacity>pinned.material.opacity))pinned=m;
   }
@@ -395,23 +404,42 @@ function animatePose(pose){
 function animateAir(pose){
   airGroup.visible=state.air&&pose.air>.02;
   if(!airGroup.visible)return;
-  airMat.opacity=.92*pose.air;
-  const travel=state.progress*currentDuration()*(['k','p'].includes(pose.phoneme)?1.35:.65);
+  const nasal=pose.nasal>.5;
+  airRibbonMat.color.set(nasal?'#14b8a6':'#0ea5e9');
+  airRibbonMat.emissive.set(nasal?'#0d9488':'#0284c7');
+  airRibbonMat.opacity=.34*pose.air;
+  airParticleMat.color.set(nasal?'#ccfbf1':'#e0f7ff');
+  airParticleMat.emissive.set(nasal?'#2dd4bf':'#38bdf8');
+  airParticleMat.opacity=.96*pose.air;
+  airMat.color.set(nasal?'#0f766e':'#0369a1');
+  airMat.emissive.set(nasal?'#14b8a6':'#0ea5e9');
+  airMat.opacity=.98*pose.air;
+  const travel=state.progress*currentDuration()*(['k','p'].includes(pose.phoneme)?1.35:.72);
   const tongues=meshes.filter(m=>m.userData.anatomyName==='Tongue'&&(childMode?m.userData.teachingTongue:!m.userData.teachingTongue));
   const roof=meshes.filter(m=>m.userData.teachingOnly&&['Hard palate','Soft palate','Uvula of palate'].includes(m.userData.anatomyName));
-  const flowPath=pose.nasal>.5?nasalPath:tongues.length?createOralAirPath(tongues,roof,pose):path;
+  const flowPath=nasal?nasalPath:tongues.length?createOralAirPath(tongues,roof,pose):path;
   if(flowPath.userData?.canFlow===false){airGroup.visible=false;return;}
   const particleScale=flowPath.userData?.particleScale??1;
+  const visualScale=Math.max(.55,particleScale);
+  const yOff=state.palette!=='human'?.014:0;
+  const ribbonKey=`${nasal?'n':'o'}:${yOff}:${visualScale.toFixed(2)}:${flowPath.points?.length||0}:${Math.round((flowPath.userData?.minimumGap??.01)*1e4)}`;
+  if(ribbonKey!==lastRibbonKey){
+    lastRibbonKey=ribbonKey;
+    airRibbon.geometry.dispose();
+    const tube=new THREE.TubeGeometry(flowPath,48,.0023*visualScale,8,false);
+    if(yOff)tube.translate(0,yOff,0);
+    airRibbon.geometry=tube;
+  }
   for(let i=0;i<particles.count;i++){
     const t=(i/particles.count+travel)%1,p=flowPath.getPointAt(t);
-    if(state.palette!=='human')p.y+=.014;
+    if(yOff)p.y+=yOff;
     // Flow remains close to the median plane; a small spread separates streamlines.
-    p.x+=Math.sin(i*2.4)*.0015*particleScale;p.y+=Math.cos(i*1.7)*.0008*particleScale;
-    dummy.position.copy(p);dummy.scale.setScalar((.7+.35*Math.sin(i*2.1))*particleScale);dummy.rotation.set(0,0,0);dummy.updateMatrix();particles.setMatrixAt(i,dummy.matrix);
+    p.x+=Math.sin(i*2.4)*.0018*visualScale;p.y+=Math.cos(i*1.7)*.0010*visualScale;
+    dummy.position.copy(p);dummy.scale.setScalar((.75+.35*Math.sin(i*2.1))*visualScale);dummy.rotation.set(0,0,0);dummy.updateMatrix();particles.setMatrixAt(i,dummy.matrix);
   }
   particles.instanceMatrix.needsUpdate=true;
   for(let i=0;i<arrow.count;i++){
-    const t=(i/arrow.count+travel)%1;dummy.position.copy(flowPath.getPointAt(t));if(state.palette!=='human')dummy.position.y+=.014;dummy.quaternion.setFromUnitVectors(up,flowPath.getTangentAt(t).normalize());dummy.scale.setScalar(particleScale);dummy.updateMatrix();arrow.setMatrixAt(i,dummy.matrix);
+    const t=(i/arrow.count+travel)%1;dummy.position.copy(flowPath.getPointAt(t));if(yOff)dummy.position.y+=yOff;dummy.quaternion.setFromUnitVectors(up,flowPath.getTangentAt(t).normalize());dummy.scale.setScalar(visualScale);dummy.updateMatrix();arrow.setMatrixAt(i,dummy.matrix);
   }
   arrow.instanceMatrix.needsUpdate=true;
 }
@@ -696,7 +724,7 @@ if(quickSlow)quickSlow.onclick=()=>{if(!ready)return;pausePlayback();slowMotion=
 // The local lesson player reuses this scene and audio without exposing the teacher controls.
 window.teachingPlayer={
   select(id){if(!LESSONS[id])return;selectSound('lesson:'+id);},
-  selectSound(key){if(SOUNDS[key]||curriculumSound(key))selectSound(key);},
+  selectSound(key){if(typeof key==='string'&&(SOUNDS[key]||curriculumSound(key)))selectSound(key);},
   setViewMode(mode){
     if(!controls)return;
     if(mode==='front'){preset('surface');setView('front',true);}

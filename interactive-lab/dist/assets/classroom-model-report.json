@@ -1,12 +1,12 @@
 {
-  "sourceHash": "c4279cc9c16a33c64bdec1878c2be5b9983e33e93e23ef794c2c4febdd385e29",
+  "sourceHash": "34f3ab654c31249dce333e22a0ed8efcfb732861bac5293f7b7ad13e3e431ea3",
   "sha256": {
-    "classroom.glb": "58d3385a6c5b251c6858b5c1fd55557b7937e6ef1f94edbf4c841f1b87afb7ed",
+    "classroom.glb": "18ac6d29d9172c3dd7bd702a68913e63fe6a635b8eeffba93fb42b5aa3ecd8f6",
     "anatomy-details.glb": "fce16e29ec77dfb8b1c0f3449f4b977bb229ff676eb4e4fd0712b9e24ba6ae31"
   },
   "bundles": {
     "classroom.glb": {
-      "bytes": 5116460,
+      "bytes": 5411184,
       "meshes": 40
     },
     "anatomy-details.glb": {

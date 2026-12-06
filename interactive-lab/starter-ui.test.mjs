@@ -77,6 +77,24 @@ test('Duolingo skill path, Layer-0 3D mouth stage, 5-step quest modal, inline 3D
   // Open Inline 3D Drawer in 1 click without leaving starter.html
   await page.locator('#panel-letters [data-open-3d]').first().click();
   await page.locator('#starter-3d-drawer:not([hidden])').waitFor();
+  const initialBox = await page.locator('#starter-3d-drawer').boundingBox();
+  assert(initialBox.width >= 700 && initialBox.height >= 540, `expected 2x enlarged default 3D drawer, got ${initialBox.width}x${initialBox.height}`);
+  // Drag top-left (nw) corner: 3D iframe stays frozen during drag and resizes only on pointerup
+  const frameBefore = await page.locator('#starter-3d-frame').boundingBox();
+  const nw = await page.locator('#starter-3d-drawer .drawer-resize-handle.is-nw').boundingBox();
+  await page.mouse.move(nw.x + nw.width / 2, nw.y + nw.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(nw.x - 60, nw.y - 40, {steps: 5});
+  const frameMidDrag = await page.locator('#starter-3d-frame').boundingBox();
+  assert(Math.abs(frameMidDrag.width - frameBefore.width) <= 2 && Math.abs(frameMidDrag.height - frameBefore.height) <= 2,
+    `expected 3D iframe to stay frozen mid-drag, before=${frameBefore.width}x${frameBefore.height}, mid=${frameMidDrag.width}x${frameMidDrag.height}`);
+  await page.mouse.up();
+  const resizedBox = await page.locator('#starter-3d-drawer').boundingBox();
+  const frameAfter = await page.locator('#starter-3d-frame').boundingBox();
+  assert(resizedBox.width >= initialBox.width + 40 && resizedBox.height >= initialBox.height + 25,
+    `expected NW resize to grow drawer, before=${initialBox.width}x${initialBox.height}, after=${resizedBox.width}x${resizedBox.height}`);
+  assert(frameAfter.width >= frameBefore.width + 40 && frameAfter.height >= frameBefore.height + 25,
+    `expected 3D iframe to resize after pointerup, before=${frameBefore.width}x${frameBefore.height}, after=${frameAfter.width}x${frameAfter.height}`);
   await page.locator('#drawer-3d-close').click();
   assert.equal(await page.locator('#starter-3d-drawer').isVisible(), false);
 
