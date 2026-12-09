@@ -222,9 +222,9 @@ function playChime(ok = true) {
 }
 
 // ============================================================================
-// Duolingo Winding Skill Path & Age Roadmap
+// Duolingo Winding Skill Path (2 Units per Row) & Age Roadmap
 // ============================================================================
-const OFFSETS = [0, -38, 0, 38];
+const OFFSETS = [0, -26, 0, 26];
 
 function renderAgePathAndTasks() {
   const route = getAgeRoute(selectedAgeId);
@@ -243,7 +243,7 @@ function renderAgePathAndTasks() {
     return btn;
   }));
 
-  // Render Winding 4-Unit Duolingo Path
+  // Render 4 Units (2 per row on desktop/tablet) with Winding Stepping-Stone Path
   const units = buildUnitsForAge(route.id);
   const allNodes = units.flatMap(u => u.nodes);
   const firstUnfinished = allNodes.find(n => !completedQuests.has(n.id)) || allNodes[0];
@@ -254,26 +254,29 @@ function renderAgePathAndTasks() {
     return `
       <section class="duo-unit" style="--unit-color:${unit.color}">
         <header class="duo-unit-banner">
-          <div>
-            <span class="duo-unit-kicker">UNIT 0${unit.unitIndex} · ${unitDone}/${unit.nodes.length}</span>
-            <h3>${html(unit.title)}</h3>
-            <p>${html(unit.detail)}</p>
+          <div class="duo-unit-top">
+            <div class="duo-unit-heading">
+              <h3 title="${html(unit.title)}">${html(unit.title)}</h3>
+              <span class="duo-unit-kicker">${unitDone}/${unit.nodes.length}</span>
+            </div>
+            <a class="duo-unit-guide-btn" href="./starter.html?tab=${route.id === '2-3' ? 'songs' : route.id === '4-5' ? 'letters' : 'phonemes'}">${t('词库速查 ↗')}</a>
           </div>
-          <a class="duo-unit-guide-btn" href="./starter.html?tab=${route.id === '2-3' ? 'songs' : route.id === '4-5' ? 'letters' : 'phonemes'}">${t('词库速查 ↗')}</a>
+          <p title="${html(unit.detail)}">${html(unit.detail)}</p>
         </header>
         <div class="duo-stepping-stones">
           ${unit.nodes.map((node, idx) => {
             const done = completedQuests.has(node.id);
             const isNext = node.id === firstUnfinished.id;
             const offset = OFFSETS[idx % OFFSETS.length];
+            const compactIcon = [...node.icon].length >= 4;
             return `
-              <div class="duo-node-row" style="--node-offset:${offset}px">
+              <div class="duo-node-row ${offset > 0 ? 'is-shifted-right' : ''}" style="--node-offset:${offset}px">
                 ${isNext ? `<div class="duo-start-callout" aria-hidden="true">${t('开始 START')}</div>` : ''}
                 <button type="button"
                   class="duo-node-btn ${done ? 'is-done' : ''} ${isNext ? 'is-current' : ''} ${node.type === 'boss' ? 'is-boss' : ''}"
                   data-quest-id="${html(node.id)}"
                   aria-label="${html(node.label)} ${done ? t('已通关') : t('点击开始闯关')}">
-                  <span class="duo-node-icon" aria-hidden="true">${done ? '✓' : html(node.icon)}</span>
+                  <span class="duo-node-icon ${compactIcon && !done ? 'is-text-icon' : ''}" aria-hidden="true">${done ? '✓' : html(node.icon)}</span>
                 </button>
                 <span class="duo-node-caption">${html(node.label)}</span>
               </div>

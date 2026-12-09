@@ -22,11 +22,22 @@ test('Duolingo skill path, Layer-0 3D mouth stage, 5-step quest modal, inline 3D
   const errors = [];
   page.on('pageerror', err => errors.push(err.message));
 
-  // 1. Home page: Layer-0 Live 3D Mouth Stage + 16 Winding Skill Path Nodes
+  // 1. Home page: Layer-0 Live 3D Mouth Stage + Compact 2-Column Unit Blocks (16 Nodes)
   await page.goto(base + '/');
   await page.locator('.duo-node-btn').first().waitFor();
   assert.equal(await page.locator('#age-pills button').count(), 5);
+  assert.equal(await page.locator('.duo-unit').count(), 4);
   assert.equal(await page.locator('.duo-node-btn').count(), 16);
+  const desktopUnits = await page.locator('.duo-unit').evaluateAll(els => els.map(el => {
+    const r = el.getBoundingClientRect();
+    return {x: Math.round(r.x), y: Math.round(r.y), h: Math.round(r.height)};
+  }));
+  assert.equal(desktopUnits[0].y, desktopUnits[1].y, 'desktop renders 2 unit blocks per row');
+  assert(desktopUnits[1].x > desktopUnits[0].x, 'second unit block sits to the right of first');
+  const brandBox = await page.locator('.school-header .brand').boundingBox();
+  assert(brandBox.x <= 40, `expected top-left brand logo anchored near left edge, got x=${brandBox.x}`);
+  assert.equal(await page.locator('.school-header .brand-logo svg').count(), 1);
+  assert.equal(await page.locator('.duo-node-row').count(), 16);
   await page.waitForFunction(() => document.querySelector('#home-3d-frame')?.contentWindow?.teachingPlayer?.ready, null, {timeout: 60000});
 
   // Switch age track and verify path adapts
@@ -69,14 +80,17 @@ test('Duolingo skill path, Layer-0 3D mouth stage, 5-step quest modal, inline 3D
   assert.equal(await page.locator('.duo-node-btn.is-done').count(), 1);
   assert.match(await page.locator('.hud-xp').innerText(), /[1-9]\d* XP/);
 
-  // 2. Starter hub + Instant Inline 3D Mouth Drawer
-  await page.goto(base + '/starter.html');
+  // 2. Starter hub via global route transition + Instant Inline 3D Mouth Drawer
+  await page.locator('.site-navigation a[data-destination="starter"]').click();
+  await page.locator('#global-route-loader').waitFor({state: 'attached'});
+  await page.waitForFunction(() => document.documentElement.dataset.routeReady === 'true');
   await page.locator('#panel-letters .starter-card').first().waitFor();
   assert.equal(await page.locator('#panel-letters .starter-card').count(), 26);
 
   // Open Inline 3D Drawer in 1 click without leaving starter.html
   await page.locator('#panel-letters [data-open-3d]').first().click();
   await page.locator('#starter-3d-drawer:not([hidden])').waitFor();
+  assert.equal(await page.frameLocator('#starter-3d-frame').locator('#global-route-loader').count(), 0);
   const initialBox = await page.locator('#starter-3d-drawer').boundingBox();
   assert(initialBox.width >= 700 && initialBox.height >= 540, `expected 2x enlarged default 3D drawer, got ${initialBox.width}x${initialBox.height}`);
   // Drag top-left (nw) corner: 3D iframe stays frozen during drag and resizes only on pointerup
@@ -124,9 +138,14 @@ test('Duolingo skill path, Layer-0 3D mouth stage, 5-step quest modal, inline 3D
 
   for (const route of ['/', '/starter.html', '/parents.html', '/lab.html']) {
     await page.goto(base + route);
-    for (const width of [320, 1440]) {
+    for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({width, height: 900});
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${route}: fits ${width}px`);
+      if (route === '/') {
+        const ys = await page.locator('.duo-unit').evaluateAll(els => els.slice(0, 2).map(el => Math.round(el.getBoundingClientRect().y)));
+        if (width >= 768) assert.equal(ys[0], ys[1], `unit blocks are 2-per-row at ${width}px`);
+        else assert(ys[1] > ys[0], `unit blocks stack 1-per-row at ${width}px`);
+      }
     }
   }
 

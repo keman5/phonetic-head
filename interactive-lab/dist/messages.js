@@ -1872,5 +1872,6 @@ export const EN = {
   "0.55× 慢动作透视": "0.55× Slow Cutaway",
   "高频音标一键切换": "Quick IPA switcher",
   "dog 整句": "dog sentence",
-  "cat 整句": "cat sentence"
+  "cat 整句": "cat sentence",
+  "页面加载中…": "Loading…"
 };

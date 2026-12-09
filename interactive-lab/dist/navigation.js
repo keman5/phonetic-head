@@ -53,7 +53,9 @@ const embedded = new URLSearchParams(location.search).has('embed');
 const navigation = document.querySelector('.site-navigation');
 
 if (navigation) {
-  if (!embedded) {
+  if (embedded) {
+    document.body.classList.remove('has-app-shell', 'has-mobile-tabbar');
+  } else {
     // Move out of <header> so backdrop-filter does not trap position:fixed sidebar / bottom tab bar!
     const parentHeader = navigation.closest('header');
     if (parentHeader && !document.querySelector('.chapter-rail')) {
@@ -80,6 +82,15 @@ if (navigation) {
       else link.removeAttribute('aria-current');
     }
   };
+  navigation.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const targetLink = e.target.closest?.('a[data-destination]');
+    if (!targetLink) return;
+    for (const link of navigation.children) {
+      if (link === targetLink) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+  });
   updateCurrent();
   window.addEventListener('popstate', updateCurrent);
   window.addEventListener('pageshow', updateCurrent);

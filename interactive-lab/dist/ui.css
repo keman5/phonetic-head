@@ -111,18 +111,20 @@ summary { cursor: pointer; min-height: 44px; padding: .625rem 0; color: var(--in
   box-shadow: 0 1px 0 rgba(15, 23, 42, .07), 0 4px 20px rgba(15, 23, 42, .03);
   -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
 }
-.brand, .identity { display: flex; align-items: center; gap: 11px; flex-shrink: 0; font-size: 1rem; font-weight: 680; letter-spacing: -.02em; color: var(--ink); }
-.brand > span:first-child, .logo {
-  display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0;
-  border-radius: 11px;
-  background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-  color: #fff; font: 27px/1 Georgia, "Times New Roman", serif;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, .18), inset 0 1px 0 rgba(255, 255, 255, .2);
+.brand, .identity { display: flex; align-items: center; gap: 11px; flex-shrink: 0; font-size: 1rem; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.brand > span:first-child, .brand-logo, .logo {
+  display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1d5bd6 0%, #0ea5e9 100%);
+  color: #fff; font: 700 22px/1 Georgia, "Times New Roman", serif;
+  box-shadow: 0 3px 10px rgba(29, 91, 214, .24), inset 0 1px 0 rgba(255, 255, 255, .28);
 }
+.brand-logo svg, .logo svg { display: block; width: 24px; height: 24px; }
+.brand-copy { display: flex; flex-direction: column; line-height: 1.22; }
+.brand-copy strong, .identity strong { font-size: 1rem; font-weight: 720; letter-spacing: -.02em; color: var(--ink); }
 .brand-divider { width: 1px; height: 16px; background: var(--line-strong); margin: 0 2px; }
-.brand small, .identity small { color: var(--muted); font-size: .75rem; font-weight: 500; letter-spacing: 0; }
-.identity strong { font-size: 1rem; font-weight: 680; }
-.identity small { display: block; margin-top: 1px; }
+.brand small, .identity small { color: var(--muted); font-size: .72rem; font-weight: 560; letter-spacing: 0; }
+.brand-copy small, .identity small { display: block; margin-top: 2px; }
 
 .language-switch { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .75rem; flex-shrink: 0; margin: 0; }
 .language-switch > span { display: none; }
@@ -150,8 +152,8 @@ summary { cursor: pointer; min-height: 44px; padding: .625rem 0; color: var(--in
 
 audio { max-width: 100%; }
 
-@media (max-width: 1100px) { .brand small, .brand-divider { display: none; } }
 @media (max-width: 760px) {
+  .brand small, .brand-divider { display: none; }
   html { --header-scroll-padding: 156px; }
   .school-header, .app-header, .admin-header { padding: 10px 16px; gap: 8px 14px; flex-wrap: wrap; min-height: 64px; }
   .language-switch { margin-left: auto; }

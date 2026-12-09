@@ -29,6 +29,9 @@
 .hud-accent-btn:hover:not(:disabled) { background: #dfebff; border-color: #93bbfb; }
 
 /* Default Horizontal Pill Bar (used on learn.html desktop) */
+.site-navigation:empty {
+  display: none !important;
+}
 body.has-mobile-tabbar .site-navigation {
   width: fit-content;
   margin: 12px auto 0;
@@ -61,13 +64,15 @@ body.has-mobile-tabbar .site-navigation {
 /* Desktop App Shell: Persistent Left Sidebar Rail (Duolingo Web style) */
 @media (min-width: 980px) {
   body.has-app-shell {
-    padding-left: 212px;
+    padding-left: 216px;
   }
   body.has-app-shell > header {
-    padding-inline: 28px;
+    margin-left: -216px;
+    padding-left: 20px;
+    padding-right: 32px;
   }
   body.has-app-shell .site-navigation {
-    position: fixed; left: 0; top: 76px; bottom: 0; width: 212px; z-index: 28;
+    position: fixed; left: 0; top: 76px; bottom: 0; width: 216px; z-index: 28;
     flex-direction: column; align-items: stretch; justify-content: flex-start;
     gap: 8px; padding: 20px 14px; border-radius: 0;
     background: var(--paper); border: 0; border-right: 1.5px solid var(--line);

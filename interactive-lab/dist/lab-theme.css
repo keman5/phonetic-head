@@ -1,5 +1,11 @@
 @import url('./ui.css');
 
+.logo {
+  background: linear-gradient(135deg, #1d5bd6 0%, #0ea5e9 100%);
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(29, 91, 214, .24), inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+
 main { grid-template-columns: 236px minmax(0, 1fr) 292px; gap: 24px; max-width: 1820px; padding: 28px 32px; }
 .lessons, .workspace, .controls { min-width: 0; }
 

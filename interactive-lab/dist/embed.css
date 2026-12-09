@@ -1,5 +1,6 @@
-html[data-embedded=true], html[data-embedded=true] body { overflow: hidden; }
+html[data-embedded=true], html[data-embedded=true] body { overflow: hidden; padding: 0 !important; }
 html[data-embedded=true] .app-header,
+html[data-embedded=true] .site-navigation,
 html[data-embedded=true] .lessons,
 html[data-embedded=true] .controls,
 html[data-embedded=true] footer,
