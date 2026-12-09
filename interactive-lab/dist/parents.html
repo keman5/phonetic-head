@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <link rel="stylesheet" href="./i18n.css">
+  <script type="module" src="./locale-ui.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f6fa">
+  <title>家长与教师指南 · 发音探索</title>
+  <link rel="stylesheet" href="./journey.css">
+  <link rel="stylesheet" href="./navigation.css">
+  <script type="module" src="./navigation.js"></script>
+</head>
+<body>
+  <header class="school-header">
+    <a class="brand" href="./index.html"><span>ə</span>发音探索<span class="brand-divider"></span><small>家长与教师指南</small></a>
+    <nav class="site-navigation" aria-label="学习导航"></nav>
+  </header>
+
+  <main class="parents-page">
+    <section class="section-heading">
+      <div>
+        <p class="eyebrow">家长与教师参考</p>
+        <h1>科学启蒙路线、学习数据与音频说明</h1>
+      </div>
+      <a class="secondary-action" href="./starter.html">进入启蒙乐园 ↗</a>
+    </section>
+
+    <div id="parent-progress-summary" class="parents-kpi-grid"></div>
+    <div id="parent-badges" class="parents-kpi-grid"></div>
+
+    <section class="section-heading">
+      <div>
+        <p class="eyebrow">五档分龄规划</p>
+        <h2>2 岁到 10 岁以上对照表</h2>
+      </div>
+    </section>
+    <div class="route-table-wrap">
+      <table class="route-table">
+        <thead>
+          <tr>
+            <th>年龄段</th>
+            <th>每天时长</th>
+            <th>核心路线</th>
+            <th>4 周重点安排</th>
+            <th>阶段检验标准</th>
+          </tr>
+        </thead>
+        <tbody id="route-table-body"></tbody>
+      </table>
+    </div>
+
+    <div class="parents-grid">
+      <article class="parent-card">
+        <p class="eyebrow">发音音源</p>
+        <h3>发音音频现状与局限</h3>
+        <ul>
+          <li>内置 44 个英式单音为词典隔离录音，26 个英式字母与 10 组情景课程使用 Kokoro v1.0 英式神经网络语音（bf_emma / bm_george）。</li>
+          <li>启蒙乐园中的美式单音与美式字母由 Kokoro 美式女声（af_bella）本地合成；爆破音与破擦音单念时可能带轻微轻元音，摩擦音较长，属于合成语音正常特性，建议家长和教师先试听确认。</li>
+          <li>326 个扩展词与拼读例词优先调用设备浏览器自带语音引擎，不同系统与浏览器的音色和口音会有差异。</li>
+        </ul>
+      </article>
+      <article class="parent-card">
+        <p class="eyebrow">合规与署名</p>
+        <h3>公开授权音频与法务提醒</h3>
+        <ul>
+          <li><strong>维基共享资源（Wikimedia Commons）</strong>：部分单音为 CC BY-SA 3.0，使用或剪辑需按同协议署名发布；为通用 IPA（缺英语双元音），录音人不统一，需逐文件核对授权。</li>
+          <li><strong>UCLA Phonetics Lab Archive</strong>：仅限非商业用途。</li>
+          <li><strong>IPA 官方手册音频</strong>：仅允许个人学习使用，不可直接随公开商业产品分发。</li>
+          <li><strong>Kokoro 语音模型</strong>：模型权重为 Apache 2.0，推理封装代码为 MIT；对外公开或商业发布前，建议再核对许可证原文与音频分发条款。</li>
+        </ul>
+      </article>
+      <article class="parent-card">
+        <p class="eyebrow">隐私与教学法</p>
+        <h3>隐私与陪伴建议</h3>
+        <ul>
+          <li>所有课程完成记录、已学会音标、已认读 326 词和每日打卡仅保存在当前设备的浏览器（localStorage），不上传服务器。</li>
+          <li>「已完成」或「已学会」用于激励孩子记录练习过程，不代表自动发音评分。</li>
+          <li>2–5 岁重点在于磨耳朵与建立兴趣，切勿过早强迫记忆音标符号；6–7 岁可在第 4 周用 3D 口型温和引入 7 个短元音。</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="school-footer">
+    <span><a href="./index.html">← 返回首页课程</a> · <a href="./starter.html">前往英语启蒙乐园 ↗</a></span>
+    <span>教学辅助资料 · <a href="./admin.html">课程后台管理</a></span>
+  </footer>
+
+  <script type="module" src="./parents.js"></script>
+</body>
+</html>

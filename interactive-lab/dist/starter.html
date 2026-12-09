@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <link rel="stylesheet" href="./i18n.css">
+  <script type="module" src="./locale-ui.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f6fa">
+  <title>英语启蒙乐园 · 发音探索</title>
+  <link rel="stylesheet" href="./journey.css">
+  <link rel="stylesheet" href="./navigation.css">
+  <link rel="stylesheet" href="./starter.css">
+  <script type="module" src="./navigation.js"></script>
+</head>
+<body>
+  <header class="school-header">
+    <a class="brand" href="./index.html"><span>ə</span>发音探索<span class="brand-divider"></span><small>启蒙乐园</small></a>
+    <nav class="site-navigation" aria-label="学习导航"></nav>
+  </header>
+
+  <main class="starter-page">
+    <section class="starter-hero">
+      <div class="starter-hero-copy">
+        <p class="eyebrow">系统英语启蒙 · 字母 · 音标 · 拼读 · 词汇 · 儿歌 · 游戏</p>
+        <h1>听清每一个音，认读 300+ 高频词。</h1>
+        <p class="starter-sub">支持英式/美式切换、慢速跟读与本机学习记录。音标和单词可随时联动 3D 口型模型。</p>
+      </div>
+      <div class="starter-toolbar" aria-label="发音与进度设置">
+        <div class="starter-prefs-row">
+          <div class="pref-group">
+            <span>口音选择</span>
+            <div class="pill-toggle" role="group" aria-label="口音切换">
+              <button type="button" id="accent-gb" data-accent="gb" aria-pressed="true">英式</button>
+              <button type="button" id="accent-us" data-accent="us" aria-pressed="false">美式</button>
+            </div>
+          </div>
+          <div class="pref-group">
+            <span>示范语速</span>
+            <div class="pill-toggle" role="group" aria-label="语速切换">
+              <button type="button" id="speed-normal" data-speed="normal" aria-pressed="true">标准 1×</button>
+              <button type="button" id="speed-slow" data-speed="slow" aria-pressed="false">慢速 0.7×</button>
+            </div>
+          </div>
+        </div>
+        <div class="progress-summary" id="starter-stats" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <div class="starter-notice" id="audio-engine-note" role="status">
+      <span class="notice-dot" aria-hidden="true"></span>
+      <span>单音和字母使用本地离线语音（英式：词典单音 + Kokoro；美式：Kokoro 美式女声）；320+ 单词与拼读例词优先使用浏览器语音引擎朗读。</span>
+    </div>
+
+    <nav class="starter-tabs" role="tablist" aria-label="启蒙学习模块">
+      <button type="button" role="tab" data-tab="letters" aria-selected="true"><span>26 字母</span><small>A–Z</small></button>
+      <button type="button" role="tab" data-tab="phonemes" aria-selected="false"><span>44 音标</span><small>IPA</small></button>
+      <button type="button" role="tab" data-tab="phonics" aria-selected="false"><span>5 组拼读</span><small>规则</small></button>
+      <button type="button" role="tab" data-tab="words" aria-selected="false"><span>320+ 单词</span><small>10 主题</small></button>
+      <button type="button" role="tab" data-tab="songs" aria-selected="false"><span>7 首短歌</span><small>伴奏</small></button>
+      <button type="button" role="tab" data-tab="games" aria-selected="false"><span>6 款游戏</span><small>闯关</small></button>
+    </nav>
+
+    <section id="panel-letters" class="starter-panel" role="tabpanel"></section>
+    <section id="panel-phonemes" class="starter-panel" role="tabpanel" hidden></section>
+    <section id="panel-phonics" class="starter-panel" role="tabpanel" hidden></section>
+    <section id="panel-words" class="starter-panel" role="tabpanel" hidden></section>
+    <section id="panel-songs" class="starter-panel" role="tabpanel" hidden></section>
+    <section id="panel-games" class="starter-panel" role="tabpanel" hidden></section>
+  </main>
+
+  <!-- Instant In-Page 3D Mouth Inspector Drawer (Zero Page Reload, 8-Way Resizable) -->
+  <aside id="starter-3d-drawer" class="starter-3d-drawer" aria-label="同屏三维口型透视窗" hidden>
+    <div class="drawer-resize-handle is-n" data-resize="n" aria-hidden="true"></div>
+    <div class="drawer-resize-handle is-s" data-resize="s" aria-hidden="true"></div>
+    <div class="drawer-resize-handle is-e" data-resize="e" aria-hidden="true"></div>
+    <div class="drawer-resize-handle is-w" data-resize="w" aria-hidden="true"></div>
+    <div class="drawer-resize-handle is-nw" data-resize="nw" aria-hidden="true"></div>
+    <div class="drawer-resize-handle is-ne" data-resize="ne" aria-hidden="true"></div>
+    <div class="drawer-resize-handle is-sw" data-resize="sw" aria-hidden="true"></div>
+    <div class="drawer-resize-handle is-se" data-resize="se" aria-hidden="true"></div>
+    <div class="drawer-3d-head">
+      <div>
+        <span class="live-dot"></span>
+        <strong id="drawer-3d-title">/iː/ see</strong>
+      </div>
+      <div class="drawer-3d-top-btns">
+        <a id="drawer-3d-full" href="./lab.html">全屏 ↗</a>
+        <button type="button" id="drawer-3d-close" aria-label="关闭三维窗口">✕</button>
+      </div>
+    </div>
+    <div class="drawer-3d-viewport">
+      <iframe id="starter-3d-frame" title="同屏三维发音演示" allow="autoplay"></iframe>
+    </div>
+    <p id="drawer-3d-cue" class="drawer-3d-cue"></p>
+    <div class="drawer-3d-actions">
+      <button type="button" id="drawer-play-normal" class="primary">▶ 1× 正常</button>
+      <button type="button" id="drawer-play-slow" class="secondary-action">🐢 0.55× 慢放</button>
+      <button type="button" id="drawer-toggle-view">剖面 ⇄ 正面</button>
+    </div>
+  </aside>
+
+  <footer class="school-footer">
+    <span><a href="./index.html">← 返回年龄路线与课程</a> · <a href="./parents.html">家长与教师指南 ↗</a></span>
+    <span>进度仅保存在当前设备浏览器 · <a href="./lab.html">打开 3D 教师实验室 ↗</a></span>
+  </footer>
+
+  <script type="module" src="./starter.js"></script>
+</body>
+</html>
