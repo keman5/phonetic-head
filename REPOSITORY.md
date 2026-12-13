@@ -23,6 +23,6 @@ npm start
 
 需要从头运行 Blender 导入流程时，将该仓库检出到 `anatomy-source/`，取得 `Assets/Models/1.0 Models/` 下的 VisceralSystem100、SkeletalSystem100、MuscularSystem100 和 Regions of human body100 四个 FBX。随后运行 `inspect_anatomy.py` 生成中间导入文件。建模脚本中的 ROOT/OUT 目前仍是本机绝对路径，换电脑运行需修改。
 
-模型资产的来源、CC BY-SA 4.0 许可及改动说明保留在各版本 README 和 `interactive-lab/dist/assets/ATTRIBUTION.md`。Git 初始化不改变这些许可。
+模型资产的来源、CC BY-SA 4.0 许可及改动说明保留在各版本 README 和 `interactive-lab/public/assets/ATTRIBUTION.md`。Git 初始化不改变这些许可。
 
 本仓库仅在本地创建，无远程仓库配置。命名 `.blend` 与 `.glb` 目前以普通 Git 二进制文件管理；将来推送到托管平台前，应根据平台文件限制决定是否迁移至 Git LFS。

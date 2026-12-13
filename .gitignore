@@ -1,5 +1,6 @@
 # Local dependencies and verification output
 node_modules/
+interactive-lab/dist/
 interactive-lab/qa/
 __pycache__/
 *.py[cod]

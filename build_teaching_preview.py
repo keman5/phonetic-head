@@ -15,7 +15,7 @@ refined_names={'Tongue','Soft palate','Uvula of palate','Gingiva'}
 for o in list(bpy.data.objects):
     if o.type=='MESH' and o.get('anatomyName') in refined_names:
         bpy.data.objects.remove(o,do_unlink=True)
-bpy.ops.import_scene.gltf(filepath=str(ROOT/'interactive-lab/dist/assets/smooth-articulators.glb'))
+bpy.ops.import_scene.gltf(filepath=str(ROOT/'interactive-lab/public/assets/smooth-articulators.glb'))
 objects=[o for o in bpy.data.objects if o.type=='MESH']
 author_vowel_actions(objects,ROOT)
 metadata=[dict(anatomyName=o.get('anatomyName',''),layer=o.get('layer',''),variant=o.get('variant',''),solidVolume=bool(o.get('solidVolume'))) for o in objects]

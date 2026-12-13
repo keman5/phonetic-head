@@ -14,9 +14,9 @@ import espeakng_loader
 from normalize_audio import normalize
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / 'dist/assets/audio'
+OUT = ROOT / 'public/assets/audio'
 data = json.loads(subprocess.check_output(['node', '--input-type=module', '-e',
-    "import {PHONEMES,LETTERS} from './dist/phonemes.js'; console.log(JSON.stringify({phonemes:PHONEMES,letters:LETTERS}));"], cwd=ROOT))
+    "import {PHONEMES,LETTERS} from './src/lib/phonemes.js'; console.log(JSON.stringify({phonemes:PHONEMES,letters:LETTERS}));"], cwd=ROOT))
 # eSpeak's mnemonic alphabet, not orthographic approximations of IPA characters.
 CODES = dict(zip(
     'i ih e ae ah o aw uu u uh er schwa ei ai oi au ou ia ea ua p b t d k g f v theta dh s z sh zh h ch jh m n ng l r j w'.split(),

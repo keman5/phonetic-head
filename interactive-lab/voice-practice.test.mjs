@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {analyzeVoice, estimatePitch} from './dist/voice-analysis.js';
+import {analyzeVoice, estimatePitch} from './src/lib/voice-analysis.js';
 
 const sampleRate = 16000;
 const sine = (hz, amplitude = .2, seconds = .4) => Float32Array.from({length:sampleRate * seconds}, (_, i) => amplitude * Math.sin(2 * Math.PI * hz * i / sampleRate));

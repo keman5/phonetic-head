@@ -12,7 +12,7 @@ from mathutils.geometry import delaunay_2d_cdt
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
 from audit_ear_geometry import audit, render, OUT
-ASSETS=ROOT/'interactive-lab/dist/assets'
+ASSETS=ROOT/'interactive-lab/public/assets'
 SOURCE=ASSETS/'refined-lips.glb'
 
 # Atlas attachment gaps above/below (not within) the central conchal bowl.

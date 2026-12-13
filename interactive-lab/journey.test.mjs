@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readProgress,writeProgress,lessonForChapter,CHAPTERS,SCENES} from './dist/journey.js';
-import {LESSON_SERIES,LESSONS} from './dist/curriculum.js';
+import {readProgress,writeProgress,lessonForChapter,CHAPTERS,SCENES} from './src/lib/journey.js';
+import {LESSON_SERIES,LESSONS} from './src/lib/curriculum.js';
 test('saved progress validates shape, ordering, bounds and corrupted storage',()=>{
  const storage=value=>({getItem:()=>value});
  assert.deepEqual(readProgress(storage('{broken')),{});

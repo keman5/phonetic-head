@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import wave
 
-ROOT = Path(__file__).resolve().parent / 'dist/assets/audio'
+ROOT = Path(__file__).resolve().parent / 'public/assets/audio'
 TARGET_PEAK = 16384  # -6 dBFS leaves headroom for short consonant attacks.
 
 

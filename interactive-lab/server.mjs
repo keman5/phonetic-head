@@ -1,4 +1,4 @@
-import {resolveLanguage, translate, translateError} from './dist/i18n.js';
+import {resolveLanguage, translate, translateError} from './src/lib/i18n.js';
 import {createServer} from 'node:http';
 import {readFile,realpath,stat} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
@@ -72,8 +72,11 @@ export function createApp({key=process.env.AI_API_KEY,baseURL=process.env.AI_BAS
   }
   if(req.method!=='GET'&&req.method!=='HEAD')return json(res,405,{error:'Method not allowed'});
   try{
-   const path=resolve(root,'.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));
-   const canonical=await realpath(path);if(!canonical.startsWith(root)||!canonical.startsWith(resolve(root)+sep))return json(res,403,{error:'Forbidden'});
+   let path=resolve(root,'.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));
+   // Dev/test convenience: logic modules are bundled from src/lib, but browser
+   // tests import them directly (e.g. /phonemes.js); serve the source file.
+   if(/^\/[\w-]+\.js$/.test(url.pathname)){try{await stat(path);}catch{path=resolve(root,'../src/lib','.'+url.pathname);}}
+   const canonical=await realpath(path);if(!canonical.startsWith(resolve(root,'..')+sep))return json(res,403,{error:'Forbidden'});
    if(!(await stat(canonical)).isFile())return json(res,404,{error:'Not found'});
    const content=await readFile(canonical);res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream','Content-Length':content.length,'Cache-Control':'no-cache'});res.end(req.method==='HEAD'?undefined:content);
   }catch{json(res,404,{error:'Not found'});}

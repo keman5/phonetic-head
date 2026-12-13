@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {PHONEMES} from './dist/phonemes.js';
-import {PHONEME_GUIDE,guideFor,guideNotes,guideContrasts} from './dist/phoneme-guide.js';
-import {lessonFor} from './dist/teaching.js';
+import {PHONEMES} from './src/lib/phonemes.js';
+import {PHONEME_GUIDE,guideFor,guideNotes,guideContrasts} from './src/lib/phoneme-guide.js';
+import {lessonFor} from './src/lib/teaching.js';
 
 test('detailed British guide covers exactly the 44 phonemes, vowels in four notes and consonants in three',()=>{
  assert.deepEqual(Object.keys(PHONEME_GUIDE).sort(),Object.keys(PHONEMES).sort());

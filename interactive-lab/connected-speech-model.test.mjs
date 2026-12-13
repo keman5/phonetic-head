@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {CHANNELS,makeTimeline,timelinePose} from './dist/phonemes.js';
+import {CHANNELS,makeTimeline,timelinePose} from './src/lib/phonemes.js';
 
 test('each phoneme restarts its teaching phase inside words and sentences',()=>{
   const timeline=makeTimeline(['dh','ih','s','ih','z','schwa','b','ih','g','d','o','g']);

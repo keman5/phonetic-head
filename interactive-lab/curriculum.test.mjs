@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {PHONEMES, LETTERS} from './dist/phonemes.js';
-import {LESSON_SERIES, LESSONS, LESSON_STAGES} from './dist/curriculum.js';
-import {curriculumPose} from './dist/curriculum-playback.js';
+import {PHONEMES, LETTERS} from './src/lib/phonemes.js';
+import {LESSON_SERIES, LESSONS, LESSON_STAGES} from './src/lib/curriculum.js';
+import {curriculumPose} from './src/lib/curriculum-playback.js';
 
 test('pending or unconfigured course articulation stays at rest while words can still highlight',()=>{
   const pose=curriculumPose('lesson:dog-sentence',.5,{duration:2,clips:[],words:[{start:0,end:2}]});

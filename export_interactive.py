@@ -4,7 +4,7 @@ from mathutils import Vector
 ROOT=str(Path(__file__).resolve().parent)
 sys.path.insert(0,ROOT)
 from articulation import KEYS,extra_deform,skin_deform,author_vowel_actions
-OUT=ROOT+'/interactive-lab/dist/assets'
+OUT=ROOT+'/interactive-lab/public/assets'
 bpy.ops.wm.open_mainfile(filepath=ROOT+'/v04-refined-white/anatomical-head-white-v04.blend')
 scene=bpy.context.scene
 full=bpy.data.collections['01 Source anatomy - full head']

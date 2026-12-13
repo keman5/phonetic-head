@@ -2,9 +2,9 @@ import {mkdir, readFile, writeFile, rename} from 'node:fs/promises';
 import {join} from 'node:path';
 import {randomBytes, scrypt as scryptCallback, timingSafeEqual, createHash} from 'node:crypto';
 import {promisify} from 'node:util';
-import {LESSON_SERIES, LESSONS, LESSON_STAGES} from './dist/curriculum.js';
-import {SCENES} from './dist/journey.js';
-import {PHONEMES, LETTERS} from './dist/phonemes.js';
+import {LESSON_SERIES, LESSONS, LESSON_STAGES} from './src/lib/curriculum.js';
+import {SCENES} from './src/lib/journey.js';
+import {PHONEMES, LETTERS} from './src/lib/phonemes.js';
 
 const scrypt = promisify(scryptCallback);
 export const voices = ['female', 'male'];

@@ -106,7 +106,7 @@ test('focusing the sticky language switch keeps the scroll position with mouse a
         }
         if(method==='keyboard'){
           await page.evaluate(()=>{
-            const controls=[...document.querySelectorAll('body > header a, body > header button, body > header select')];
+            const controls=[...document.querySelectorAll('#root > header a, #root > header button, #root > header select')];
             controls[controls.indexOf(document.querySelector('#language-select'))-1].focus({preventScroll:true});
           });
           await page.keyboard.press('Tab');

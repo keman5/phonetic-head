@@ -2,8 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {poseAt,effectiveOpacity,DEFAULT_ALPHA,SOUNDS} from './dist/motion.js';
-import {CHANNELS} from './dist/phonemes.js';
+import {poseAt,effectiveOpacity,DEFAULT_ALPHA,SOUNDS} from './src/lib/motion.js';
+import {CHANNELS} from './src/lib/phonemes.js';
 import './i18n.test.mjs';
 import './phonemes.test.mjs';
 import './audio.test.mjs';
@@ -44,7 +44,7 @@ test('left and right transparency are independent, with layer controls composed'
   assert.equal(effectiveOpacity('right','muscle',a),0);
   assert.equal(effectiveOpacity('left','skin',a),0);
 });
-const bin=readFileSync('./dist/assets/phonetic-head.glb');
+const bin=readFileSync('./public/assets/phonetic-head.glb');
 assert.equal(bin.readUInt32LE(0),0x46546c67);
 const jsonLength=bin.readUInt32LE(12),gltf=JSON.parse(bin.subarray(20,20+jsonLength).toString());
 const dataStart=20+jsonLength+8;
@@ -80,11 +80,11 @@ test('exported anatomy includes actual morph geometry, with correctly split left
 
 // A repaired skin asset must never silently replace or alter the source organs.
 test('skin repair preserves source anatomy, scale and authored animation channels',()=>{
-  const report=JSON.parse(readFileSync('./dist/assets/skin-repair-report.json','utf8'));
+  const report=JSON.parse(readFileSync('./public/assets/skin-repair-report.json','utf8'));
   assert.equal(createHash('sha256').update(bin).digest('hex'),report.source_sha256);
   assert(report.max_surface_distance_metres<.004);
   assert(report.p99_surface_distance_metres<.002);
-  const repaired=readFileSync('./dist/assets/repaired-skin.glb');
+  const repaired=readFileSync('./public/assets/repaired-skin.glb');
   const length=repaired.readUInt32LE(12),doc=JSON.parse(repaired.subarray(20,20+length));
   const nodes=doc.nodes.filter(n=>n.mesh!==undefined);assert.equal(nodes.length,2);
   assert.deepEqual(nodes.map(n=>n.extras.side).sort(),['left','right']);
@@ -108,7 +108,7 @@ test('skin repair preserves source anatomy, scale and authored animation channel
 });
 
 test('Mickey and Tom are separate head meshes with split sides and mouth morphs',()=>{
-  const data=readFileSync('./dist/assets/character-heads.glb');
+  const data=readFileSync('./public/assets/character-heads.glb');
   const doc=JSON.parse(data.subarray(20,20+data.readUInt32LE(12)));
   const nodes=doc.nodes.filter(n=>n.mesh!==undefined);
   assert.deepEqual([...new Set(nodes.map(n=>n.extras.variant))].sort(),['mickey','tom']);
@@ -124,7 +124,7 @@ test('Mickey and Tom are separate head meshes with split sides and mouth morphs'
 });
 
 test('character silhouettes retain round Mickey and broad feline Tom proportions',()=>{
- const data=readFileSync('./dist/assets/character-heads.glb');
+ const data=readFileSync('./public/assets/character-heads.glb');
  const doc=JSON.parse(data.subarray(20,20+data.readUInt32LE(12)));
  const bounds=(variant,feature)=>{
   const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
@@ -146,7 +146,7 @@ test('character silhouettes retain round Mickey and broad feline Tom proportions
 });
 
 test('section caps fill tissue, keep anatomical holes, and carry morph displacements',async()=>{
- const THREE=await import('three');const {buildSectionGeometry}=await import('./dist/sections.js');
+ const THREE=await import('three');const {buildSectionGeometry}=await import('./src/lib/sections.js');
  const area=g=>{let sum=0;const p=g.attributes.position;for(let i=0;i<p.count;i+=3){const a=new THREE.Vector3().fromBufferAttribute(p,i),b=new THREE.Vector3().fromBufferAttribute(p,i+1),c=new THREE.Vector3().fromBufferAttribute(p,i+2);sum+=b.sub(a).cross(c.sub(a)).length()/2;}return sum;};
  const box=new THREE.BoxGeometry(2,2,2);box.morphTargetsRelative=true;
  const delta=new Float32Array(box.attributes.position.count*3);for(let i=0;i<delta.length;i+=3){delta[i+1]=.2;delta[i+2]=.3;}
@@ -159,7 +159,7 @@ test('section caps fill tissue, keep anatomical holes, and carry morph displacem
 });
 
 test('left/right surface normals meet smoothly without moving geometry',async()=>{
- const THREE=await import('three');const {smoothMedianNormals}=await import('./dist/sections.js');
+ const THREE=await import('three');const {smoothMedianNormals}=await import('./src/lib/sections.js');
  const meshes=['left','right'].map((side,i)=>{
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([0,1,0,i===0?1:-1,0,0,0,0,1],3));g.setAttribute('normal',new THREE.Float32BufferAttribute(Array(3).fill(i===0?[0,1,0]:[0,0,1]).flat(),3));
   const m=new THREE.Mesh(g);m.userData={side,anatomyName:'same surface'};return m;
@@ -172,8 +172,8 @@ test('left/right surface normals meet smoothly without moving geometry',async()=
 });
 
 test('section fill inherits tissue material and core follows skin palette instead of white metadata',async()=>{
- const {createTeachingMaterial,PALETTES}=await import('./dist/palette.js');
- const {createSectionFillMaterial}=await import('./dist/sections.js');
+ const {createTeachingMaterial,PALETTES}=await import('./src/lib/palette.js');
+ const {createSectionFillMaterial}=await import('./src/lib/sections.js');
  for(const palette of Object.keys(PALETTES)){
   for(const layer of ['skin','eye','muscle','organ','bone']){
    const {material}=createTeachingMaterial({layer,variant:palette,anatomyName:layer==='organ'?'Tongue':'tissue'},palette);
@@ -186,7 +186,7 @@ test('section fill inherits tissue material and core follows skin palette instea
 });
 
 test('eyes and lips share the neutral skin material in both viewing modes',async()=>{
- const {createTeachingMaterial,PALETTES}=await import('./dist/palette.js');
+ const {createTeachingMaterial,PALETTES}=await import('./src/lib/palette.js');
  for(const child of [true,false])for(const side of ['left','right'])for(const layer of ['eye','skin']){
   const {color,material}=createTeachingMaterial({layer,variant:'human',side,color:'#ffffff',anatomyName:layer==='eye'?'Fitted eyeball':'Skin'},'human',child);
   assert.equal(color,PALETTES.human.skin);assert.equal(material.color.getHexString(),PALETTES.human.skin.slice(1));
@@ -195,8 +195,8 @@ test('eyes and lips share the neutral skin material in both viewing modes',async
 });
 
 test('human tissue backing spans the hollow head and neck instead of only the skin ribbon',async()=>{
- const THREE=await import('three');const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const {buildSectionGeometry}=await import('./dist/sections.js');
- const bytes=readFileSync('./dist/assets/repaired-skin.glb');const loaded=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+ const THREE=await import('three');const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const {buildSectionGeometry}=await import('./src/lib/sections.js');
+ const bytes=readFileSync('./public/assets/repaired-skin.glb');const loaded=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
  const skin=loaded.scene.children.find(m=>m.isMesh&&m.userData.side==='left');assert(skin);
  const result=buildSectionGeometry(skin.geometry,'left',{fillShell:true,solidEnvelope:true});assert(result.geometry);
  const mesh=new THREE.Mesh(result.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));mesh.updateMatrixWorld();
@@ -205,11 +205,11 @@ test('human tissue backing spans the hollow head and neck instead of only the sk
 
 test('solid head/neck halves are closed volumes and block viewing into the open neck base',async()=>{
  const THREE=await import('three');const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
- const report=JSON.parse(readFileSync('./dist/assets/solid-core-report.json'));
- assert.equal(report.source_sha256,createHash('sha256').update(readFileSync('./dist/assets/repaired-skin.glb')).digest('hex'));
+ const report=JSON.parse(readFileSync('./public/assets/solid-core-report.json'));
+ assert.equal(report.source_sha256,createHash('sha256').update(readFileSync('./public/assets/repaired-skin.glb')).digest('hex'));
  assert(report.closed_base_z<1.44);assert(report.oral_recess_bottom_z>report.closed_base_z+.06);
  for(const half of report.halves){assert.equal(half.boundary_edges,0);assert.equal(half.nonmanifold_edges,0);assert(half.volume_m3>.001);}
- const bytes=readFileSync('./dist/assets/solid-human-core.glb');const loaded=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+ const bytes=readFileSync('./public/assets/solid-human-core.glb');const loaded=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
  const halves=loaded.scene.children.filter(m=>m.isMesh);assert.equal(halves.length,2);
  for(const source of halves){
   assert(source.userData.solidVolume);assert(source.morphTargetDictionary.JawOpen!==undefined);

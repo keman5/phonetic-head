@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {PHONEMES} from './dist/phonemes.js';
+import {PHONEMES} from './src/lib/phonemes.js';
 import {
   AGE_ROUTES,
   SEVEN_SHORT_VOWELS,
@@ -13,20 +13,20 @@ import {
   toggleDailyTask,
   readStarterPrefs,
   writeStarterPrefs,
-} from './dist/age-routes.js';
+} from './src/lib/age-routes.js';
 import {
   STARTER_LETTERS,
   PHONICS_GROUPS,
   WORD_THEMES,
   STARTER_WORDS,
   STARTER_SONGS,
-} from './dist/starter-data.js';
+} from './src/lib/starter-data.js';
 import {
   buildUnitsForAge,
   buildQuestSteps,
   readCompletedQuests,
   markQuestCompleted,
-} from './dist/quest-engine.js';
+} from './src/lib/quest-engine.js';
 
 function memoryStorage() {
   const map = new Map();
@@ -110,7 +110,7 @@ test('Duolingo-style quest engine builds 4 units (16 nodes) and 5 interactive st
 });
 
 test('US Kokoro audio directory provides audible WAVs for all 44 phonemes and 26 letters', () => {
-  const root = new URL('./dist/assets/audio/us/', import.meta.url);
+  const root = new URL('./public/assets/audio/us/', import.meta.url);
   const manifest = JSON.parse(readFileSync(new URL('manifest.json', root), 'utf8'));
   assert.equal(manifest.accent, 'en-US');
   const expectedKeys = [

@@ -4,13 +4,13 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {smoothMedianNormals,buildSectionGeometry} from './dist/sections.js';
-import {poseAt} from './dist/motion.js';
-import {childToothGeometry} from './dist/child-teeth.js';
-import {createTeachingMaterial} from './dist/palette.js';
+import {smoothMedianNormals,buildSectionGeometry} from './src/lib/sections.js';
+import {poseAt} from './src/lib/motion.js';
+import {childToothGeometry} from './src/lib/child-teeth.js';
+import {createTeachingMaterial} from './src/lib/palette.js';
 
 async function load(name) {
-  const bytes=readFileSync(new URL('./dist/assets/'+name,import.meta.url));
+  const bytes=readFileSync(new URL('./public/assets/'+name,import.meta.url));
   const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
   const meshes=[];gltf.scene.traverse(m=>{if(m.isMesh)meshes.push(m);});
   return meshes;
@@ -18,7 +18,7 @@ async function load(name) {
 
 for(const asset of ['repaired-skin.glb','refined-lips.glb','ear-refined-skin.glb','classroom-skin.glb']) {
 test(asset+': closed eyelids cover both sockets with skin geometry, not a floating eyeball',async()=>{
-  const report=JSON.parse(readFileSync(new URL('./dist/assets/skin-repair-report.json',import.meta.url)));
+  const report=JSON.parse(readFileSync(new URL('./public/assets/skin-repair-report.json',import.meta.url)));
   assert.equal(report.closed_eyelids,true);
   assert.equal(report.unexpected_boundary_edges_before_split,0);
   assert.equal(report.overlapping_edges_before_split,0);
@@ -66,8 +66,8 @@ test(asset+': sagittal skin joins have matching positions, normals and motion on
 }
 
 test('lip refinement is a finite eight-channel derivative of the untouched repaired skin',async()=>{
-  const report=JSON.parse(readFileSync(new URL('./dist/assets/lip-refinement-report.json',import.meta.url)));
-  const original=readFileSync(new URL('./dist/assets/repaired-skin.glb',import.meta.url));
+  const report=JSON.parse(readFileSync(new URL('./public/assets/lip-refinement-report.json',import.meta.url)));
+  const original=readFileSync(new URL('./public/assets/repaired-skin.glb',import.meta.url));
   assert.equal(report.source_sha256,createHash('sha256').update(original).digest('hex'));
   assert.equal(report.boundary_loops,2);
   assert.equal(report.unexpected_boundary_edges,0);
@@ -125,8 +125,8 @@ test(asset+': exported lip boundaries wind smoothly without angular backtracking
 }
 
 test('smooth articulators retain all source channels and leave the atlas immutable',async()=>{
-  const report=JSON.parse(readFileSync(new URL('./dist/assets/articulator-repair-report.json',import.meta.url)));
-  const original=readFileSync(new URL('./dist/assets/phonetic-head.glb',import.meta.url));
+  const report=JSON.parse(readFileSync(new URL('./public/assets/articulator-repair-report.json',import.meta.url)));
+  const original=readFileSync(new URL('./public/assets/phonetic-head.glb',import.meta.url));
   assert.equal(report.source_sha256,createHash('sha256').update(original).digest('hex'));
   const meshes=await load('smooth-articulators.glb'),source=await load('phonetic-head.glb');
   assert.equal(meshes.length,8);

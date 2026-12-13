@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
-import {LESSON_SERIES} from './dist/curriculum.js';
+import {LESSON_SERIES} from './src/lib/curriculum.js';
 import {launchBrowser} from './browser-test-utils.mjs';
 test('course pages guide real listening, model observation, comprehension and recall', {timeout:180000}, async t=>{
  const browser=await launchBrowser();t.after(()=>browser.close());
@@ -84,6 +84,7 @@ test('self-check opens recap without a false check-in, and inline listening reso
  await page.goto('http://127.0.0.1:4173/');
  await page.evaluate(()=>localStorage.setItem('phonetic-journey-v1',JSON.stringify({dog:{step:6,done:[0,1,2,3,4,5,6],sentenceHeardOn:'2000-01-01'}})));
  await page.goto('http://127.0.0.1:4173/learn.html?course=dog#step-6');
+ await page.waitForFunction(()=>document.body.dataset.chapter==='6');
  assert.equal(await page.locator('#next').isDisabled(),false,'previous completion keeps recap accessible');
  await page.locator('#reflection input').nth(0).check();await page.locator('#reflection input').nth(1).check();
  assert.equal(await page.evaluate(()=>localStorage.getItem('phonetic-study-plan-v1')),null);
@@ -106,16 +107,17 @@ test('self-check explains remaining work and survives refresh, return navigation
  await page.goto('http://127.0.0.1:4173/');
  await page.evaluate(()=>localStorage.setItem('phonetic-journey-v1',JSON.stringify({dog:{step:6,done:[0,1,2,3,4,5]}})));
  await page.goto('http://127.0.0.1:4173/learn.html?course=dog#step-6');
+ await page.waitForFunction(()=>document.body.dataset.chapter==='6');
  assert(await page.locator('#next').isDisabled());
  assert.match(await page.locator('#reflection-progress').innerText(),/0 \/ 2/);
  await page.locator('#reflection input').nth(0).check();
- await page.reload();
+ await page.reload();await page.waitForFunction(()=>document.body.dataset.chapter==='6');
  assert(await page.locator('#reflection input').nth(0).isChecked());
  assert.match(await page.locator('#reflection-progress').innerText(),/1 \/ 2/);
  assert(await page.locator('#next').isDisabled());
  await page.locator('#reflection input').nth(1).focus();await page.keyboard.press('Space');
  assert.equal(await page.locator('#next').isDisabled(),false);
- await page.reload();
+ await page.reload();await page.waitForFunction(()=>document.body.dataset.chapter==='6');
  assert(await page.locator('#reflection input').nth(1).isChecked());
  assert.equal(await page.locator('#next').isDisabled(),false);
  assert.match(await page.locator('#task-badge').innerText(),/可回顾/);
@@ -148,6 +150,7 @@ test('listening survives refresh before self-check and teaching speed is explici
  await page.goto('http://127.0.0.1:4173/');
  await page.evaluate(()=>localStorage.setItem('phonetic-journey-v1',JSON.stringify({dog:{step:5,done:[0,1,2,3,4]}})));
  await page.goto('http://127.0.0.1:4173/learn.html?course=dog#step-5');
+ await page.waitForFunction(()=>document.body.dataset.chapter==='5');
  await page.locator('#text-mode').click();await page.locator('#demo').click();
  assert.equal(await page.evaluate(()=>window.lastPlayedRate),1);
  await page.waitForFunction(()=>!document.getElementById('next').disabled);

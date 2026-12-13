@@ -32,7 +32,7 @@ test('administrator creates, edits, uploads and publishes a course that students
   await page.locator('#scene-place').fill('和朋友打招呼');await page.locator('#scene-question').fill('遇到朋友时，可以怎样打招呼？');await page.locator('#scene-choices').fill('你好，我的朋友\n我喜欢牛奶\n这是一只猫');await page.locator('#scene-answer').fill('你好，我的朋友');
   await page.locator('#stage-tabs button').nth(3).click();await page.locator('#lesson-text').fill('Hello, my friend!');await page.locator('#lesson-translation').fill('你好，我的朋友！');await page.locator('#lesson-hint').fill('先听完整句，再友好地向朋友问好。');
   await page.locator('#publish').click();await settled(page,/重新配音/);
-  const audio=await readFile(new URL('./dist/assets/audio/female/lesson-dog-sentence.wav',import.meta.url));
+  const audio=await readFile(new URL('./public/assets/audio/female/lesson-dog-sentence.wav',import.meta.url));
   for(const voice of ['female','male']){
     await page.locator('#audio-voice').selectOption(voice);
     await page.locator('#upload-audio').setInputFiles({name:'greeting.wav',mimeType:'audio/wav',buffer:audio});await settled(page,/录音已上传/);
@@ -58,7 +58,7 @@ test('administrator creates, edits, uploads and publishes a course that students
 
 test('configured dynamic voice stays idle until play, updates timing, caches and works in recording practice',{timeout:180000},async t=>{
   let calls=0;
-  const wave=await readFile(new URL('./dist/assets/audio/female/lesson-dog-sentence.wav',import.meta.url));
+  const wave=await readFile(new URL('./public/assets/audio/female/lesson-dog-sentence.wav',import.meta.url));
   const {page,browser,base,errors}=await setup(t,{fetchImpl:async(url,options)=>{calls++;assert.match(url,/southeastasia\.tts\.speech\.microsoft\.com/);assert.match(options.body,/<voice name="en-GB-SoniaNeural">/);return new Response(wave);}});
   await page.locator('#tab-settings').click();await page.locator('#azure-key').fill('test-key');await page.locator('#azure-region').fill('southeastasia');await page.locator('#settings-form button[type=submit]').click();await settled(page,/语音配置已保存/);assert.equal(await page.locator('#azure-key').inputValue(),'');
   await page.locator('#tab-courses').click();await page.locator('#stage-tabs button').nth(3).click();await page.locator('#audio-source').selectOption('azure');await page.locator('#audio-mode').selectOption('dynamic');await page.locator('#publish').click();await settled(page,/课程已发布/);assert.equal(calls,0);

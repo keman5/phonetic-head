@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {BoxGeometry, DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {PHONEMES} from './dist/phonemes.js';
-import {createOralAirPath} from './dist/tongue-airflow.js';
-import {teachingTongueGeometry, teachingTongueWeights} from './dist/teaching-tongue.js';
+import {PHONEMES} from './src/lib/phonemes.js';
+import {createOralAirPath} from './src/lib/tongue-airflow.js';
+import {teachingTongueGeometry, teachingTongueWeights} from './src/lib/teaching-tongue.js';
 
 async function load(file) {
-  const bytes = readFileSync(new URL('./dist/assets/'+file, import.meta.url));
+  const bytes = readFileSync(new URL('./public/assets/'+file, import.meta.url));
   const gltf = await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
   gltf.scene.updateMatrixWorld(true);
   const meshes = [];

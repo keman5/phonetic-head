@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {Box3, BufferGeometry, Float32BufferAttribute, Matrix4, Vector3} from 'three';
-import {childToothGeometry} from './dist/child-teeth.js';
+import {childToothGeometry} from './src/lib/child-teeth.js';
 
 function toothFrame(position, upper) {
   const bounds = new Box3().setFromBufferAttribute(position);
@@ -23,7 +23,7 @@ function toothFrame(position, upper) {
 }
 
 test('all 28 teaching teeth retain crowns, shorten leaning roots and leave source channels immutable', async () => {
-  const data = readFileSync(new URL('./dist/assets/phonetic-head.glb', import.meta.url));
+  const data = readFileSync(new URL('./public/assets/phonetic-head.glb', import.meta.url));
   const gltf = await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength), '');
   let count = 0;
   gltf.scene.traverse(mesh => {

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {buildSectionGeometry,createSectionFillMaterial} from './dist/sections.js';
+import {buildSectionGeometry,createSectionFillMaterial} from './src/lib/sections.js';
 
 function shader(fillContour=false,childMode=true,character=false){
   const source=new THREE.MeshStandardMaterial();
@@ -78,7 +78,7 @@ test('rounded termini and smoothly bending lower walls replace rectangular strip
 });
 
 async function load(asset){
-  const bytes=readFileSync(new URL('./dist/assets/'+asset,import.meta.url));
+  const bytes=readFileSync(new URL('./public/assets/'+asset,import.meta.url));
   const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
   gltf.scene.updateMatrixWorld(true);
   const meshes=[];gltf.scene.traverse(m=>{if(m.isMesh)meshes.push(m);});return meshes;

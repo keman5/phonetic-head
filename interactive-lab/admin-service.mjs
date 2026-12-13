@@ -1,4 +1,4 @@
-import {translateError} from './dist/i18n.js';
+import {translateError} from './src/lib/i18n.js';
 import {randomBytes} from 'node:crypto';
 import {openStore,checkPassword,passwordHash,validateCourse,builtinMatches,publicCourse,validId,voices,digest,fail} from './course-store.mjs';
 import {createSpeech,recipeFor,audioEntry,MAX_AUDIO_BYTES} from './speech.mjs';

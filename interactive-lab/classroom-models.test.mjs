@@ -2,8 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {teachingRole} from './dist/teaching.js';
-const assets=new URL('./dist/assets/',import.meta.url);
+import {teachingRole} from './src/lib/teaching.js';
+const assets=new URL('./public/assets/',import.meta.url);
 function document(name){const bytes=readFileSync(new URL(name,assets));return JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)));}
 test('classroom bundle contains teaching targets; hidden anatomy is kept in the separate detail bundle',()=>{
  const main=document('classroom.glb'),detail=document('anatomy-details.glb');

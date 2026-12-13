@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {EN} from './dist/messages.js';
-import {resolveLanguage, readLanguage, translate, translateError, localizeCourse} from './dist/i18n.js';
+import {EN} from './src/lib/messages.js';
+import {resolveLanguage, readLanguage, translate, translateError, localizeCourse} from './src/lib/i18n.js';
 
 test('language preference overrides browser order, with Chinese variants and English fallback', () => {
   assert.equal(resolveLanguage('en', ['zh-CN']), 'en');

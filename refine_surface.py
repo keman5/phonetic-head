@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib, json, math, sys
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = ROOT / 'interactive-lab/dist/assets'
+ASSETS = ROOT / 'interactive-lab/public/assets'
 SOURCE = ASSETS / 'ear-refined-skin.glb'
 TARGET = ASSETS / 'classroom-skin.glb'
 REPORT = ASSETS / 'surface-refinement-report.json'

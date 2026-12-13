@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {CHANNELS,PHONEMES,LETTERS,phonemePose,makeTimeline,timelinePose} from './dist/phonemes.js';
-import {FOCUS,SOUNDS,poseAt} from './dist/motion.js';
+import {CHANNELS,PHONEMES,LETTERS,phonemePose,makeTimeline,timelinePose} from './src/lib/phonemes.js';
+import {FOCUS,SOUNDS,poseAt} from './src/lib/motion.js';
 
 test('44 unique teaching symbols, 20 vowels and 24 consonants, with valid metadata and poses',()=>{
  const all=Object.values(PHONEMES);
@@ -88,7 +88,7 @@ function readGLB(path){
 }
 test('human open vowel exposes an actual lip aperture rather than a sealed moving surface',async()=>{
  const THREE=await import('three');const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
- const bytes=readFileSync('./dist/assets/repaired-skin.glb');
+ const bytes=readFileSync('./public/assets/repaired-skin.glb');
  const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
  gltf.scene.updateMatrixWorld(true);
  const meshes=[];gltf.scene.traverse(m=>{if(m.isMesh)meshes.push(m);});
@@ -104,7 +104,7 @@ test('human open vowel exposes an actual lip aperture rather than a sealed movin
 test('all 24 real geometry targets survive human and each character GLB export; skin/core retain skin channels',()=>{
  const checked={};
  for(const file of ['phonetic-head','character-heads','repaired-skin','solid-human-core']){
-  const {doc,read}=readGLB(`./dist/assets/${file}.glb`);
+  const {doc,read}=readGLB(`./public/assets/${file}.glb`);
   for(const node of doc.nodes.filter(n=>n.mesh!==undefined)){
    const group=file==='character-heads'?node.extras.variant:file;
    checked[group]??=new Set();const mesh=doc.meshes[node.mesh];

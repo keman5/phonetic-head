@@ -217,7 +217,7 @@ for character in ['mickey','tom']:
   bpy.data.objects.remove(o,do_unlink=True)
 bpy.ops.object.select_all(action='DESELECT')
 for o in outputs:o.select_set(True)
-assets=ROOT/'interactive-lab/dist/assets'
+assets=ROOT/'interactive-lab/public/assets'
 bpy.ops.export_scene.gltf(filepath=str(assets/'character-heads.glb'),export_format='GLB',use_selection=True,export_extras=True,export_animations=False,export_morph=True,export_morph_normal=True,export_yup=True,export_cameras=False,export_lights=False)
 collections={}
 for variant in ['mickey','tom']:

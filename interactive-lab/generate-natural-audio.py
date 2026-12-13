@@ -12,7 +12,7 @@ from kokoro_onnx import Kokoro
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / '.audio-neural'
-OUT = ROOT / 'dist/assets/audio'
+OUT = ROOT / 'public/assets/audio'
 parser = argparse.ArgumentParser()
 parser.add_argument('--probe', action='store_true')
 args = parser.parse_args()
@@ -33,7 +33,7 @@ stage = CACHE / 'generated'
 base = json.loads((OUT / 'manifest.json').read_text())
 curriculum = json.loads((OUT / 'curriculum-manifest.json').read_text())
 data = json.loads(subprocess.check_output(['node', '--input-type=module', '-e',
-    "import {LETTERS} from './dist/phonemes.js';import {LESSONS} from './dist/curriculum.js';console.log(JSON.stringify({letters:LETTERS,lessons:LESSONS}));"], cwd=ROOT))
+    "import {LETTERS} from './src/lib/phonemes.js';import {LESSONS} from './src/lib/curriculum.js';console.log(JSON.stringify({letters:LETTERS,lessons:LESSONS}));"], cwd=ROOT))
 engine = 'Kokoro v1.0 / kokoro-onnx 0.6.1'
 
 def synth(text, voice, phonemes=False):

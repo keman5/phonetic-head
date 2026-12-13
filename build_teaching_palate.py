@@ -17,7 +17,7 @@ from mathutils.bvhtree import BVHTree
 from mathutils.geometry import tessellate_polygon
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = ROOT / 'interactive-lab/dist/assets'
+ASSETS = ROOT / 'interactive-lab/public/assets'
 SOURCES = ['phonetic-head.glb', 'smooth-articulators.glb']
 hashes = {n: hashlib.sha256((ASSETS / n).read_bytes()).hexdigest() for n in SOURCES}
 bpy.ops.wm.read_factory_settings(use_empty=True)

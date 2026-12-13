@@ -1,0 +1,8 @@
+/* React mounts into #root; mirror the one body>header shell rule. */
+@media (min-width: 980px) {
+  body.has-app-shell #root > header {
+    margin-left: -216px;
+    padding-left: 20px;
+    padding-right: 32px;
+  }
+}

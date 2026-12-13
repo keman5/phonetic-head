@@ -9,7 +9,7 @@ from mathutils import Vector
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
 from articulation import skin_deform
-ASSETS=ROOT/'interactive-lab/dist/assets'
+ASSETS=ROOT/'interactive-lab/public/assets'
 SOURCE=ASSETS/'phonetic-head.glb'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(SOURCE))

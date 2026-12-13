@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {PracticeSession, attentionCue} from './dist/learning.js';
-import {PHONEMES} from './dist/phonemes.js';
-import {poseAt} from './dist/motion.js';
+import {PracticeSession, attentionCue} from './src/lib/learning.js';
+import {PHONEMES} from './src/lib/phonemes.js';
+import {poseAt} from './src/lib/motion.js';
 
 test('stars reflect activity completion, not starting, pausing or unrelated playback', () => {
   const session = new PracticeSession();

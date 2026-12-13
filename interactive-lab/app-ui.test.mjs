@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {launchBrowser} from './browser-test-utils.mjs';
-import {LESSON_SERIES,LESSONS} from './dist/curriculum.js';
+import {LESSON_SERIES,LESSONS} from './src/lib/curriculum.js';
 
 const origin = process.env.TEST_APP_URL || 'http://127.0.0.1:4174';
 
@@ -33,7 +33,7 @@ test('home, speech, singing and lab stay honest, accessible and responsive', {ti
     assert.equal(await page.locator('#overall').innerText(),'0 / 10 课已完成');
     assert.equal(await page.locator('#streak').innerText(),'0 天');
     assert.equal(await page.locator('[data-done=true]').count(),0);
-    assert.match(await page.locator('#checkin-state').innerText(),/完成一课.*即可打卡/);
+    assert.match(await page.locator('#checkin-state').innerText(),/完成任意一关或情景课，即可点亮今日打卡/);
     await page.locator('#course-search').fill('dog');
     assert.equal(await page.locator('.course-card').count(),1);
     assert.match(await page.locator('.course-card').innerText(),/big dog/);
@@ -44,6 +44,7 @@ test('home, speech, singing and lab stay honest, accessible and responsive', {ti
     assert.equal(await page.locator('.course-card').count(),0);
     assert.equal(await page.locator('#search-empty').isVisible(),true);
     await page.locator('[data-filter=all]').click();
+    await page.locator('.compact-calendar summary').click();
     const month = await page.locator('#calendar-month').innerText();
     await page.locator('#calendar-prev').click();
     assert.notEqual(await page.locator('#calendar-month').innerText(),month);

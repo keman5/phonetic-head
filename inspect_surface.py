@@ -3,7 +3,7 @@ from pathlib import Path
 import bpy, bmesh, json
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = ROOT / 'interactive-lab/dist/assets'
+ASSETS = ROOT / 'interactive-lab/public/assets'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 for asset in ['phonetic-head.glb', 'repaired-skin.glb']:
     bpy.ops.wm.read_factory_settings(use_empty=True)

@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {sectionOpacityPolicy,setOpacity} from './dist/render-utils.js';
-import {createTeachingMaterial} from './dist/palette.js';
-import {createSectionFillMaterial} from './dist/sections.js';
+import {sectionOpacityPolicy,setOpacity} from './src/lib/render-utils.js';
+import {createTeachingMaterial} from './src/lib/palette.js';
+import {createSectionFillMaterial} from './src/lib/sections.js';
 
 const steps=[0,7,25,50,90,100];
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-12,`${a} != ${b}`);

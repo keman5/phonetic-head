@@ -2,11 +2,11 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {LESSONS} from './dist/curriculum.js';
-import {curriculumPose, curriculumSound} from './dist/curriculum-playback.js';
-import {attentionCue} from './dist/learning.js';
+import {LESSONS} from './src/lib/curriculum.js';
+import {curriculumPose, curriculumSound} from './src/lib/curriculum-playback.js';
+import {attentionCue} from './src/lib/learning.js';
 
-const root = new URL('./dist/assets/audio/', import.meta.url);
+const root = new URL('./public/assets/audio/', import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('curriculum-manifest.json', root)));
 const library = JSON.parse(readFileSync(new URL('manifest.json', root)));
 test('every lesson has two complete continuous recordings and bounded word/phoneme timing', () => {

@@ -5,7 +5,7 @@ import bpy, bmesh
 from mathutils import Vector, Matrix
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = ROOT / 'interactive-lab/dist/assets'
+ASSETS = ROOT / 'interactive-lab/public/assets'
 OUT = ROOT / 'interactive-lab/qa/ear-geometry-evidence'
 
 def ear(v):

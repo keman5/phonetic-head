@@ -6,7 +6,7 @@ import bpy,bmesh,math,json,hashlib
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.geometry import barycentric_transform
-ROOT=Path(__file__).resolve().parent;ASSETS=ROOT/'interactive-lab/dist/assets'
+ROOT=Path(__file__).resolve().parent;ASSETS=ROOT/'interactive-lab/public/assets'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 source_file=ASSETS/'repaired-skin.glb';bpy.ops.import_scene.gltf(filepath=str(source_file))
 sources=[o for o in bpy.data.objects if o.type=='MESH']

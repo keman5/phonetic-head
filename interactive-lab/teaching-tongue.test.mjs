@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DoubleSide,Vector3,Raycaster} from 'three';
-import {teachingTongueGeometry,teachingTongueWeights} from './dist/teaching-tongue.js';
-import {posedSurfaceHeight} from './dist/tongue-airflow.js';
-import {poseAt} from './dist/motion.js';
-import {buildSectionGeometry} from './dist/sections.js';
+import {teachingTongueGeometry,teachingTongueWeights} from './src/lib/teaching-tongue.js';
+import {posedSurfaceHeight} from './src/lib/tongue-airflow.js';
+import {poseAt} from './src/lib/motion.js';
+import {buildSectionGeometry} from './src/lib/sections.js';
 
 async function load(name){
-  const bytes=readFileSync(new URL('./dist/assets/'+name,import.meta.url));
+  const bytes=readFileSync(new URL('./public/assets/'+name,import.meta.url));
   const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
   gltf.scene.updateMatrixWorld(true);const meshes=[];
   gltf.scene.traverse(m=>{if(m.isMesh){m.material.side=DoubleSide;m.morphTargetInfluences?.fill(0);meshes.push(m);}});return meshes;

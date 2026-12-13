@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {LESSON_SERIES} from './dist/curriculum.js';
-import {localDateKey, readStudyPlan, recordCompletion, getStudyPlan} from './dist/study-plan.js';
+import {LESSON_SERIES} from './src/lib/curriculum.js';
+import {localDateKey, readStudyPlan, recordCompletion, getStudyPlan} from './src/lib/study-plan.js';
 
 const at = (day, month=10, year=2026) => new Date(year,month-1,day,12);
 const completed = ids => Object.fromEntries(ids.map(id=>[id,{done:[0,1,2,3,4,5,6]}]));

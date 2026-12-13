@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {launchBrowser} from './browser-test-utils.mjs';
-import {PHONEMES} from './dist/phonemes.js';
+import {PHONEMES} from './src/lib/phonemes.js';
 
 const output=process.env.AUDIT_DIR||'qa/model-audit';
 await mkdir(output,{recursive:true});

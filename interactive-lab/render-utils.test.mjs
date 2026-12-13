@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {setOpacity,pickClosest,surfaceLabel} from './dist/render-utils.js';
+import {setOpacity,pickClosest,surfaceLabel} from './src/lib/render-utils.js';
 
 test('opacity scrubbing only invalidates the shader at a mode boundary',()=>{
   const m=new THREE.MeshBasicMaterial();

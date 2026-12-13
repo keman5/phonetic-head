@@ -1,5 +1,5 @@
 """Generate offline American English (en-US) phoneme & letter WAVs using Kokoro v1.0.
-Outputs into dist/assets/audio/us/ so existing UK manifests & tests remain untouched.
+Outputs into public/assets/audio/us/ so existing UK manifests & tests remain untouched.
 """
 import hashlib
 import json
@@ -11,7 +11,7 @@ from kokoro_onnx import Kokoro
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / '.audio-neural'
-OUT = ROOT / 'dist/assets/audio/us'
+OUT = ROOT / 'public/assets/audio/us'
 OUT.mkdir(parents=True, exist_ok=True)
 
 model = Kokoro(str(CACHE / 'kokoro-v1.0.onnx'), str(CACHE / 'voices-v1.0.bin'))
@@ -22,7 +22,7 @@ ENGINE = 'Kokoro v1.0 / kokoro-onnx 0.6.1'
 # Load canonical phoneme and letter definitions from phonemes.js
 data = json.loads(subprocess.check_output(
     ['node', '--input-type=module', '-e',
-     "import {PHONEMES, LETTERS} from './dist/phonemes.js'; console.log(JSON.stringify({phonemes:PHONEMES, letters:LETTERS}));"],
+     "import {PHONEMES, LETTERS} from './src/lib/phonemes.js'; console.log(JSON.stringify({phonemes:PHONEMES, letters:LETTERS}));"],
     cwd=ROOT,
 ))
 

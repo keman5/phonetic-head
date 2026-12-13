@@ -4,9 +4,9 @@ import {createHash} from 'node:crypto';
 import {Group,Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
-import {teachingRole} from './dist/teaching.js';
-import {teachingTongueGeometry} from './dist/teaching-tongue.js';
-import {childToothGeometry} from './dist/child-teeth.js';
+import {teachingRole} from './src/lib/teaching.js';
+import {teachingTongueGeometry} from './src/lib/teaching-tongue.js';
+import {childToothGeometry} from './src/lib/child-teeth.js';
 
 function softenChildToothCusps(geometry, upper, name){
  // Gently round pointed canine/premolar/molar tips for elementary students
@@ -72,11 +72,11 @@ function smoothSagittalSeamNormals(mesh){
 
 // GLTFExporter only needs Blob -> ArrayBuffer in this texture-free Node build.
 globalThis.FileReader=class {readAsArrayBuffer(blob){blob.arrayBuffer().then(value=>{this.result=value;this.onloadend();});}};
-const assets=new URL('./dist/assets/',import.meta.url);
+const assets=new URL('./public/assets/',import.meta.url);
 const inputs=['phonetic-head.glb','smooth-articulators.glb','teaching-palate.glb'];
 const signature=createHash('sha256');
 for(const name of inputs)signature.update(await readFile(new URL(name,assets)));
-for(const path of ['./build-classroom-models.mjs','./dist/teaching-tongue.js','./dist/teaching.js','./dist/tongue-airflow.js','./dist/child-teeth.js'])signature.update(await readFile(new URL(path,import.meta.url)));
+for(const path of ['./build-classroom-models.mjs','./src/lib/teaching-tongue.js','./src/lib/teaching.js','./src/lib/tongue-airflow.js','./src/lib/child-teeth.js'])signature.update(await readFile(new URL(path,import.meta.url)));
 const sourceHash=signature.digest('hex'),reportURL=new URL('classroom-model-report.json',assets);
 try{
  const report=JSON.parse(await readFile(reportURL,'utf8'));

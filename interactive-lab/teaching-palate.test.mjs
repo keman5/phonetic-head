@@ -4,10 +4,10 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {Box3, Vector3, Mesh, MeshBasicMaterial, DoubleSide, Raycaster} from 'three';
-import {childToothGeometry} from './dist/child-teeth.js';
-import {buildSectionGeometry} from './dist/sections.js';
+import {childToothGeometry} from './src/lib/child-teeth.js';
+import {buildSectionGeometry} from './src/lib/sections.js';
 
-const asset = name => new URL('./dist/assets/'+name, import.meta.url);
+const asset = name => new URL('./public/assets/'+name, import.meta.url);
 const report = JSON.parse(readFileSync(asset('teaching-palate-report.json')));
 async function load(name) {
   const b = readFileSync(asset(name));

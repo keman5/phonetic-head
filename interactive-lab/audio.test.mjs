@@ -2,10 +2,10 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {SOUNDS} from './dist/motion.js';
-import {PHONEMES} from './dist/phonemes.js';
+import {SOUNDS} from './src/lib/motion.js';
+import {PHONEMES} from './src/lib/phonemes.js';
 
-const root=new URL('./dist/assets/audio/',import.meta.url);
+const root=new URL('./public/assets/audio/',import.meta.url);
 const manifest=JSON.parse(readFileSync(new URL('manifest.json',root)));
 function wave(path){
  const b=readFileSync(new URL(path,root));assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WAVE');

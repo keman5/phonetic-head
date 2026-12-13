@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {launchBrowser} from './browser-test-utils.mjs';
-import {PHONEMES} from './dist/phonemes.js';
+import {PHONEMES} from './src/lib/phonemes.js';
 
 // Run against the local app: npm start, then node --test interface.test.mjs.
 test('modern interface preserves the working pronunciation lab', {timeout: 120000}, async t => {

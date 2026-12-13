@@ -13,9 +13,9 @@ import wave
 import espeakng_loader
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / 'dist/assets/audio'
+OUT = ROOT / 'public/assets/audio'
 data = json.loads(subprocess.check_output(['node', '--input-type=module', '-e',
-    "import {LESSONS} from './dist/curriculum.js'; import {PHONEMES} from './dist/phonemes.js'; console.log(JSON.stringify({lessons:LESSONS,phonemes:PHONEMES}));"], cwd=ROOT))
+    "import {LESSONS} from './src/lib/curriculum.js'; import {PHONEMES} from './src/lib/phonemes.js'; console.log(JSON.stringify({lessons:LESSONS,phonemes:PHONEMES}));"], cwd=ROOT))
 base = json.loads((OUT / 'manifest.json').read_text())
 
 class EventID(C.Union):

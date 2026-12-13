@@ -1,10 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {PHONEMES} from './dist/phonemes.js';
+import {PHONEMES} from './src/lib/phonemes.js';
 import {
  MINIMAL_PAIRS,emptyMastery,loadMastery,saveMastery,recordAnswer,
  phonemeStatus,isDue,masterySummary,buildDiagnosis,buildReview,buildPairRound,REVIEW_INTERVALS_MS,
-} from './dist/mastery.js';
+} from './src/lib/mastery.js';
 
 const seeded=seed=>{let s=seed;return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648;};};
 

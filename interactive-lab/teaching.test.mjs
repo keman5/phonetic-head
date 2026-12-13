@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {PHONEMES} from './dist/phonemes.js';
-import {lessonFor,teachingRole} from './dist/teaching.js';
-import {createTeachingMaterial} from './dist/palette.js';
-import {createSectionFillMaterial} from './dist/sections.js';
+import {PHONEMES} from './src/lib/phonemes.js';
+import {lessonFor,teachingRole} from './src/lib/teaching.js';
+import {createTeachingMaterial} from './src/lib/palette.js';
+import {createSectionFillMaterial} from './src/lib/sections.js';
 import {readFileSync} from 'node:fs';
 
 test('all phoneme lessons have concrete cues, a valid contrast and matching voicing',()=>{
@@ -25,7 +25,7 @@ test('child view retains articulators, removing unrelated anatomy without deleti
  assert.equal(teachingRole({anatomyName:'Thyro-epiglottic part of thyro-arytenoid muscle.r'}),'detail');
  assert.equal(teachingRole({anatomyName:'Transverse arytenoid muscle'}),'voice');
  assert.equal(teachingRole({variant:'tom',anatomyName:'Character muzzle'}),'character');
- const manifest=JSON.parse(readFileSync(new URL('./dist/assets/model-manifest.json',import.meta.url)));
+ const manifest=JSON.parse(readFileSync(new URL('./public/assets/model-manifest.json',import.meta.url)));
  for(const m of manifest.meshes.filter(m=>m.layer==='bone')){
   const role=teachingRole({anatomyName:m.name,layer:m.layer});
   assert(['teeth','detail'].includes(role),m.name+' must not expose a skeletal fragment');

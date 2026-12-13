@@ -8,7 +8,7 @@ from pathlib import Path
 import bpy, bmesh, json, hashlib
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = ROOT / 'interactive-lab/dist/assets'
+ASSETS = ROOT / 'interactive-lab/public/assets'
 SOURCE = ASSETS / 'phonetic-head.glb'
 NAMES = ['Tongue', 'Soft palate', 'Uvula of palate', 'Gingiva']
 bpy.ops.wm.read_factory_settings(use_empty=True)

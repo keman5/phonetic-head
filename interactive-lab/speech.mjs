@@ -2,7 +2,7 @@ import {readFile, writeFile, rename} from 'node:fs/promises';
 import {join} from 'node:path';
 import {randomBytes} from 'node:crypto';
 import {digest, fail, voices} from './course-store.mjs';
-import {PHONEMES} from './dist/phonemes.js';
+import {PHONEMES} from './src/lib/phonemes.js';
 
 export const MAX_AUDIO_BYTES = 20 * 1024 * 1024;
 export function inspectAudio(bytes) {

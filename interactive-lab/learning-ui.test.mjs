@@ -113,7 +113,7 @@ test('child learning flow uses real playback and accessible local interactions',
     await page.setViewportSize({width:390,height:844});
     await page.locator('#watch-demo').click();
     const stage=await page.locator('#stage').boundingBox();
-    assert(stage.y>=0 && stage.y<40,'guided playback brings model into view');
+    assert(stage.y>=0 && stage.y<200,'guided playback brings model into view below the sticky header');
     await page.locator('#play').click();
     await page.screenshot({path:'qa/learning-mobile.png',fullPage:true});
     const duplicateIds=await page.evaluate(()=>{

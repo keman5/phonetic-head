@@ -1,7 +1,7 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
-import {PHONEMES,LETTERS,CATEGORIES} from './dist/phonemes.js';
+import {PHONEMES,LETTERS,CATEGORIES} from './src/lib/phonemes.js';
 await mkdir('qa',{recursive:true});
 const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--use-angle=metal']});
 const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
