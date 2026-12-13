@@ -1,6 +1,9 @@
 import {t, locale} from './i18n.js';
 import {PHONEMES, CATEGORIES} from './phonemes.js';
 import {lessonFor} from './teaching.js';
+import {guideNotes, guideContrasts} from './phoneme-guide.js';
+import {renderTraining} from './training.js';
+import {loadMastery, masterySummary, phonemeStatus, isDue} from './mastery.js';
 import {
   SEVEN_SHORT_VOWELS,
   LEARNED_IPA_KEY,
@@ -31,7 +34,7 @@ let gameStats = (() => {
   catch { return {}; }
 })();
 
-const TAB_IDS = ['letters', 'phonemes', 'phonics', 'words', 'songs', 'games'];
+const TAB_IDS = ['letters', 'phonemes', 'phonics', 'words', 'songs', 'games', 'training'];
 let activeTab = TAB_IDS.includes(params.get('tab')) ? params.get('tab') : 'letters';
 let phonemeFilter = params.get('focus') === 'short7' ? 'short7' : 'all';
 let wordTheme = WORD_THEMES.some(item => item.id === params.get('theme')) ? params.get('theme') : 'all';
@@ -344,6 +347,8 @@ function updateStats() {
   const ipaPct = Math.round((learnedIpa.size / 44) * 100);
   const wordPct = Math.round((learnedWords.size / STARTER_WORDS.length) * 100);
   const gamePct = Math.round((playedGames / 6) * 100);
+  const mastery = masterySummary(loadMastery());
+  const masteryPct = Math.round((mastery.mastered / 44) * 100);
   $('starter-stats').innerHTML = `
     <div class="stat-mini">
       <span>${t('已学会音标')}</span>
@@ -354,6 +359,12 @@ function updateStats() {
       <span>${t('已认读单词')}</span>
       <b>${learnedWords.size} / ${STARTER_WORDS.length}</b>
       <div class="stat-bar" aria-hidden="true"><i style="width:${wordPct}%"></i></div>
+    </div>
+    <div class="stat-mini">
+      <span>${t('听辨掌握')}</span>
+      <b>${mastery.mastered} / 44</b>
+      <div class="stat-bar" aria-hidden="true"><i style="width:${masteryPct}%"></i></div>
+      <small class="stat-note">${t('弱音 {0} · 今日到期 {1}', mastery.weak.length, mastery.due.length)}</small>
     </div>
     <div class="stat-mini">
       <span>${t('游戏闯关')}</span>
@@ -417,6 +428,8 @@ function renderLetters() {
 function renderPhonemes() {
   const panel = $('panel-phonemes');
   const all = Object.values(PHONEMES);
+  const mastery = loadMastery();
+  const now = Date.now();
   const filtered = all.filter(item => {
     if (phonemeFilter === 'vowels') return item.category === 'vowel';
     if (phonemeFilter === 'diphthongs') return item.category === 'diphthong';
@@ -424,6 +437,8 @@ function renderPhonemes() {
     if (phonemeFilter === 'short7') return SEVEN_SHORT_VOWELS.includes(item.id);
     if (phonemeFilter === 'done') return learnedIpa.has(item.id);
     if (phonemeFilter === 'todo') return !learnedIpa.has(item.id);
+    if (phonemeFilter === 'weak') return phonemeStatus(mastery, item.id, now) === 'weak';
+    if (phonemeFilter === 'due') return isDue(mastery, item.id, now);
     return true;
   });
 
@@ -444,14 +459,23 @@ function renderPhonemes() {
         <button type="button" data-pfilter="short7" aria-pressed="${phonemeFilter === 'short7'}">${t('7 个短元音 (6–7岁)')}</button>
         <button type="button" data-pfilter="todo" aria-pressed="${phonemeFilter === 'todo'}">${t('待学习')}</button>
         <button type="button" data-pfilter="done" aria-pressed="${phonemeFilter === 'done'}">${t('已学会')}</button>
+        <button type="button" data-pfilter="weak" aria-pressed="${phonemeFilter === 'weak'}">${t('弱音')}</button>
+        <button type="button" data-pfilter="due" aria-pressed="${phonemeFilter === 'due'}">${t('今日到期')}</button>
       </div>
     </div>
+    <details class="guide-notes">
+      <summary>${t('英式发音说明与术语')}</summary>
+      ${guideNotes().map(note => `<div><h3>${html(note.title)}</h3><p>${html(note.text)}</p></div>`).join('')}
+    </details>
     <div class="starter-grid wide">
       ${filtered.map(item => {
         const cue = lessonFor(item.id);
         const done = learnedIpa.has(item.id);
         const isShort7 = SEVEN_SHORT_VOWELS.includes(item.id);
         const isConsonant = !['vowel', 'diphthong'].includes(item.category);
+        const status = phonemeStatus(mastery, item.id, now);
+        const masteryBadge = status === 'untested' ? ''
+          : `<span class="card-badge mastery is-${status}">${t({weak: '弱音', learning: '复习中', mastered: '听辨已掌握'}[status])}${isDue(mastery, item.id, now) ? ' · ' + t('今日到期') : ''}</span>`;
         const voiceBadge = isConsonant
           ? (cue.voiced ? `<span class="card-badge voiced">${t('浊音 · 声带振动')}</span>` : `<span class="card-badge voiceless">${t('清音 · 轻送气')}</span>`)
           : `<span class="card-badge">${html(CATEGORIES[item.category])}</span>`;
@@ -461,8 +485,14 @@ function renderPhonemes() {
               <span class="card-symbol">/${html(item.ipa)}/</span>
               ${voiceBadge}
             </div>
+            ${masteryBadge ? `<div class="card-mastery">${masteryBadge}</div>` : ''}
             <div class="card-ipa">${t('例词')}：${html(item.word)}${isShort7 ? ' · ' + t('入门短元音') : ''}</div>
             <p class="card-desc">${html(cue.mouth)}；${html(cue.tongue)}。</p>
+            <details class="card-guide">
+              <summary>${t('发音详解（英式）')}</summary>
+              <p class="guide-examples">${html(cue.guide.examples)}</p>
+              <dl>${cue.guide.sections.map(section => `<div><dt>${html(section.label)}</dt><dd>${html(section.text)}</dd></div>`).join('')}</dl>
+            </details>
             <div class="card-actions">
               <button type="button" class="play-btn" data-ipa="${html(item.id)}">▶ ${t('听单音')}</button>
               <button type="button" data-word="${html(item.word)}">${html(item.word)}</button>
@@ -473,6 +503,10 @@ function renderPhonemes() {
         `;
       }).join('')}
     </div>
+    <details class="guide-notes guide-contrasts">
+      <summary>${t('最容易混的音对比')}</summary>
+      <dl>${guideContrasts().map(row => `<div><dt>${html(row.pair)}</dt><dd>${html(row.note)}<br><span>${html(row.words)}</span></dd></div>`).join('')}</dl>
+    </details>
   `;
 
   panel.querySelectorAll('[data-pfilter]').forEach(btn => {
@@ -996,6 +1030,7 @@ const renderers = {
   words: renderWords,
   songs: renderSongs,
   games: renderGames,
+  training: () => renderTraining($('panel-training'), {playPhoneme, speakText, onMasteryChange: updateStats}),
 };
 
 function selectTab(tab, focusTab = false) {

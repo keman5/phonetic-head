@@ -170,6 +170,7 @@ function showLesson(id){
   $('#lesson-symbol').textContent='/'+lesson.ipa+'/';$('#lesson-word').textContent=lesson.word;
   $('#cue-mouth').textContent=lesson.mouth;$('#cue-tongue').textContent=lesson.tongue;
   $('#cue-air').textContent=lesson.air+t('；')+lesson.voice+t('。');$('#cue-reminder').textContent=lesson.reminder;
+  $('#guide-examples').textContent=lesson.guide.examples;$('#guide-sections').innerHTML=lesson.guide.sections.map(section=>`<div><dt>${section.label}</dt><dd>${section.text}</dd></div>`).join('');
   const other=PHONEMES[lesson.contrast];$('#contrast-sound').textContent=t("比一比 /{0}/ · {1}", other.ipa, other.word);$('#contrast-sound').dataset.sound=other.id;
   $('#voice-cue').textContent=lesson.voiced?t('声带会振动'):t('不主动振动声带');
 }

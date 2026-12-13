@@ -228,3 +228,9 @@ footer { padding: 18px 32px 28px; color: var(--muted); font-size: .72rem; border
 @media (prefers-contrast: more) {
   .lessons, .controls, .transport, .anatomy-reference, .learning-dock, .vowel-grid button { border: 1px solid var(--line); }
 }
+
+/* Detailed British pronunciation guide in the sound library */
+.sound-guide .guide-examples { color: var(--ink-secondary); font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; }
+.sound-guide dl { display: grid; gap: 8px; margin: 0 0 6px; }
+.sound-guide dt { font-weight: 650; color: var(--ink); }
+.sound-guide dd { margin: 2px 0 0; color: var(--muted); line-height: 1.65; }

@@ -83,7 +83,7 @@
 
 .progress-summary {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   padding-top: 14px;
   border-top: 1px solid var(--line);
@@ -146,7 +146,7 @@
 /* Segmented Module Tabs */
 .starter-tabs {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 26px;
   padding: 6px;
@@ -820,3 +820,73 @@
     height: min(560px, calc(100dvh - 108px));
   }
 }
+
+/* Detailed British pronunciation guide on phoneme cards */
+.card-guide { font-size: .8125rem; }
+.card-guide summary { cursor: pointer; color: var(--accent); font-weight: 620; padding-block: 4px; }
+.card-guide .guide-examples { margin: 6px 0 8px; color: var(--ink-secondary); font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; }
+.card-guide dl { display: grid; gap: 8px; margin: 0; }
+.card-guide dt { font-weight: 650; color: var(--ink); }
+.card-guide dd { margin: 2px 0 0; color: var(--muted); line-height: 1.6; }
+.guide-notes { margin: 0 0 16px; padding: 14px 18px; border-radius: 14px; background: var(--paper); border: var(--card-border); box-shadow: var(--lift); font-size: .875rem; }
+.guide-notes summary { cursor: pointer; font-weight: 650; color: var(--ink); }
+.guide-notes h3 { margin: 14px 0 4px; font-size: .875rem; color: var(--ink); }
+.guide-notes p { margin: 0; color: var(--muted); line-height: 1.65; }
+.guide-contrasts { margin-top: 16px; }
+.guide-contrasts dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px 20px; margin: 12px 0 2px; }
+.guide-contrasts dt { font-weight: 650; color: var(--ink); font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+.guide-contrasts dd { margin: 2px 0 0; color: var(--muted); line-height: 1.6; }
+.guide-contrasts dd span { color: var(--ink-secondary); }
+
+/* Listening diagnosis, spaced review and minimal-pair training */
+.stat-note { display: block; margin-top: 4px; font-size: .7rem; color: var(--muted); }
+.card-mastery { display: flex; }
+.card-badge.mastery.is-weak { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+.card-badge.mastery.is-learning { background: #fff7ed; border-color: #fed7aa; color: #9a3412; }
+.card-badge.mastery.is-mastered { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
+.training-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.training-mode h3 { margin: 0; font-size: 1.05rem; color: var(--ink); }
+.training-note { margin: 0; font-size: .8125rem; color: var(--muted); line-height: 1.6; }
+.training-start { margin-top: auto; align-self: flex-start; }
+.weak-map { padding: 18px; border-radius: 18px; background: var(--paper); border: var(--card-border); box-shadow: var(--lift); }
+.weak-map h3 { margin: 0 0 6px; color: var(--ink); }
+.weak-map-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.training-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 12px; font-size: .78rem; color: var(--muted); }
+.training-legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+.dot.is-weak { background: #fca5a5; } .dot.is-learning { background: #fdba74; }
+.dot.is-mastered { background: #86efac; } .dot.is-untested { background: #e2e8f0; }
+.weak-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.weak-cell { display: grid; gap: 1px; justify-items: center; padding: 9px 4px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface-subtle); color: var(--ink); cursor: pointer; }
+.weak-cell b { font-size: .95rem; }
+.weak-cell small { font-size: .68rem; color: var(--muted); }
+.weak-cell.is-weak { background: #fef2f2; border-color: #fecaca; }
+.weak-cell.is-learning { background: #fff7ed; border-color: #fed7aa; }
+.weak-cell.is-mastered { background: #f0fdf4; border-color: #bbf7d0; }
+.weak-cell.is-due { outline: 2px solid var(--accent); outline-offset: 1px; }
+.weak-chip { margin: 2px 4px 2px 0; padding: 5px 10px; border-radius: 99px; border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; font-weight: 600; cursor: pointer; }
+.quiz-progress { height: 6px; border-radius: 99px; background: #e2e8f0; margin-bottom: 18px; overflow: hidden; }
+.quiz-progress i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 220ms ease; }
+.quiz-arena { display: grid; justify-items: center; gap: 20px; padding: 28px 18px; border-radius: 18px; background: var(--paper); border: var(--card-border); box-shadow: var(--lift); }
+.quiz-play { min-height: 56px; padding: 12px 30px; border-radius: 99px; border: 0; background: var(--accent); color: #fff; font-size: 1.05rem; font-weight: 700; cursor: pointer; box-shadow: var(--lift); }
+.quiz-choices { display: grid; gap: 14px; width: min(560px, 100%); }
+.quiz-choices.is-pair { grid-template-columns: 1fr 1fr; }
+.quiz-choices.is-identify { grid-template-columns: 1fr 1fr; }
+.quiz-choice { display: grid; justify-items: center; gap: 4px; padding: 22px 12px; border-radius: 16px; border: 2px solid var(--line); background: var(--surface-subtle); color: var(--ink); cursor: pointer; }
+.quiz-choice b { font-size: 1.35rem; }
+.quiz-choice small { color: var(--muted); font-size: .82rem; }
+.quiz-emoji { font-size: 2rem; line-height: 1.2; }
+.quiz-choice:hover:not(:disabled) { border-color: var(--accent); }
+.quiz-choice.is-correct { background: #f0fdf4; border-color: #22c55e; }
+.quiz-choice.is-wrong { background: #fef2f2; border-color: #dc2626; }
+.quiz-choice:disabled { cursor: default; opacity: .92; }
+.quiz-feedback { min-height: 26px; max-width: 640px; text-align: center; font-size: .9rem; line-height: 1.65; color: var(--ink-secondary); }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.quiz-actions.is-result { margin-top: 18px; }
+.quiz-actions button { min-height: 44px; padding: 9px 18px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface-subtle); color: var(--ink-secondary); font-weight: 650; cursor: pointer; }
+.quiz-actions button.play-btn { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (max-width: 560px) {
+  .quiz-choices.is-pair, .quiz-choices.is-identify { grid-template-columns: 1fr 1fr; }
+  .quiz-choice { padding: 16px 8px; }
+  .progress-summary { grid-template-columns: 1fr 1fr; }
+}
+.training-start { min-height: 44px; padding: 9px 20px; border-radius: 11px; border: 0; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }

@@ -1,5 +1,6 @@
 import {t} from './i18n.js';
 import {PHONEMES} from './phonemes.js';
+import {guideFor} from './phoneme-guide.js';
 
 // Preserve the atlas geometry; the children's view removes distracting structures.
 export function teachingRole(meta){
@@ -57,5 +58,5 @@ export function lessonFor(id){
   else if(p.category==='diphthong')cues=[t('嘴唇从第一个口型滑到第二个'),t('舌头跟着平稳移动，中间不停顿'),t('不要拆成两个分开的音；重点看滑动过程。')];
   else cues=[...consonantCues[id],t('别在辅音后面加“呃”；保持轻松，不憋气。')];
   const air=p.category==='nasal'?t('气从鼻子出去'):p.category==='plosive'?t('先挡住气，再一下放开'):p.category==='affricate'?t('先挡住，再慢慢放开'):t('让气息平稳地出去');
-  return {id,ipa:p.ipa,word:p.word,mouth:cues[0],tongue:cues[1],reminder:cues[2],air,voice:voiced?t('轻摸喉咙，感觉振动'):t('轻轻送气，不主动振动声带'),voiced,contrast:CONTRASTS[id]};
+  return {id,ipa:p.ipa,word:p.word,mouth:cues[0],tongue:cues[1],reminder:cues[2],air,voice:voiced?t('轻摸喉咙，感觉振动'):t('轻轻送气，不主动振动声带'),voiced,contrast:CONTRASTS[id],guide:guideFor(id)};
 }

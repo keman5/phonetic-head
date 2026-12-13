@@ -8,6 +8,8 @@ import './i18n.test.mjs';
 import './phonemes.test.mjs';
 import './audio.test.mjs';
 import './teaching.test.mjs';
+import './phoneme-guide.test.mjs';
+import './mastery.test.mjs';
 import './learning.test.mjs';
 import './render-utils.test.mjs';
 import './child-teeth.test.mjs';
