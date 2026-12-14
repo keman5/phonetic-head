@@ -344,13 +344,18 @@ body.quest-3d-active #home-3d-host { visibility: visible; pointer-events: auto; 
   padding: 16px; border-radius: 16px; background: var(--surface-subtle); border: 1px solid var(--line);
 }
 .quest-target-badge {
-  display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 8px;
 }
 .quest-target-badge strong { font-size: 1.85rem; color: var(--accent); }
 .quest-target-badge span { font-size: .95rem; font-weight: 650; color: var(--ink); }
 .quest-3d-caption p { font-size: .875rem; color: var(--muted); margin-bottom: 12px; }
 .quest-3d-mini-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .quest-3d-mini-btns button { min-height: 40px; font-size: .8rem; }
+.quest-phoneme-guide { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .875rem; }
+.quest-phoneme-guide summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+.quest-phoneme-guide dl { display: grid; gap: 8px; margin: 10px 0 0; }
+.quest-phoneme-guide dt { font-weight: 650; color: var(--ink); }
+.quest-phoneme-guide dd { margin: 2px 0 0; color: var(--muted); line-height: 1.6; }
 
 .quest-speaker-row { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
 .quest-speaker-big {

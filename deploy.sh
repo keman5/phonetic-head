@@ -2,20 +2,32 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 host="${DEPLOY_HOST:-51tokens}"
-release="${DEPLOY_RESUME_RELEASE:-$(date -u +%Y%m%dT%H%M%SZ)}"
+ssh_options=(-o BatchMode=yes -o ConnectTimeout=15)
+if [[ -n "${DEPLOY_SSH_CONFIG:-}" ]]; then
+    ssh_options+=(-F "$DEPLOY_SSH_CONFIG")
+fi
+package="${1:-}"
+if [[ -n "$package" ]]; then
+    [[ -z "${DEPLOY_RESUME_RELEASE:-}" ]] || { echo 'Cannot resume a remote release and upload a package together' >&2; exit 2; }
+    release="$(tar -xOzf "$package" ./dist/version.json | node -p 'JSON.parse(require("node:fs").readFileSync(0, "utf8")).release')"
+else
+    release="${DEPLOY_RESUME_RELEASE:-$(date -u +%Y%m%dT%H%M%SZ)}"
+fi
 [[ "$release" =~ ^[0-9]{8}T[0-9]{6}Z$ ]] || { echo 'Invalid release ID' >&2; exit 2; }
 staging="$(mktemp -d /tmp/phonetic-head-deploy.XXXXXX)"
 trap 'rm -rf "$staging"' EXIT
 if [[ -z "${DEPLOY_RESUME_RELEASE:-}" ]]; then
-    bash build.sh "$staging/site.tar.gz"
-    ssh -o BatchMode=yes "$host" "mkdir -p /opt/cf-origin-ssl/phonetic-head/releases/$release"
-    scp "$staging/site.tar.gz" "${host}:/opt/cf-origin-ssl/phonetic-head/releases/$release/site.tar.gz"
+    if [[ -z "$package" ]]; then
+        package="$staging/site.tar.gz"
+        BUILD_RELEASE="$release" bash build.sh "$package"
+    fi
+    ssh "${ssh_options[@]}" "$host" "mkdir -p /opt/cf-origin-ssl/phonetic-head/releases/$release"
+    scp "${ssh_options[@]}" "$package" "${host}:/opt/cf-origin-ssl/phonetic-head/releases/$release/site.tar.gz"
 else
-    ssh -o BatchMode=yes "$host" "test -s /opt/cf-origin-ssl/phonetic-head/releases/$release/app/server.mjs"
+    ssh "${ssh_options[@]}" "$host" "test -s /opt/cf-origin-ssl/phonetic-head/releases/$release/app/server.mjs"
 fi
-scp deploy/Caddyfile "${host}:/opt/cf-origin-ssl/phonetic-head/releases/$release/Caddyfile"
-scp deploy/phonetic-head.service "${host}:/opt/cf-origin-ssl/phonetic-head/releases/$release/phonetic-head.service"
-ssh -o BatchMode=yes "$host" bash -s -- "$release" <<'REMOTE'
+scp "${ssh_options[@]}" deploy/Caddyfile deploy/phonetic-head.service "${host}:/opt/cf-origin-ssl/phonetic-head/releases/$release/"
+ssh "${ssh_options[@]}" "$host" bash -s -- "$release" <<'REMOTE'
 set -euo pipefail
 release="$1"
 base=/opt/cf-origin-ssl/phonetic-head

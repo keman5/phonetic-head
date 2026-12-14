@@ -438,9 +438,9 @@ export default function Home() {
         <div className="quest-3d-caption">
           <div className="quest-target-badge">
             <strong>{step.symbol}</strong>
-            <span>{step.exampleWord} · {step.exampleMeaning}</span>
+            {step.exampleWord && <span>{step.exampleWord}{step.exampleMeaning && ` · ${step.exampleMeaning}`}</span>}
           </div>
-          <p>{step.tip}</p>
+          {step.tip && <p>{step.tip}</p>}
           <div className="quest-3d-mini-btns">
             <button type="button" id="q3d-normal"
               onClick={() => trigger3dSound(step.soundKey, {slow: false, autoPlay: true})}>
@@ -457,6 +457,16 @@ export default function Home() {
               {t('剖面看舌位')}
             </button>
           </div>
+          {step.guides.map(({id, ipa, guide}, index) => (
+            <details className="quest-phoneme-guide" key={id} open={index === 0}>
+              <summary>{t('发音详解（英式）')} /{ipa}/</summary>
+              <dl>
+                {guide.sections.map(({label, text}) => (
+                  <div key={label}><dt>{label}</dt><dd>{text}</dd></div>
+                ))}
+              </dl>
+            </details>
+          ))}
         </div>
       );
     }

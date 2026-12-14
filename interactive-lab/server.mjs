@@ -5,6 +5,7 @@ import {resolve,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createAdministration} from './admin-service.mjs';
 const root=fileURLToPath(new URL('./dist/',import.meta.url));
+const moduleRoot=fileURLToPath(new URL('./src/lib/',import.meta.url));
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.wav':'audio/wav','.svg':'image/svg+xml','.png':'image/png','.glb':'model/gltf-binary'};
 export function wordMatch(expected,heard){
  const words=text=>text.toLowerCase().replace(/[^a-z' ]/g,' ').trim().split(/\s+/).filter(Boolean);
@@ -72,11 +73,19 @@ export function createApp({key=process.env.AI_API_KEY,baseURL=process.env.AI_BAS
   }
   if(req.method!=='GET'&&req.method!=='HEAD')return json(res,405,{error:'Method not allowed'});
   try{
-   let path=resolve(root,'.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));
+   let directory=root;
+   let path=resolve(directory,'.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));
+   if(!path.startsWith(directory))return json(res,403,{error:'Forbidden'});
    // Dev/test convenience: logic modules are bundled from src/lib, but browser
    // tests import them directly (e.g. /phonemes.js); serve the source file.
-   if(/^\/[\w-]+\.js$/.test(url.pathname)){try{await stat(path);}catch{path=resolve(root,'../src/lib','.'+url.pathname);}}
-   const canonical=await realpath(path);if(!canonical.startsWith(resolve(root,'..')+sep))return json(res,403,{error:'Forbidden'});
+   if(local&&/^\/[\w-]+\.js$/.test(url.pathname)){
+    try{await stat(path);}catch(error){
+     if(error.code!=='ENOENT')throw error;
+     directory=moduleRoot;
+     path=resolve(directory,'.'+url.pathname);
+    }
+   }
+   const canonical=await realpath(path);if(!canonical.startsWith(directory))return json(res,403,{error:'Forbidden'});
    if(!(await stat(canonical)).isFile())return json(res,404,{error:'Not found'});
    const content=await readFile(canonical);res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream','Content-Length':content.length,'Cache-Control':'no-cache'});res.end(req.method==='HEAD'?undefined:content);
   }catch{json(res,404,{error:'Not found'});}

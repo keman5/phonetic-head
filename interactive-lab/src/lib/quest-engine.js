@@ -1,5 +1,6 @@
 import {t} from './i18n.js';
-import {PHONEMES} from './phonemes.js';
+import {LETTERS, PHONEMES} from './phonemes.js';
+import {LESSONS} from './curriculum.js';
 import {lessonFor} from './teaching.js';
 import {AGE_ROUTES, getAgeRoute} from './age-routes.js';
 import {STARTER_LETTERS, STARTER_WORDS} from './starter-data.js';
@@ -182,18 +183,28 @@ function deterministicShuffle(items, salt = 3) {
 export function buildQuestSteps(node) {
   const words = (node.words || ['dog', 'cat', 'fish', 'milk']).map(findWord);
   const primaryPid = (node.phonemes && PHONEMES[node.phonemes[0]]) ? node.phonemes[0] : words[0].phonemes[0];
-  const cue = lessonFor(primaryPid) || lessonFor('i');
   const steps = [];
 
   // Step 1: Live 3D Mouth Observation & Imitation
+  const soundKey = node.sound || `ipa:${primaryPid}`;
+  const [soundType, soundId] = soundKey.split(':');
+  const letter = soundType === 'letter' ? LETTERS[soundId] : null;
+  const lesson = soundType === 'lesson' ? LESSONS[soundId] : null;
+  const focusId = lesson?.sequence.includes(primaryPid) ? primaryPid : lesson?.sequence[0];
+  const phonemeId = soundType === 'ipa' && PHONEMES[soundId] ? soundId : primaryPid;
+  const guideIds = letter?.sequence || [focusId || phonemeId];
+  const guides = [...new Set(guideIds)].map(id => lessonFor(id));
+  const cue = guides[0];
+  const example = words.find(word => word.phonemes.includes(cue.id));
   steps.push({
     kind: 'observe3d',
     prompt: t('先看 3D 口型与舌位，跟读一次目标声音'),
-    soundKey: node.sound || `ipa:${primaryPid}`,
-    symbol: node.letters ? `${node.letters[0]}` : `/${PHONEMES[primaryPid].ipa}/`,
-    exampleWord: words[0].word,
-    exampleMeaning: words[0].meaning,
-    tip: `${cue.mouth}；${cue.tongue}（${cue.voice}）`,
+    soundKey,
+    symbol: letter ? `${letter.id} /${letter.ipa}/` : `/${cue.ipa}/`,
+    exampleWord: lesson?.text || (letter ? '' : example?.word || cue.guide.examples),
+    exampleMeaning: lesson?.translation || (letter ? '' : example?.meaning),
+    tip: lesson?.hint,
+    guides,
   });
 
   // Step 2: Listen & Pick Word (or Letter)

@@ -2,7 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {PHONEMES} from './src/lib/phonemes.js';
+import {LETTERS, PHONEMES} from './src/lib/phonemes.js';
+import {LESSONS} from './src/lib/curriculum.js';
 import {
   AGE_ROUTES,
   SEVEN_SHORT_VOWELS,
@@ -107,6 +108,25 @@ test('Duolingo-style quest engine builds 4 units (16 nodes) and 5 interactive st
   }
   markQuestCompleted('8-9-u1-n1', storage);
   assert(readCompletedQuests(storage).has('8-9-u1-n1'));
+});
+
+test('quest articulation guides describe the sounds played by the 3D demonstration', () => {
+  for (const route of AGE_ROUTES) {
+    for (const {nodes} of buildUnitsForAge(route.id)) {
+      for (const node of nodes) {
+        const [step] = buildQuestSteps(node);
+        const [type, id] = step.soundKey.split(':');
+        const guideIds = step.guides.map(guide => guide.id);
+        assert(step.guides.every(({guide}) => guide.sections.length >= 3), node.id);
+        if (type === 'ipa') assert.deepEqual(guideIds, [id], node.id);
+        if (type === 'letter') assert.deepEqual(guideIds, [...new Set(LETTERS[id].sequence)], node.id);
+        if (type === 'lesson') {
+          assert(LESSONS[id].sequence.includes(guideIds[0]), node.id);
+          assert.equal(step.tip, LESSONS[id].hint, node.id);
+        }
+      }
+    }
+  }
 });
 
 test('US Kokoro audio directory provides audible WAVs for all 44 phonemes and 26 letters', () => {

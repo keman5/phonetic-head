@@ -64,12 +64,16 @@ test('configured dynamic voice stays idle until play, updates timing, caches and
   await page.locator('#tab-courses').click();await page.locator('#stage-tabs button').nth(3).click();await page.locator('#audio-source').selectOption('azure');await page.locator('#audio-mode').selectOption('dynamic');await page.locator('#publish').click();await settled(page,/课程已发布/);assert.equal(calls,0);
   const student=await browser.newPage();student.on('pageerror',error=>errors.push(error.message));
   await student.addInitScript(()=>{const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.playedAudio=this;return play.call(this);};});
-  await student.goto(base+'/learn.html?course=dog');
-  await student.waitForFunction(()=>document.querySelector('#model-frame').contentWindow.teachingPlayer?.ready,{}, {timeout:90000});assert.equal(calls,0);
-  await student.locator('#demo').click();await student.waitForFunction(()=>document.querySelector('#model-frame').contentWindow.labSnapshot().audio.currentTime>0);assert.equal(calls,1);
+  await student.goto(base+'/learn.html?course=dog',{waitUntil:'domcontentloaded'});
+  await student.waitForFunction(()=>document.querySelector('#model-frame')?.contentWindow?.teachingPlayer?.ready,{}, {timeout:90000});assert.equal(calls,0);
+  const [audioResponse] = await Promise.all([
+    student.waitForResponse(response => new URL(response.url()).pathname === '/api/lesson-audio/dog-sentence/female' && response.ok()),
+    student.locator('#demo').click(),
+  ]);
+  const {entry} = await audioResponse.json();
+  await student.waitForFunction(()=>document.querySelector('#model-frame').contentWindow.labSnapshot().audio.currentTime>0);assert.equal(calls,1);
   await student.locator('#text-mode').click();
   await student.locator('#demo').click();await student.waitForFunction(()=>window.playedAudio?.currentTime>0);assert.equal(calls,1);
-  const entry=await student.evaluate(async()=>{const {curriculumCatalog}=await import('./audio.js');return (await curriculumCatalog).voices.female.entries['lesson-dog-sentence'];});
   assert.equal(entry.engine,'azure');assert.equal(entry.timingSource,'estimated');assert(entry.clips.length>0);
   await student.locator('#pause').click();await student.locator('#demo').click();assert.equal(calls,1);
   await student.goto(base+'/practice.html?course=dog');await student.locator('[data-voice=example]').click();await student.waitForFunction(()=>window.playedAudio?.currentTime>0);assert.equal(calls,1);
